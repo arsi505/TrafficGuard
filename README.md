@@ -132,7 +132,7 @@ Always invoke commands using the `.venv` Python executable:
 | **D2** | Dataset acquisition and audit | Completed |
 | **D3** | Data preprocessing | Completed |
 | **D4** | Outage simulation and reliability features | Completed |
-| **D5** | Neural network architectures | Pending |
+| **D5** | Neural network architectures | Completed |
 | **D6** | Training infrastructure | Pending |
 | **D7** | Research experiments and evaluation | Pending |
 | **D8** | Interactive dashboard | Pending |
@@ -146,6 +146,7 @@ Always invoke commands using the `.venv` Python executable:
 - **Acquisition & Verification:** Official UCI archive acquired into `data/raw/` (`48,204` raw rows, `40,575` consolidated unique hourly timestamps, `28,871` contiguous `24h + 1h` samples; conservative 60/20/20 split yields `13,620` train / `7,541` val / `7,662` test samples).
 - **D3 Preprocessing Pipeline:** Executed via `scripts/prepare_dataset.py`, producing `data/interim/traffic_cleaned.csv`, training-only `data/processed/scaler.json` (`mean=3262.32`, `std=1991.16`), `data/processed/historical_profiles.json`, pickle-free NPZ sequence archives (`train.npz`, `validation.npz`, `test.npz`), and `TrafficGuardWindowDataset`.
 - **D4 Robustness Infrastructure:** Implemented in `src/trafficguard/robustness/` and verified via `scripts/verify_robustness.py` (`21` registered scenarios: `17` principal + `4` held-out `two_burst`; causal forward-fill + training-only seasonal fallback; `V1–V4` feature schemas; deterministic `TrafficGuardRobustDataset`).
-- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`, `scripts/verify_robustness.py`.
+- **D5 Neural Architectures:** Implemented `TrafficCNN` (Faria), `TrafficLSTM` (Faraz), and `TrafficCNNLSTM` (Arslan) in `src/trafficguard/models/` with centralized factory `build_model(architecture, version, config)`, analytical parameter verification (`56,129`–`56,321` / `20,801`–`21,313` / `27,905`–`28,097`), and CPU/CUDA benchmarks.
+- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`, `scripts/verify_robustness.py`, `scripts/verify_models.py`, `scripts/benchmark_models.py`.
 
-See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), [docs/data_preprocessing.md](docs/data_preprocessing.md), and [docs/robustness_methodology.md](docs/robustness_methodology.md) for full details.
+See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), [docs/data_preprocessing.md](docs/data_preprocessing.md), [docs/robustness_methodology.md](docs/robustness_methodology.md), and [docs/model_architectures.md](docs/model_architectures.md) for full details.

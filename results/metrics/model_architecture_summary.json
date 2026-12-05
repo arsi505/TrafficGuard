@@ -1,0 +1,2078 @@
+[
+  {
+    "architecture": "cnn",
+    "model_class": "TrafficCNN",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn",
+      "input_size": 7,
+      "sequence_length": 24,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel_size": 3,
+      "stride": 1,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 56129,
+    "trainable_parameters": 56129,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 224516,
+    "approx_model_memory_bytes": 224516,
+    "parameter_storage_kb": 219.254,
+    "approx_model_memory_kb": 219.254,
+    "analytical_total_parameters": 56129,
+    "analytical_breakdown": {
+      "conv1": 704,
+      "conv2": 6208,
+      "fc1": 49184,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 7,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            7,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 704
+      },
+      {
+        "name": "relu1",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "conv2",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 32,
+          "out_channels": 64,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 6208
+      },
+      {
+        "name": "relu2",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "config": {
+          "start_dim": 1,
+          "end_dim": -1
+        },
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          1536
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 1536,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            1536
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 49184
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V1"
+  },
+  {
+    "architecture": "cnn",
+    "model_class": "TrafficCNN",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn",
+      "input_size": 7,
+      "sequence_length": 24,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel_size": 3,
+      "stride": 1,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 56129,
+    "trainable_parameters": 56129,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 224516,
+    "approx_model_memory_bytes": 224516,
+    "parameter_storage_kb": 219.254,
+    "approx_model_memory_kb": 219.254,
+    "analytical_total_parameters": 56129,
+    "analytical_breakdown": {
+      "conv1": 704,
+      "conv2": 6208,
+      "fc1": 49184,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 7,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            7,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 704
+      },
+      {
+        "name": "relu1",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "conv2",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 32,
+          "out_channels": 64,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 6208
+      },
+      {
+        "name": "relu2",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "config": {
+          "start_dim": 1,
+          "end_dim": -1
+        },
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          1536
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 1536,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            1536
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 49184
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V2"
+  },
+  {
+    "architecture": "cnn",
+    "model_class": "TrafficCNN",
+    "input_size": 8,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      8
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn",
+      "input_size": 8,
+      "sequence_length": 24,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel_size": 3,
+      "stride": 1,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 56225,
+    "trainable_parameters": 56225,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 224900,
+    "approx_model_memory_bytes": 224900,
+    "parameter_storage_kb": 219.629,
+    "approx_model_memory_kb": 219.629,
+    "analytical_total_parameters": 56225,
+    "analytical_breakdown": {
+      "conv1": 800,
+      "conv2": 6208,
+      "fc1": 49184,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 8,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            8,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 800
+      },
+      {
+        "name": "relu1",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "conv2",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 32,
+          "out_channels": 64,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 6208
+      },
+      {
+        "name": "relu2",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "config": {
+          "start_dim": 1,
+          "end_dim": -1
+        },
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          1536
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 1536,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            1536
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 49184
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V3"
+  },
+  {
+    "architecture": "cnn",
+    "model_class": "TrafficCNN",
+    "input_size": 9,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      9
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn",
+      "input_size": 9,
+      "sequence_length": 24,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel_size": 3,
+      "stride": 1,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 56321,
+    "trainable_parameters": 56321,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 225284,
+    "approx_model_memory_bytes": 225284,
+    "parameter_storage_kb": 220.004,
+    "approx_model_memory_kb": 220.004,
+    "analytical_total_parameters": 56321,
+    "analytical_breakdown": {
+      "conv1": 896,
+      "conv2": 6208,
+      "fc1": 49184,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 9,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            9,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 896
+      },
+      {
+        "name": "relu1",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "conv2",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 32,
+          "out_channels": 64,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 6208
+      },
+      {
+        "name": "relu2",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          64,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "config": {
+          "start_dim": 1,
+          "end_dim": -1
+        },
+        "input_shapes": [
+          [
+            128,
+            64,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          1536
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 1536,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            1536
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 49184
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V4"
+  },
+  {
+    "architecture": "lstm",
+    "model_class": "TrafficLSTM",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "lstm",
+      "input_size": 7,
+      "sequence_length": 24,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 20801,
+    "trainable_parameters": 20801,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 83204,
+    "approx_model_memory_bytes": 83204,
+    "parameter_storage_kb": 81.254,
+    "approx_model_memory_kb": 81.254,
+    "analytical_total_parameters": 20801,
+    "analytical_breakdown": {
+      "lstm": 18688,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 7,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            7
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 18688
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V1"
+  },
+  {
+    "architecture": "lstm",
+    "model_class": "TrafficLSTM",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "lstm",
+      "input_size": 7,
+      "sequence_length": 24,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 20801,
+    "trainable_parameters": 20801,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 83204,
+    "approx_model_memory_bytes": 83204,
+    "parameter_storage_kb": 81.254,
+    "approx_model_memory_kb": 81.254,
+    "analytical_total_parameters": 20801,
+    "analytical_breakdown": {
+      "lstm": 18688,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 7,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            7
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 18688
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V2"
+  },
+  {
+    "architecture": "lstm",
+    "model_class": "TrafficLSTM",
+    "input_size": 8,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      8
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "lstm",
+      "input_size": 8,
+      "sequence_length": 24,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 21057,
+    "trainable_parameters": 21057,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 84228,
+    "approx_model_memory_bytes": 84228,
+    "parameter_storage_kb": 82.254,
+    "approx_model_memory_kb": 82.254,
+    "analytical_total_parameters": 21057,
+    "analytical_breakdown": {
+      "lstm": 18944,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 8,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            8
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 18944
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V3"
+  },
+  {
+    "architecture": "lstm",
+    "model_class": "TrafficLSTM",
+    "input_size": 9,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      9
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "lstm",
+      "input_size": 9,
+      "sequence_length": 24,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 21313,
+    "trainable_parameters": 21313,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 85252,
+    "approx_model_memory_bytes": 85252,
+    "parameter_storage_kb": 83.254,
+    "approx_model_memory_kb": 83.254,
+    "analytical_total_parameters": 21313,
+    "analytical_breakdown": {
+      "lstm": 19200,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 9,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            9
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 19200
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V4"
+  },
+  {
+    "architecture": "cnn_lstm",
+    "model_class": "TrafficCNNLSTM",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn_lstm",
+      "input_size": 7,
+      "sequence_length": 24,
+      "cnn_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "lstm_hidden_size": 64,
+      "lstm_num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 27905,
+    "trainable_parameters": 27905,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 111620,
+    "approx_model_memory_bytes": 111620,
+    "parameter_storage_kb": 109.004,
+    "approx_model_memory_kb": 109.004,
+    "analytical_total_parameters": 27905,
+    "analytical_breakdown": {
+      "conv1": 704,
+      "lstm": 25088,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 7,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            7,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 704
+      },
+      {
+        "name": "relu_conv",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 32,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 25088
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V1"
+  },
+  {
+    "architecture": "cnn_lstm",
+    "model_class": "TrafficCNNLSTM",
+    "input_size": 7,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      7
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn_lstm",
+      "input_size": 7,
+      "sequence_length": 24,
+      "cnn_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "lstm_hidden_size": 64,
+      "lstm_num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 27905,
+    "trainable_parameters": 27905,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 111620,
+    "approx_model_memory_bytes": 111620,
+    "parameter_storage_kb": 109.004,
+    "approx_model_memory_kb": 109.004,
+    "analytical_total_parameters": 27905,
+    "analytical_breakdown": {
+      "conv1": 704,
+      "lstm": 25088,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 7,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            7,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 704
+      },
+      {
+        "name": "relu_conv",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 32,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 25088
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V2"
+  },
+  {
+    "architecture": "cnn_lstm",
+    "model_class": "TrafficCNNLSTM",
+    "input_size": 8,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      8
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn_lstm",
+      "input_size": 8,
+      "sequence_length": 24,
+      "cnn_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "lstm_hidden_size": 64,
+      "lstm_num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 28001,
+    "trainable_parameters": 28001,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 112004,
+    "approx_model_memory_bytes": 112004,
+    "parameter_storage_kb": 109.379,
+    "approx_model_memory_kb": 109.379,
+    "analytical_total_parameters": 28001,
+    "analytical_breakdown": {
+      "conv1": 800,
+      "lstm": 25088,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 8,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            8,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 800
+      },
+      {
+        "name": "relu_conv",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 32,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 25088
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V3"
+  },
+  {
+    "architecture": "cnn_lstm",
+    "model_class": "TrafficCNNLSTM",
+    "input_size": 9,
+    "sequence_length": 24,
+    "expected_input_shape": [
+      128,
+      24,
+      9
+    ],
+    "output_shape": [
+      128,
+      1
+    ],
+    "architecture_config": {
+      "architecture": "cnn_lstm",
+      "input_size": 9,
+      "sequence_length": 24,
+      "cnn_channels": 32,
+      "kernel_size": 3,
+      "stride": 1,
+      "lstm_hidden_size": 64,
+      "lstm_num_layers": 1,
+      "bidirectional": false,
+      "dense_hidden_size": 32,
+      "output_size": 1
+    },
+    "total_parameters": 28097,
+    "trainable_parameters": 28097,
+    "non_trainable_parameters": 0,
+    "parameter_storage_bytes": 112388,
+    "approx_model_memory_bytes": 112388,
+    "parameter_storage_kb": 109.754,
+    "approx_model_memory_kb": 109.754,
+    "analytical_total_parameters": 28097,
+    "analytical_breakdown": {
+      "conv1": 896,
+      "lstm": 25088,
+      "fc1": 2080,
+      "fc_out": 33
+    },
+    "analytical_matches_actual": true,
+    "layers": [
+      {
+        "name": "conv1",
+        "type": "Conv1d",
+        "config": {
+          "in_channels": 9,
+          "out_channels": 32,
+          "kernel_size": [
+            3
+          ],
+          "stride": [
+            1
+          ],
+          "padding": [
+            1
+          ],
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            9,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 896
+      },
+      {
+        "name": "relu_conv",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32,
+            24
+          ]
+        ],
+        "output_shape": [
+          128,
+          32,
+          24
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "lstm",
+        "type": "LSTM",
+        "config": {
+          "input_size": 32,
+          "hidden_size": 64,
+          "num_layers": 1,
+          "batch_first": true,
+          "bidirectional": false,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            24,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          24,
+          64
+        ],
+        "parameters": 25088
+      },
+      {
+        "name": "fc1",
+        "type": "Linear",
+        "config": {
+          "in_features": 64,
+          "out_features": 32,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            64
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 2080
+      },
+      {
+        "name": "relu_fc",
+        "type": "ReLU",
+        "config": {},
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          32
+        ],
+        "parameters": 0
+      },
+      {
+        "name": "fc_out",
+        "type": "Linear",
+        "config": {
+          "in_features": 32,
+          "out_features": 1,
+          "bias": true
+        },
+        "input_shapes": [
+          [
+            128,
+            32
+          ]
+        ],
+        "output_shape": [
+          128,
+          1
+        ],
+        "parameters": 33
+      }
+    ],
+    "version": "V4"
+  }
+]

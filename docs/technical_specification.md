@@ -126,7 +126,21 @@ Implemented in `src/trafficguard/robustness/` (`patterns.py`, `imputation.py`, `
 
 ---
 
-## 8. Robustness Evaluation Contract (Planned)
+## 8. D5 Neural Network Interfaces (Implemented)
+
+Implemented in `src/trafficguard/models/` (`base.py`, `cnn.py`, `lstm.py`, `cnn_lstm.py`, `factory.py`, `inspection.py`):
+
+- **Shared Interface (`TrafficForecastModel`):** Accepts `(B, 24, F)` `float32` historical tensors (`F ∈ {7, 8, 9}`) and returns `(B, 1)` standardized next-hour predictions. Validates tensor rank, `sequence_length`, `input_size`, and `float32` dtype.
+- **Factory:** `build_model(architecture, version, config)` (`architecture ∈ {"cnn", "lstm", "cnn_lstm"}`, `version ∈ {"v1", "v2", "v3", "v4"}`) and `build_model_from_metadata(arch_config)` for `state_dict` checkpoint reconstruction.
+- **Verified Parameter Counts (`V1/V2` → `V3` → `V4`):**
+  - `TrafficCNN`: `56,129` → `56,225` → `56,321`
+  - `TrafficLSTM`: `20,801` → `21,057` → `21,313`
+  - `TrafficCNNLSTM`: `27,905` → `28,001` → `28,097`
+- **Detailed Architecture Docs:** [docs/architectures/cnn.md](architectures/cnn.md), [docs/architectures/lstm.md](architectures/lstm.md), [docs/architectures/cnn_lstm.md](architectures/cnn_lstm.md), and [docs/model_architectures.md](model_architectures.md).
+
+---
+
+## 9. Robustness Evaluation Contract (Planned)
 
 Evaluation scenarios defined in `configs/default.yaml`:
 - `clean_observations` (`0` hours outage)

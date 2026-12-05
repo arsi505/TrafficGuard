@@ -131,6 +131,29 @@ models:
     lstm_hidden_size: 64
     dense_hidden_size: 32
     output_size: 1
+  cnn:
+    channels:
+      - 32
+      - 64
+    kernel_size: 3
+    stride: 1
+    dense_hidden_size: 32
+    output_size: 1
+  lstm:
+    hidden_size: 64
+    num_layers: 1
+    bidirectional: false
+    dense_hidden_size: 32
+    output_size: 1
+  cnn_lstm:
+    cnn_channels: 32
+    kernel_size: 3
+    stride: 1
+    lstm_hidden_size: 64
+    lstm_num_layers: 1
+    bidirectional: false
+    dense_hidden_size: 32
+    output_size: 1
 
 robustness:
   supported_patterns:

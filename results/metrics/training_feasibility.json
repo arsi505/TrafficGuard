@@ -1,0 +1,87 @@
+{
+  "note": "Extrapolated planning estimates derived from measured D5 optimizer steps and D4 augmentation benchmarks; actual D6 runtimes will depend on early stopping.",
+  "planned_experiment_grid": {
+    "training_samples": 13620,
+    "batch_size": 128,
+    "batches_per_epoch": 107,
+    "max_epochs": 30,
+    "architectures": 3,
+    "versions": 4,
+    "seeds": 3,
+    "total_planned_runs": 36
+  },
+  "assumptions": {
+    "augmentation_epoch_overhead_sec": 1.659,
+    "validation_and_checkpoint_epoch_overhead_sec": 0.205,
+    "early_stopping_upper_bound": "Computed assuming full 30 epochs without early stopping."
+  },
+  "per_architecture_device_estimates": {
+    "cnn": {
+      "cpu": {
+        "measured_optimizer_step_ms": 5.6847,
+        "estimated_compute_only_epoch_sec": 0.608,
+        "estimated_total_epoch_sec_with_aug_val": 2.472,
+        "estimated_max_30_epochs_single_run_sec": 74.17,
+        "estimated_12_runs_max_minutes": 14.83,
+        "cuda_peak_allocated_mb": null,
+        "cuda_peak_reserved_mb": null
+      },
+      "cuda": {
+        "measured_optimizer_step_ms": 4.0065,
+        "estimated_compute_only_epoch_sec": 0.429,
+        "estimated_total_epoch_sec_with_aug_val": 2.293,
+        "estimated_max_30_epochs_single_run_sec": 68.79,
+        "estimated_12_runs_max_minutes": 13.76,
+        "cuda_peak_allocated_mb": 19.822,
+        "cuda_peak_reserved_mb": 26.0
+      }
+    },
+    "lstm": {
+      "cpu": {
+        "measured_optimizer_step_ms": 8.278,
+        "estimated_compute_only_epoch_sec": 0.886,
+        "estimated_total_epoch_sec_with_aug_val": 2.75,
+        "estimated_max_30_epochs_single_run_sec": 82.5,
+        "estimated_12_runs_max_minutes": 16.5,
+        "cuda_peak_allocated_mb": null,
+        "cuda_peak_reserved_mb": null
+      },
+      "cuda": {
+        "measured_optimizer_step_ms": 3.3238,
+        "estimated_compute_only_epoch_sec": 0.356,
+        "estimated_total_epoch_sec_with_aug_val": 2.22,
+        "estimated_max_30_epochs_single_run_sec": 66.59,
+        "estimated_12_runs_max_minutes": 13.32,
+        "cuda_peak_allocated_mb": 47.192,
+        "cuda_peak_reserved_mb": 72.0
+      }
+    },
+    "cnn_lstm": {
+      "cpu": {
+        "measured_optimizer_step_ms": 13.09,
+        "estimated_compute_only_epoch_sec": 1.401,
+        "estimated_total_epoch_sec_with_aug_val": 3.265,
+        "estimated_max_30_epochs_single_run_sec": 97.94,
+        "estimated_12_runs_max_minutes": 19.59,
+        "cuda_peak_allocated_mb": null,
+        "cuda_peak_reserved_mb": null
+      },
+      "cuda": {
+        "measured_optimizer_step_ms": 3.6418,
+        "estimated_compute_only_epoch_sec": 0.39,
+        "estimated_total_epoch_sec_with_aug_val": 2.254,
+        "estimated_max_30_epochs_single_run_sec": 67.61,
+        "estimated_12_runs_max_minutes": 13.52,
+        "cuda_peak_allocated_mb": 48.478,
+        "cuda_peak_reserved_mb": 72.0
+      }
+    }
+  },
+  "recommended_device_per_architecture": {
+    "cnn": "cuda",
+    "lstm": "cuda",
+    "cnn_lstm": "cuda"
+  },
+  "estimated_total_36_runs_upper_bound_minutes": 40.6,
+  "gpu_memory_assessment": "Measured max CUDA peak allocated=48.478 MB, peak reserved=72.0 MB across V4 models at batch_size=128 (within GTX 1650 4096 MB VRAM budget)."
+}

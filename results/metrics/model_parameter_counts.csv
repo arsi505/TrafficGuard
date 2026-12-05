@@ -1,0 +1,13 @@
+architecture,version,input_size,sequence_length,actual_trainable_parameters,analytical_parameters,analytical_matches_actual,parameter_storage_bytes,parameter_storage_kb
+cnn,V1,7,24,56129,56129,True,224516,219.254
+cnn,V2,7,24,56129,56129,True,224516,219.254
+cnn,V3,8,24,56225,56225,True,224900,219.629
+cnn,V4,9,24,56321,56321,True,225284,220.004
+lstm,V1,7,24,20801,20801,True,83204,81.254
+lstm,V2,7,24,20801,20801,True,83204,81.254
+lstm,V3,8,24,21057,21057,True,84228,82.254
+lstm,V4,9,24,21313,21313,True,85252,83.254
+cnn_lstm,V1,7,24,27905,27905,True,111620,109.004
+cnn_lstm,V2,7,24,27905,27905,True,111620,109.004
+cnn_lstm,V3,8,24,28001,28001,True,112004,109.379
+cnn_lstm,V4,9,24,28097,28097,True,112388,109.754

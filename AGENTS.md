@@ -52,8 +52,8 @@
 - **D2:** Dataset acquisition and audit *(Completed)*
 - **D3:** Data preprocessing *(Completed)*
 - **D4:** Outage simulation and reliability features *(Completed)*
-- **D5:** Neural network architectures *(Next Phase)*
-- **D6:** Training infrastructure
+- **D5:** Neural network architectures *(Completed)*
+- **D6:** Training infrastructure *(Next Phase)*
 - **D7:** Research experiments and evaluation
 - **D8:** Interactive dashboard
 - **D9:** Testing and quality assurance

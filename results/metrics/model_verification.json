@@ -1,0 +1,1509 @@
+{
+  "phase": "D5",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "cuda_available": true,
+  "all_checks_passed": true,
+  "parameter_verification": [
+    {
+      "architecture": "cnn",
+      "version": "V1",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 56129,
+      "analytical_parameters": 56129,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 224516,
+      "parameter_storage_kb": 219.254
+    },
+    {
+      "architecture": "cnn",
+      "version": "V2",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 56129,
+      "analytical_parameters": 56129,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 224516,
+      "parameter_storage_kb": 219.254
+    },
+    {
+      "architecture": "cnn",
+      "version": "V3",
+      "input_size": 8,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 56225,
+      "analytical_parameters": 56225,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 224900,
+      "parameter_storage_kb": 219.629
+    },
+    {
+      "architecture": "cnn",
+      "version": "V4",
+      "input_size": 9,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 56321,
+      "analytical_parameters": 56321,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 225284,
+      "parameter_storage_kb": 220.004
+    },
+    {
+      "architecture": "lstm",
+      "version": "V1",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 20801,
+      "analytical_parameters": 20801,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 83204,
+      "parameter_storage_kb": 81.254
+    },
+    {
+      "architecture": "lstm",
+      "version": "V2",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 20801,
+      "analytical_parameters": 20801,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 83204,
+      "parameter_storage_kb": 81.254
+    },
+    {
+      "architecture": "lstm",
+      "version": "V3",
+      "input_size": 8,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 21057,
+      "analytical_parameters": 21057,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 84228,
+      "parameter_storage_kb": 82.254
+    },
+    {
+      "architecture": "lstm",
+      "version": "V4",
+      "input_size": 9,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 21313,
+      "analytical_parameters": 21313,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 85252,
+      "parameter_storage_kb": 83.254
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 27905,
+      "analytical_parameters": 27905,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 111620,
+      "parameter_storage_kb": 109.004
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "input_size": 7,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 27905,
+      "analytical_parameters": 27905,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 111620,
+      "parameter_storage_kb": 109.004
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "input_size": 8,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 28001,
+      "analytical_parameters": 28001,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 112004,
+      "parameter_storage_kb": 109.379
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "input_size": 9,
+      "sequence_length": 24,
+      "actual_trainable_parameters": 28097,
+      "analytical_parameters": 28097,
+      "analytical_matches_actual": true,
+      "parameter_storage_bytes": 112388,
+      "parameter_storage_kb": 109.754
+    }
+  ],
+  "scenario_batch_checks": {
+    "clean": true,
+    "early_k6": true,
+    "middle_k6": true,
+    "recent_k6": true,
+    "random_k6": true
+  },
+  "combination_forward_backward": {
+    "cnn_v1": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1799665689468384,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.4425419569015503,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.179966688156128,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.4425419569015503,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_v2": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.181946873664856,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.3555783033370972,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1819469928741455,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.3555781841278076,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_v3": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1352888345718384,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.2099876403808594,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1352888345718384,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 1.2099876403808594,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_v4": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.132840871810913,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.8380208611488342,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.132840871810913,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.838020920753479,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "lstm_v1": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1751199960708618,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.5003013014793396,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1751199960708618,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.5003013014793396,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "lstm_v2": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1744500398635864,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.44874879717826843,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1744500398635864,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.44874879717826843,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "lstm_v3": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1498850584030151,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.3501541316509247,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1498850584030151,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.35015416145324707,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "lstm_v4": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1402289867401123,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.2974960207939148,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1402289867401123,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.2974960505962372,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_lstm_v1": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1181647777557373,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.3638036847114563,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1181647777557373,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.3638036847114563,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_lstm_v2": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.127170443534851,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.3027118146419525,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              7
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              7
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              7
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.127170443534851,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.3027118444442749,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_lstm_v3": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.145653247833252,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.27279022336006165,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              8
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              8
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              8
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.145653247833252,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.27279022336006165,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    },
+    "cnn_lstm_v4": {
+      "cpu": {
+        "device": "cpu",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1579768657684326,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.4222351312637329,
+        "optimizer_updated_params": true,
+        "passed": true
+      },
+      "cuda": {
+        "device": "cuda:0",
+        "forward_checks": {
+          "batch_1": {
+            "input_shape": [
+              1,
+              24,
+              9
+            ],
+            "output_shape": [
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_16": {
+            "input_shape": [
+              16,
+              24,
+              9
+            ],
+            "output_shape": [
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          },
+          "batch_128": {
+            "input_shape": [
+              128,
+              24,
+              9
+            ],
+            "output_shape": [
+              128,
+              1
+            ],
+            "dtype": "torch.float32",
+            "all_finite": true,
+            "shape_ok": true
+          }
+        },
+        "diagnostic_initial_mse": 1.1579768657684326,
+        "gradients_present": true,
+        "gradients_finite": true,
+        "gradient_l2_norm": 0.4222351312637329,
+        "optimizer_updated_params": true,
+        "passed": true
+      }
+    }
+  },
+  "initialization_reproducibility": {
+    "cnn": {
+      "same_seed_identical": true,
+      "different_seed_distinct": true,
+      "passed": true
+    },
+    "lstm": {
+      "same_seed_identical": true,
+      "different_seed_distinct": true,
+      "passed": true
+    },
+    "cnn_lstm": {
+      "same_seed_identical": true,
+      "different_seed_distinct": true,
+      "passed": true
+    }
+  },
+  "synthetic_learning_sanity": {
+    "cnn": {
+      "fixture_type": "synthetic_learnable_target_only",
+      "steps": 30,
+      "initial_mse": 0.309047,
+      "final_mse": 0.00072,
+      "relative_reduction_pct": 99.77,
+      "passed": true
+    },
+    "lstm": {
+      "fixture_type": "synthetic_learnable_target_only",
+      "steps": 30,
+      "initial_mse": 0.308778,
+      "final_mse": 0.003471,
+      "relative_reduction_pct": 98.88,
+      "passed": true
+    },
+    "cnn_lstm": {
+      "fixture_type": "synthetic_learnable_target_only",
+      "steps": 30,
+      "initial_mse": 0.337392,
+      "final_mse": 0.004759,
+      "relative_reduction_pct": 98.59,
+      "passed": true
+    }
+  },
+  "serialization_roundtrip": {
+    "cnn": {
+      "source_device": "cuda:0",
+      "reloaded_device": "cpu",
+      "max_abs_prediction_diff": 1.4901161193847656e-08,
+      "passed": true
+    },
+    "lstm": {
+      "source_device": "cuda:0",
+      "reloaded_device": "cpu",
+      "max_abs_prediction_diff": 3.725290298461914e-09,
+      "passed": true
+    },
+    "cnn_lstm": {
+      "source_device": "cuda:0",
+      "reloaded_device": "cpu",
+      "max_abs_prediction_diff": 7.450580596923828e-09,
+      "passed": true
+    }
+  }
+}
