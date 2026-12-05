@@ -133,7 +133,7 @@ Always invoke commands using the `.venv` Python executable:
 | **D3** | Data preprocessing | Completed |
 | **D4** | Outage simulation and reliability features | Completed |
 | **D5** | Neural network architectures | Completed |
-| **D6** | Training infrastructure | Pending |
+| **D6** | Training infrastructure | Completed |
 | **D7** | Research experiments and evaluation | Pending |
 | **D8** | Interactive dashboard | Pending |
 | **D9** | Testing and quality assurance | Pending |
@@ -147,6 +147,7 @@ Always invoke commands using the `.venv` Python executable:
 - **D3 Preprocessing Pipeline:** Executed via `scripts/prepare_dataset.py`, producing `data/interim/traffic_cleaned.csv`, training-only `data/processed/scaler.json` (`mean=3262.32`, `std=1991.16`), `data/processed/historical_profiles.json`, pickle-free NPZ sequence archives (`train.npz`, `validation.npz`, `test.npz`), and `TrafficGuardWindowDataset`.
 - **D4 Robustness Infrastructure:** Implemented in `src/trafficguard/robustness/` and verified via `scripts/verify_robustness.py` (`21` registered scenarios: `17` principal + `4` held-out `two_burst`; causal forward-fill + training-only seasonal fallback; `V1–V4` feature schemas; deterministic `TrafficGuardRobustDataset`).
 - **D5 Neural Architectures:** Implemented `TrafficCNN` (Faria), `TrafficLSTM` (Faraz), and `TrafficCNNLSTM` (Arslan) in `src/trafficguard/models/` with centralized factory `build_model(architecture, version, config)`, analytical parameter verification (`56,129`–`56,321` / `20,801`–`21,313` / `27,905`–`28,097`), and CPU/CUDA benchmarks.
-- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`, `scripts/verify_robustness.py`, `scripts/verify_models.py`, `scripts/benchmark_models.py`.
+- **D6 Training & Baseline Infrastructure:** Implemented resumable `train_single_experiment`, `SharedValidationProtocol`, `EarlyStopping`, atomic `weights_only=True` checkpointing, `PersistenceBaseline`, `SeasonalAverageBaseline`, `XGBoostTrafficBaseline`, and the 36-run + 8-baseline `experiment_registry.json` planner.
+- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`, `scripts/verify_robustness.py`, `scripts/verify_models.py`, `scripts/benchmark_models.py`, `scripts/train_model.py`, `scripts/train_baselines.py`, `scripts/plan_experiments.py`, `scripts/verify_training.py`.
 
-See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), [docs/data_preprocessing.md](docs/data_preprocessing.md), [docs/robustness_methodology.md](docs/robustness_methodology.md), and [docs/model_architectures.md](docs/model_architectures.md) for full details.
+See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), [docs/data_preprocessing.md](docs/data_preprocessing.md), [docs/robustness_methodology.md](docs/robustness_methodology.md), [docs/model_architectures.md](docs/model_architectures.md), [docs/training_methodology.md](docs/training_methodology.md), and [docs/experiment_protocol.md](docs/experiment_protocol.md) for full details.

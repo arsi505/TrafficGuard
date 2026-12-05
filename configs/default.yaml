@@ -13,7 +13,7 @@ project:
   full_title: >-
     TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust
     Traffic Flow Forecasting Under Temporal Sensor Outages
-  phase: D4
+  phase: D6
   config_status: provisional_unoptimized
 
 preprocessing:
@@ -104,18 +104,40 @@ features:
       uses_staleness: true
 
 training:
-  # Provisional initial training settings (not experimentally optimized)
+  # Predefined primary training settings (not tuned)
   optimizer: Adam
   learning_rate: 0.001
+  weight_decay: 0.0
   loss_function: MSE
   batch_size: 128
   max_epochs: 30
   early_stopping_patience: 5
+  early_stopping_min_delta: 0.0
+  early_stopping_mode: min
+  checkpoint_metric: validation_mixed_mae
   random_seeds:
     - 42
     - 123
     - 2026
+  validation_protocol_seed: 202606
   device: auto
+  precision: float32
+  num_workers: 0
+  train_shuffle: true
+  validation_shuffle: false
+  drop_last: false
+
+baselines:
+  xgboost:
+    objective: reg:squarederror
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 1.0
+    colsample_bytree: 1.0
+    tree_method: hist
+    device: cpu
+    n_jobs: 6
 
 models:
   # Provisional baseline architectures and hyperparameters (not tuned)

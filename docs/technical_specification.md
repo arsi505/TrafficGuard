@@ -140,7 +140,19 @@ Implemented in `src/trafficguard/models/` (`base.py`, `cnn.py`, `lstm.py`, `cnn_
 
 ---
 
-## 9. Robustness Evaluation Contract (Planned)
+## 9. D6 Training, Shared Validation & Baseline Contracts (Implemented)
+
+Implemented in `src/trafficguard/training/` and `src/trafficguard/evaluation/`:
+
+- **Training Engine (`train_single_experiment`):** Uses `Adam(lr=0.001, weight_decay=0.0)` and normalized `MSELoss`, strictly restricted to `train` and `validation` splits (rejects `test` split access). Supports atomic `best_model.pt` / `latest_checkpoint.pt` (`weights_only=True`), RNG + DataLoader generator state capture, and interruption recovery.
+- **Shared Validation Protocol (`SharedValidationProtocol`):** Fixed `7,541`-sample mixed-scenario validation set (`1,560` clean + `5,981` principal outages, `0` held-out scenarios, `validation_protocol_seed=202606`, `eval_mask_seed=2026`) plus secondary clean diagnostic; monitors `val_mixed_mae` with `EarlyStopping(patience=5, min_delta=0.0, mode="min")`.
+- **Evaluation Metrics (`evaluation/metrics.py`):** Computed in vehicles/hour (`MAE`, `RMSE`, `signed_mean_error`, `relative_robustness_degradation`, `worst_case_mae`) via sample-weighted `MetricAccumulator`.
+- **Conventional Baselines (`evaluation/baselines.py`):** `PersistenceBaseline`, `SeasonalAverageBaseline`, and `XGBoostTrafficBaseline` (`V1` `168` features & `V4` `216` features, native JSON serialization).
+- **Detailed Training & Experiment Docs:** [docs/training_methodology.md](training_methodology.md) and [docs/experiment_protocol.md](experiment_protocol.md).
+
+---
+
+## 10. Robustness Evaluation Contract (Planned for D7)
 
 Evaluation scenarios defined in `configs/default.yaml`:
 - `clean_observations` (`0` hours outage)

@@ -53,8 +53,8 @@
 - **D3:** Data preprocessing *(Completed)*
 - **D4:** Outage simulation and reliability features *(Completed)*
 - **D5:** Neural network architectures *(Completed)*
-- **D6:** Training infrastructure *(Next Phase)*
-- **D7:** Research experiments and evaluation
+- **D6:** Training infrastructure *(Completed)*
+- **D7:** Research experiments and evaluation *(Next Phase)*
 - **D8:** Interactive dashboard
 - **D9:** Testing and quality assurance
 - **D10:** Documentation and GitHub publication

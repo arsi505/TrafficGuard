@@ -11,7 +11,7 @@ Last updated: 2026-12-05
 | **D3** | Data preprocessing | **Completed** | Cleaned `40,575` unique timestamps, conservative 60/20/20 splits (`13,620` / `7,541` / `7,662` `L=24` samples), training-only scaler/profiles, NPZ archives, PyTorch Dataset/DataLoader, and leakage/integration tests verified. |
 | **D4** | Outage simulation and reliability features | **Completed** | Implemented 21 outage conditions (17 primary + 4 held-out `two_burst`), causal imputation with training-only fallback, staleness normalization, `V1–V4` `TrafficGuardRobustDataset`, benchmarks, 9 figures, and adversarial causality tests. |
 | **D5** | Neural network architectures | **Completed** | Implemented `TrafficCNN`, `TrafficLSTM`, `TrafficCNNLSTM`, `build_model` factory, inspection/analytical parameter verification (all 12 combinations), CPU/CUDA benchmarks, 7 figures, and unit/integration tests. |
-| **D6** | Training infrastructure | Not Started | Planned: reproducible training loop, early stopping, multi-seed runs, checkpointing. |
+| **D6** | Training infrastructure | **Completed** | Implemented `SharedValidationProtocol`, `EarlyStopping`, atomic `weights_only=True` checkpointing & resume, `train_single_experiment`, `Persistence`/`Seasonal`/`XGBoost` baselines, 36-run registry, 4 neural + baseline pilots, 5 figures, and regression tests. |
 | **D7** | Research experiments and evaluation | Not Started | Planned: V1–V4 experiments across architectures, outage patterns, and efficiency benchmarks. |
 | **D8** | Interactive dashboard | Not Started | Planned: Streamlit research dashboard under `dashboard/`. |
 | **D9** | Testing and quality assurance | Not Started | Planned: comprehensive unit & integration suites under `tests/unit/` and `tests/integration/`. |
@@ -87,3 +87,17 @@ Last updated: 2026-12-05
 - [x] Implement & run `scripts/verify_models.py` and `scripts/benchmark_models.py` (generating JSON/CSV metrics, feasibility estimate, and 7 figures)
 - [x] Document architectures in `docs/architectures/{cnn,lstm,cnn_lstm}.md`, `docs/model_architectures.md`, `docs/technical_specification.md`, `README.md`, and `AGENTS.md`
 - [x] Verify all 12 model tests, synthetic sanity learning, `state_dict` reload, `pytest`, `ruff`, `pip check`, and D3/D4 integrity
+
+---
+
+## Phase D6 Checklist
+
+- [x] Create D5 local checkpoint commit (`feat: implement and verify CNN LSTM and hybrid forecasting architectures`)
+- [x] Implement raw-unit forecasting metrics & sample-weighted `MetricAccumulator` (`src/trafficguard/evaluation/metrics.py`, `prediction.py`)
+- [x] Implement Persistence, Seasonal Average, Standard XGBoost (`V1`), and Robust XGBoost (`V4`) baselines (`src/trafficguard/evaluation/baselines.py`)
+- [x] Implement `resolve_device`, `EarlyStopping`, `SharedValidationProtocol`, atomic `weights_only=True` checkpointing, `TrainingHistory`, and `RunManifest` (`src/trafficguard/training/`)
+- [x] Implement resumable `train_single_experiment` with strict test-data isolation (`src/trafficguard/training/trainer.py`)
+- [x] Implement CLI tools (`train_model.py`, `train_baselines.py`, `plan_experiments.py`, `verify_training.py`)
+- [x] Execute interruption-recovery equivalence test, CPU smoke test, 4 genuine-data neural pilots, bounded baseline pilots, and generate 5 pilot figures
+- [x] Document methodology & protocol in `docs/training_methodology.md`, `docs/experiment_protocol.md`, `configs/default.yaml`, `README.md`, `AGENTS.md`, and `docs/technical_specification.md`
+- [x] Verify unit tests, baseline tests, 14 mandatory regression/integration checks, `pytest`, `ruff`, `pip check`, and D3/D4/D5 integrity

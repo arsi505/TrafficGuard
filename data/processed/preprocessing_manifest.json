@@ -1,7 +1,7 @@
 {
   "phase": "D3",
   "scientific_fingerprint_sha256": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
-  "git_revision": "3632b5ab018678c76a9be60401901bc946cae8a2",
+  "git_revision": "41f8a62d9562643896b8041982c027df7dc31023",
   "source_dataset": {
     "path": "data/raw/Metro_Interstate_Traffic_Volume.csv.gz",
     "sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07"

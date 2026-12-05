@@ -91,11 +91,10 @@ class TrafficGuardWindowDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
 
 def resolve_pin_memory(device: str = "auto") -> bool:
     """Enable DataLoader pinned memory only when CUDA execution is selected and usable."""
-    if device == "cpu":
+    spec = device.strip().lower()
+    if spec == "cpu":
         return False
-    if device == "cuda":
-        return bool(torch.cuda.is_available())
-    if device == "auto":
+    if spec == "cuda" or spec.startswith("cuda:") or spec == "auto":
         return bool(torch.cuda.is_available())
     raise ValueError(f"Unsupported device setting: {device!r}")
 

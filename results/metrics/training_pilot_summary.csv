@@ -1,0 +1,5 @@
+label,run_id,architecture,version,seed,device_resolved,completed_epochs,best_epoch,best_val_mixed_mae,best_val_clean_mae,final_train_mae,dataset_prep_sec,mean_epoch_runtime_sec,mean_aug_time_sec,mean_train_compute_sec,mean_val_time_sec,total_runtime_sec,max_cuda_allocated_mb,max_cuda_reserved_mb
+cnn_V4,pilot_cnn_v4_seed42_5f1aa042,cnn,V4,42,cuda:0,2,1,295.6515,274.0829,314.806,1.4581,4.29,0.754,3.1897,0.3461,12.9964,19.822,26.0
+lstm_V4,pilot_lstm_v4_seed42_d56dbe9c,lstm,V4,42,cuda:0,2,1,350.1628,340.0401,428.6033,1.4373,2.0512,0.7716,1.0269,0.2526,6.403,47.625,72.0
+cnn_lstm_V4,pilot_cnn_lstm_v4_seed42_12673e12,cnn_lstm,V4,42,cuda:0,2,1,321.8455,299.9761,412.6626,1.437,1.9382,0.776,0.8547,0.3074,6.1962,48.642,72.0
+cnn_lstm_V1,pilot_cnn_lstm_v1_seed42_e493e468,cnn_lstm,V1,42,cuda:0,2,0,561.822,331.3489,276.1357,0.1078,1.066,0.0,0.786,0.2799,3.167,48.67,72.0

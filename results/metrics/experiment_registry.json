@@ -1,0 +1,497 @@
+{
+  "phase": "D7_plan_generated_in_D6",
+  "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+  "counts": {
+    "neural_runs": 36,
+    "baseline_definitions": 8,
+    "primary_scenarios": 17,
+    "held_out_scenarios": 4,
+    "total_scenarios": 21,
+    "neural_primary_evaluations": 612,
+    "neural_held_out_evaluations": 144,
+    "neural_total_evaluations": 756,
+    "baseline_total_evaluations": 168
+  },
+  "neural_runs": [
+    {
+      "run_id": "production_cnn_v1_seed42_bff614d1",
+      "config_fingerprint": "bff614d13f89514001e8fac6910b401a5c7338660ffd22879e35fda989a7e4ba",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn/V1/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v1_seed123_3b600cb4",
+      "config_fingerprint": "3b600cb4de288de8d795f897e10cbb70ffdbe5751207333db79af044e5bc662e",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn/V1/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v1_seed2026_53b1ab90",
+      "config_fingerprint": "53b1ab90f22d0e734d75433115c6bccf735edafdc75b9cb8437684ed25c0bc55",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn/V1/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v2_seed42_057826bf",
+      "config_fingerprint": "057826bfb84f6d503cc6596f2a801510ae56d2cc0b58320f3306484d3956832f",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn/V2/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v2_seed123_ac9ef274",
+      "config_fingerprint": "ac9ef274497a173b35c0fb61db4809180846bdd24ab4f4325a65b4e5d6d5e785",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn/V2/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v2_seed2026_5c801376",
+      "config_fingerprint": "5c80137696fea125056573a873039dfc9a1467d2cb2a0b6a3da74cdd7252699d",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn/V2/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v3_seed42_132ce4ca",
+      "config_fingerprint": "132ce4caa143f67993919165fdee2df6cc5ed7a103a77eff4be62838fc204f4d",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn/V3/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v3_seed123_a94a6de5",
+      "config_fingerprint": "a94a6de54d71c5ad8ad2df9e4245daf98268e134ba6dda6e68bef9564ec97161",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn/V3/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v3_seed2026_ad2c7ec1",
+      "config_fingerprint": "ad2c7ec15c81502ae2a9192c4c6eb95c50b64c46fec730ec213b005cfaccc5be",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn/V3/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v4_seed42_0fd152df",
+      "config_fingerprint": "0fd152df60ee4991029f1be5872ee27e435a962003c8df41eec6f6d0d226e39d",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn/V4/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v4_seed123_87de521d",
+      "config_fingerprint": "87de521d10ed8c5e8ef3da030e61b4e0c6afd33b8802b3ac73fa63d9b3e83414",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn/V4/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_v4_seed2026_a9b7d5d5",
+      "config_fingerprint": "a9b7d5d5c0b0abb2b2504b8b12d3f70baccb3ea0d022f181d318ae5dfb2fa239",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn/V4/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v1_seed42_1e1d2b1a",
+      "config_fingerprint": "1e1d2b1a19f7827062797ea8f919c98908f1265b073f45f8005efcb7eb58848a",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/lstm/V1/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v1_seed123_71130252",
+      "config_fingerprint": "71130252b02bf32541c0060ccc767ea8d7ab49d6b2f4dc547eeabc8e2b90086b",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/lstm/V1/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v1_seed2026_b1dac2f1",
+      "config_fingerprint": "b1dac2f149ef703b06806679dd06a206197f9f91fbed6fcdce1e798b9e6d6236",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/lstm/V1/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v2_seed42_846ac3b9",
+      "config_fingerprint": "846ac3b98d4e8cd052ea7ac7b755af20547ad725ecd66dde777b16bfe00e3cca",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/lstm/V2/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v2_seed123_0cca36fc",
+      "config_fingerprint": "0cca36fcac9bc92bf67e68ed9660eb644acd04a3115afa5d32cb2c15564d055d",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/lstm/V2/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v2_seed2026_b5259e54",
+      "config_fingerprint": "b5259e54e43b02c8ea8d039b6dc15b089acfb7692e11d800eeae216417b9ce71",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/lstm/V2/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v3_seed42_17bc535f",
+      "config_fingerprint": "17bc535fcc3972280368fb1587b9def5f67d1ed9edd398f2cd1dbeb58d9524e0",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/lstm/V3/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v3_seed123_3f3e98ba",
+      "config_fingerprint": "3f3e98ba2a0346e04bc9b2183d1eba8e2d7a76f805bf1b3eddc77e45337342de",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/lstm/V3/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v3_seed2026_082cffbd",
+      "config_fingerprint": "082cffbd15b6ac46e95c2cce6bbb719357dbe72323bf88cec9889a9c2511fe72",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/lstm/V3/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v4_seed42_a3623318",
+      "config_fingerprint": "a362331862060b1f44a17ccae76c8083fdddaf290d7231f1ce36e1530b9e4c29",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/lstm/V4/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v4_seed123_181f1ae5",
+      "config_fingerprint": "181f1ae5f0aab8a3d4572d73116f4c41fc7b1183471875d7f307decf0257e656",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/lstm/V4/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_lstm_v4_seed2026_6c1b7acc",
+      "config_fingerprint": "6c1b7acc540b9e5840443d40f1313417cc3867dbcea2a2f52d08891cb4607d54",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/lstm/V4/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed42_49a3c65f",
+      "config_fingerprint": "49a3c65f839b537885a54ec5cb577016bca744af60a7aa9d19f17966ac86bb2d",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V1/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed123_7dffba15",
+      "config_fingerprint": "7dffba15157cf20615fb9a36972f426da8c031a662c4f81384d204401f050d07",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V1/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed2026_f3be9473",
+      "config_fingerprint": "f3be9473471ee2a72d54dea09705dfefa49045c41b1d06e2fb66f102a2475c84",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V1/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed42_12e82513",
+      "config_fingerprint": "12e82513dfda9da9c2df27e7b2c960a9d87841131782ffdc50ad20c9f12dffc0",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V2/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed123_59281a5b",
+      "config_fingerprint": "59281a5bfb1ffd69bdf42d7031ebbd6d3dff1a7baaae1084da64514382dd0493",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V2/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed2026_8e71c444",
+      "config_fingerprint": "8e71c444f4661e918c07ae4b2160f43e129122f01b5117ad68ce374af510bb64",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V2/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed42_f1f89028",
+      "config_fingerprint": "f1f89028d41069247164fd987997321247ecb2372916328cfe1c5479f7fa6eba",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V3/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed123_6a8a9cdb",
+      "config_fingerprint": "6a8a9cdb7251034bbf04d33f1b9aedb6582aae71b858e2eed697e3f12e64e6e5",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V3/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed2026_92a0b048",
+      "config_fingerprint": "92a0b048b94dfb99d05df6d61e9c1e3d3ce5b0f499427708e29f4a3a5d0bbeba",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V3/seed_2026",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed42_7923f11f",
+      "config_fingerprint": "7923f11ff275f3a54da82485bc154cb87f9c66de4ca00bdb22ef4097edbe6f25",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 42,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V4/seed_42",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed123_a9813e74",
+      "config_fingerprint": "a9813e7464e0419feb0349b0ca57c13cebb6670b293b7382b69afd61c2a3fa9c",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 123,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V4/seed_123",
+      "status": "pending"
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed2026_7992d185",
+      "config_fingerprint": "7992d1855eec9455ed5eee37aed0fe5776f4811962fa6d4600e77e1af02c86f5",
+      "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+      "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 2026,
+      "checkpoint_dir": "checkpoints/production/cnn_lstm/V4/seed_2026",
+      "status": "pending"
+    }
+  ],
+  "baseline_runs": [
+    {
+      "run_id": "baseline_persistence",
+      "baseline": "persistence",
+      "variant": "V1_mask_aware",
+      "seed": null,
+      "requires_training": false
+    },
+    {
+      "run_id": "baseline_seasonal_average",
+      "baseline": "seasonal_average",
+      "variant": "training_profiles",
+      "seed": null,
+      "requires_training": false
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed42",
+      "baseline": "xgboost_standard",
+      "variant": "V1",
+      "seed": 42,
+      "requires_training": true
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed123",
+      "baseline": "xgboost_standard",
+      "variant": "V1",
+      "seed": 123,
+      "requires_training": true
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed2026",
+      "baseline": "xgboost_standard",
+      "variant": "V1",
+      "seed": 2026,
+      "requires_training": true
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed42",
+      "baseline": "xgboost_robust",
+      "variant": "V4",
+      "seed": 42,
+      "requires_training": true
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed123",
+      "baseline": "xgboost_robust",
+      "variant": "V4",
+      "seed": 123,
+      "requires_training": true
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed2026",
+      "baseline": "xgboost_robust",
+      "variant": "V4",
+      "seed": 2026,
+      "requires_training": true
+    }
+  ],
+  "primary_scenarios": [
+    "clean",
+    "random_k3",
+    "random_k6",
+    "random_k9",
+    "random_k12",
+    "early_k3",
+    "early_k6",
+    "early_k9",
+    "early_k12",
+    "middle_k3",
+    "middle_k6",
+    "middle_k9",
+    "middle_k12",
+    "recent_k3",
+    "recent_k6",
+    "recent_k9",
+    "recent_k12"
+  ],
+  "held_out_scenarios": [
+    "two_burst_k3",
+    "two_burst_k6",
+    "two_burst_k9",
+    "two_burst_k12"
+  ]
+}

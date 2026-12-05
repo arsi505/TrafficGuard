@@ -1,0 +1,138 @@
+{
+  "phase": "D6",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+  "validation_first7_parity_v1_v4": true,
+  "interruption_recovery_verification": {
+    "device": "cpu",
+    "epochs_compared": 2,
+    "uninterrupted_epochs": 2,
+    "resumed_epochs": 2,
+    "epoch_progression_matches": true,
+    "bitwise_identical_weights": true,
+    "max_abs_weight_diff": 0.0,
+    "max_abs_val_mixed_mae_diff": 0.0,
+    "passed": true
+  },
+  "cpu_training_smoke": {
+    "device_resolved": "cpu",
+    "completed_epochs": 1,
+    "best_val_mixed_mae": 338.41895933335843,
+    "runtime_sec": 3.651,
+    "passed": true
+  },
+  "baseline_pilots": {
+    "mode": "pilot",
+    "seed": 42,
+    "baselines": {
+      "persistence": {
+        "val_mixed": {
+          "sample_count": 7541,
+          "mae": 1037.046545550988,
+          "rmse": 1598.1993209090651,
+          "mse_squared_units": 2554241.069354197,
+          "signed_mean_error": 12.52168147460549,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        },
+        "val_clean": {
+          "sample_count": 7541,
+          "mae": 592.8654024665163,
+          "rmse": 831.2318621775223,
+          "mse_squared_units": 690946.4086991115,
+          "signed_mean_error": 0.9866065508553242,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        }
+      },
+      "seasonal_average": {
+        "val_mixed": {
+          "sample_count": 7541,
+          "mae": 274.67890534592533,
+          "rmse": 444.95517451034465,
+          "mse_squared_units": 197985.10732353124,
+          "signed_mean_error": -82.9031468183889,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        },
+        "val_clean": {
+          "sample_count": 7541,
+          "mae": 274.67890534592533,
+          "rmse": 444.95517451034465,
+          "mse_squared_units": 197985.10732353124,
+          "signed_mean_error": -82.9031468183889,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        }
+      },
+      "xgboost_standard": {
+        "sample_count": 13620,
+        "flattened_features": 168,
+        "n_estimators": 30,
+        "model_dir": "D:\\TrafficGuard\\checkpoints\\pilot\\baselines\\xgboost_standard\\seed_42",
+        "val_mixed": {
+          "sample_count": 7541,
+          "mae": 681.6510960622296,
+          "rmse": 1007.9972462333138,
+          "mse_squared_units": 1016058.448413944,
+          "signed_mean_error": -121.60411359308696,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        },
+        "val_clean": {
+          "sample_count": 7541,
+          "mae": 436.74424906539565,
+          "rmse": 511.21464354825724,
+          "mse_squared_units": 261340.41177817172,
+          "signed_mean_error": -46.197812683243065,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        }
+      },
+      "xgboost_robust": {
+        "sample_count": 13620,
+        "flattened_features": 216,
+        "n_estimators": 30,
+        "model_dir": "D:\\TrafficGuard\\checkpoints\\pilot\\baselines\\xgboost_robust\\seed_42",
+        "val_mixed": {
+          "sample_count": 7541,
+          "mae": 481.70592829511173,
+          "rmse": 575.3759019095447,
+          "mse_squared_units": 331057.42849822197,
+          "signed_mean_error": -63.448064610079484,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        },
+        "val_clean": {
+          "sample_count": 7541,
+          "mae": 459.07044112627017,
+          "rmse": 544.8423404747456,
+          "mse_squared_units": 296853.1759739986,
+          "signed_mean_error": -51.310866579107135,
+          "negative_prediction_count": 0,
+          "negative_prediction_pct": 0.0
+        }
+      }
+    }
+  },
+  "experiment_registry_counts": {
+    "neural_runs": 36,
+    "baseline_definitions": 8,
+    "primary_scenarios": 17,
+    "held_out_scenarios": 4,
+    "total_scenarios": 21,
+    "neural_primary_evaluations": 612,
+    "neural_held_out_evaluations": 144,
+    "neural_total_evaluations": 756,
+    "baseline_total_evaluations": 168
+  },
+  "figures_generated": [
+    "01_pilot_train_val_loss_curves",
+    "02_pilot_mixed_val_mae_curves",
+    "03_pilot_clean_val_mae_curves",
+    "04_pilot_epoch_runtime_comparison",
+    "05_pilot_peak_gpu_memory_comparison"
+  ],
+  "all_checks_passed": true
+}
