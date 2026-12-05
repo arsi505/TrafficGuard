@@ -1,0 +1,555 @@
+{
+  "evaluation_seed": 2026,
+  "sequence_length": 24,
+  "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "principal_scenario_count": 17,
+  "held_out_scenario_count": 4,
+  "total_scenario_count": 21,
+  "scenarios": [
+    {
+      "scenario_id": "clean",
+      "pattern": "clean",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "contiguous_duration_hours": 0,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "random_k3",
+      "pattern": "random",
+      "missing_count": 3,
+      "missing_pct": 12.5,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "random_k6",
+      "pattern": "random",
+      "missing_count": 6,
+      "missing_pct": 25.0,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "random_k9",
+      "pattern": "random",
+      "missing_count": 9,
+      "missing_pct": 37.5,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "random_k12",
+      "pattern": "random",
+      "missing_count": 12,
+      "missing_pct": 50.0,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "early_k3",
+      "pattern": "early",
+      "missing_count": 3,
+      "missing_pct": 12.5,
+      "contiguous_duration_hours": 3,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "early_k6",
+      "pattern": "early",
+      "missing_count": 6,
+      "missing_pct": 25.0,
+      "contiguous_duration_hours": 6,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "early_k9",
+      "pattern": "early",
+      "missing_count": 9,
+      "missing_pct": 37.5,
+      "contiguous_duration_hours": 9,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "early_k12",
+      "pattern": "early",
+      "missing_count": 12,
+      "missing_pct": 50.0,
+      "contiguous_duration_hours": 12,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "middle_k3",
+      "pattern": "middle",
+      "missing_count": 3,
+      "missing_pct": 12.5,
+      "contiguous_duration_hours": 3,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "middle_k6",
+      "pattern": "middle",
+      "missing_count": 6,
+      "missing_pct": 25.0,
+      "contiguous_duration_hours": 6,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "middle_k9",
+      "pattern": "middle",
+      "missing_count": 9,
+      "missing_pct": 37.5,
+      "contiguous_duration_hours": 9,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "middle_k12",
+      "pattern": "middle",
+      "missing_count": 12,
+      "missing_pct": 50.0,
+      "contiguous_duration_hours": 12,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "recent_k3",
+      "pattern": "recent",
+      "missing_count": 3,
+      "missing_pct": 12.5,
+      "contiguous_duration_hours": 3,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "recent_k6",
+      "pattern": "recent",
+      "missing_count": 6,
+      "missing_pct": 25.0,
+      "contiguous_duration_hours": 6,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "recent_k9",
+      "pattern": "recent",
+      "missing_count": 9,
+      "missing_pct": 37.5,
+      "contiguous_duration_hours": 9,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "recent_k12",
+      "pattern": "recent",
+      "missing_count": 12,
+      "missing_pct": 50.0,
+      "contiguous_duration_hours": 12,
+      "included_in_training_pool": true,
+      "is_held_out": false
+    },
+    {
+      "scenario_id": "two_burst_k3",
+      "pattern": "two_burst",
+      "missing_count": 3,
+      "missing_pct": 12.5,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": false,
+      "is_held_out": true
+    },
+    {
+      "scenario_id": "two_burst_k6",
+      "pattern": "two_burst",
+      "missing_count": 6,
+      "missing_pct": 25.0,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": false,
+      "is_held_out": true
+    },
+    {
+      "scenario_id": "two_burst_k9",
+      "pattern": "two_burst",
+      "missing_count": 9,
+      "missing_pct": 37.5,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": false,
+      "is_held_out": true
+    },
+    {
+      "scenario_id": "two_burst_k12",
+      "pattern": "two_burst",
+      "missing_count": 12,
+      "missing_pct": 50.0,
+      "contiguous_duration_hours": null,
+      "included_in_training_pool": false,
+      "is_held_out": true
+    }
+  ],
+  "partitions": {
+    "validation": {
+      "sample_count": 7541,
+      "sample_id_range": [
+        0,
+        7540
+      ],
+      "scenarios": {
+        "clean": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 0,
+          "masks_sha256": "3be713fe487d253ac751ac0e01abf6f10caf1983f4dae65bae08037a1f698cd7"
+        },
+        "random_k3": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 22623,
+          "masks_sha256": "b3da1e54baff02875f24fcc7bab0ca316ee0deb88eb3a540e42e7b24ce919f4a"
+        },
+        "random_k6": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 45246,
+          "masks_sha256": "3a181c680a4383040e4e168aa1a0cb5ed3f5acdb8caeea65455b3028153bebdc"
+        },
+        "random_k9": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 67869,
+          "masks_sha256": "1cbec72fd8dc2b735aa109cf894365c8dba59a4ca7baeaf0793c6dceb3d4dec0"
+        },
+        "random_k12": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 90492,
+          "masks_sha256": "cfb776d251ac924e31b09659d00751c837089bfd74659e32808f2a49e7a16575"
+        },
+        "early_k3": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 22623,
+          "masks_sha256": "694da97ff329a6ecc7c8617b83c2e61a2cf3e070c46bed8232c18af288dd1b0b"
+        },
+        "early_k6": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 45246,
+          "masks_sha256": "afca371efb7bb988171f38f0158bdef833da69ec25474359ec11ba4bd03ef3cc"
+        },
+        "early_k9": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 67869,
+          "masks_sha256": "47eeb3f3cc6b8be7980918929cca0392e1200032e26e0701ce8518a77a67816d"
+        },
+        "early_k12": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 90492,
+          "masks_sha256": "94767ed95e7e021a3f9c746c51f8e2fe2f277aecaea8b28b70fcde7528cbc7b8"
+        },
+        "middle_k3": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 22623,
+          "masks_sha256": "bbf0c56ce53f35f90a96bc5a2d3643ccbb17fc3ffa33b640e268c5cbb4415343"
+        },
+        "middle_k6": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 45246,
+          "masks_sha256": "8782dd9d523c9c92aace633274a5f8c41c13991f192639035aab17c9a62972f8"
+        },
+        "middle_k9": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 67869,
+          "masks_sha256": "f3c1771644358739e4e662c1664188876de2a85bed9c060edc4711d6067e6d67"
+        },
+        "middle_k12": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 90492,
+          "masks_sha256": "74c4719a54de8a1a27a22620e708582203c718d369f6ec5fe31014fb13ab8275"
+        },
+        "recent_k3": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 22623,
+          "masks_sha256": "dbcc82359a0ee8f234c6ff588b862314daaee688fd7fca098fb0f6dafcabdfc3"
+        },
+        "recent_k6": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 45246,
+          "masks_sha256": "ff4c16ee1eb3ee1959f7a71a111157061e3522d50c6348844e34e00fbe4c17e5"
+        },
+        "recent_k9": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 67869,
+          "masks_sha256": "1b5856a8470b5a1a61f8f9e41f53e776e99e04a4cbfe0ca1f042ce696e5c0f12"
+        },
+        "recent_k12": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 90492,
+          "masks_sha256": "101347fc39c194064b359d74b0914db21e84a3cbbb4f4019c209ceda322759ba"
+        },
+        "two_burst_k3": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 22623,
+          "masks_sha256": "ca0fe4e3b29573907c43eb8629269cd82048f6e914aebddc3a94fac55eeb5ddd"
+        },
+        "two_burst_k6": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 45246,
+          "masks_sha256": "ffe24cd60e5dd1e576c2143fcf4f3a69d065bb6fcd1158e19181ae5f60c5132c"
+        },
+        "two_burst_k9": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 67869,
+          "masks_sha256": "55d56aec60b191d342d309248057a874a78456f39a78cce15ea7fe043d09dbed"
+        },
+        "two_burst_k12": {
+          "shape": [
+            7541,
+            24
+          ],
+          "total_missing_entries": 90492,
+          "masks_sha256": "e3ee639901e05eb7dd22732706cd387cf776c5b4a9804b0707dd049bff453688"
+        }
+      }
+    },
+    "test": {
+      "sample_count": 7662,
+      "sample_id_range": [
+        0,
+        7661
+      ],
+      "scenarios": {
+        "clean": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 0,
+          "masks_sha256": "eaeecb696bb4633da364bc487451ccef32df175a9d83eb78a171aeb95ed5d215"
+        },
+        "random_k3": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 22986,
+          "masks_sha256": "41bb19ee504e64b9701e2b19baaebb8d2dc453ed7f26fa450911c9daf987b9f6"
+        },
+        "random_k6": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 45972,
+          "masks_sha256": "f190d94caf6f0b950fa7ff8f2855ddf46b6bb7ad408bd1943558fb9180c825fe"
+        },
+        "random_k9": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 68958,
+          "masks_sha256": "29cf17287f407c9da2f3ae9aa563c45132b5c71d15ff99483fd4aa7848385904"
+        },
+        "random_k12": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 91944,
+          "masks_sha256": "237376140d4000ffea828060694ea426671b3e55635d80350bd56da26921a9e6"
+        },
+        "early_k3": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 22986,
+          "masks_sha256": "2f68a609392da5d53bbcc74c07ffbc296acac0403fd93557f111126a39da99f5"
+        },
+        "early_k6": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 45972,
+          "masks_sha256": "06e78f3dc441551afd355a5418bb407852b1b3980579975eb8ee172baf025ab0"
+        },
+        "early_k9": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 68958,
+          "masks_sha256": "4bafd59f7fe760e3a37ad9d39f317e0749ad465305b62a1a5e94029b07ab4b1f"
+        },
+        "early_k12": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 91944,
+          "masks_sha256": "80d4d363ae4415eb817ef6bf7c89f964109464dfad81b9478e48bf940695b105"
+        },
+        "middle_k3": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 22986,
+          "masks_sha256": "85a27a5adbfb052407500d9a474bcf3c32f0bf2ab0ce75015d098394ae1b17a0"
+        },
+        "middle_k6": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 45972,
+          "masks_sha256": "51e81313fcc24582d383e6b45152ee824c72935734ae0a7372ea2f2f9ee72b75"
+        },
+        "middle_k9": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 68958,
+          "masks_sha256": "b69c55cd14acad7fa42411a84b42c85275578cb06088fce5e0a1031e70ea389c"
+        },
+        "middle_k12": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 91944,
+          "masks_sha256": "7ec41b9e292ccdf60a0f63aa89a0c4ff31faa6dfc222d4276ad2450f3a9cbc05"
+        },
+        "recent_k3": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 22986,
+          "masks_sha256": "87ca3de3b4ef41e707ed22cab1c2c210c3c4c69465c7ccc572808b8194c7178f"
+        },
+        "recent_k6": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 45972,
+          "masks_sha256": "fae6469926fffee8e5070050e64b66d5bb4310a4ad963fc95fd824353e3fe0d5"
+        },
+        "recent_k9": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 68958,
+          "masks_sha256": "0966ac16f6ab5fe771768f6c8b4a0ba97011036ebc4bc8b770e5564e187b5281"
+        },
+        "recent_k12": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 91944,
+          "masks_sha256": "5a065cc964393e8b8c75ef3601447012ab91f69000227d94df03aa42177cbbe7"
+        },
+        "two_burst_k3": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 22986,
+          "masks_sha256": "d8c73fe0980942e3b4cdeea8b41f639a4a7e70bf54cc2f1863dffd9d46ad1ab2"
+        },
+        "two_burst_k6": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 45972,
+          "masks_sha256": "7aa1bc307b517f5f0255989e3fb517b5803b0799d373d131fa2405344539a64a"
+        },
+        "two_burst_k9": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 68958,
+          "masks_sha256": "3fe6234602956305427b895645b003778ff6015fb84937f195a1c0fe4e3e5d28"
+        },
+        "two_burst_k12": {
+          "shape": [
+            7662,
+            24
+          ],
+          "total_missing_entries": 91944,
+          "masks_sha256": "ab716d51ae4190f7d7de1c32d2eb57927231c5f136fae11f21718d2c6bb15a6d"
+        }
+      }
+    }
+  }
+}

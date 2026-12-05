@@ -1,0 +1,91 @@
+{
+  "phase": "D4",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "experiment_seed": 42,
+  "evaluation_seed": 2026,
+  "fairness_and_parity": {
+    "v1_clean_vs_d3_max_abs_diff": 0.0,
+    "v2_v3_first7_exact_match": true,
+    "v2_v4_first7_exact_match": true,
+    "v3_v4_mask_exact_match": true,
+    "v2_v3_v4_masks_identical": true,
+    "targets_identical_across_versions": true,
+    "training_masks_vary_across_epochs": true,
+    "eval_masks_identical_v1_vs_v4": true,
+    "eval_first7_identical_v1_vs_v4": true,
+    "clean_v4_mask_all_ones": true,
+    "clean_v4_staleness_all_zeros": true,
+    "all_checks_passed": true
+  },
+  "empirical_training_distribution": {
+    "sample_count": 13620,
+    "experiment_seed": 42,
+    "epoch": 0,
+    "expected_clean_probability": 0.2,
+    "observed_clean_count": 2605,
+    "observed_clean_proportion": 0.191263,
+    "observed_corrupted_count": 11015,
+    "observed_corrupted_proportion": 0.808737,
+    "held_out_selected_count": 0,
+    "pattern_counts": {
+      "random": 2800,
+      "early": 2794,
+      "middle": 2752,
+      "recent": 2669
+    },
+    "pattern_proportions_within_corrupted": {
+      "random": 0.254199,
+      "early": 0.253654,
+      "middle": 0.249841,
+      "recent": 0.242306
+    },
+    "severity_counts": {
+      "3": 2761,
+      "6": 2701,
+      "9": 2663,
+      "12": 2890
+    },
+    "severity_proportions_within_corrupted": {
+      "3": 0.250658,
+      "6": 0.245211,
+      "9": 0.241761,
+      "12": 0.262369
+    },
+    "scenario_counts": {
+      "clean": 2605,
+      "early_k12": 753,
+      "early_k3": 686,
+      "early_k6": 684,
+      "early_k9": 671,
+      "middle_k12": 696,
+      "middle_k3": 712,
+      "middle_k6": 666,
+      "middle_k9": 678,
+      "random_k12": 720,
+      "random_k3": 715,
+      "random_k6": 682,
+      "random_k9": 683,
+      "recent_k12": 721,
+      "recent_k3": 648,
+      "recent_k6": 669,
+      "recent_k9": 631
+    }
+  },
+  "scenario_counts": {
+    "principal": 17,
+    "held_out": 4,
+    "total": 21
+  },
+  "figures_generated": [
+    "01_outage_patterns_comparison",
+    "02_missingness_severities_comparison",
+    "03_original_vs_corrupted_traffic",
+    "04_original_vs_imputed_traffic",
+    "05_observation_mask_visualization",
+    "06_staleness_visualization",
+    "07_leading_outage_seasonal_fallback",
+    "08_held_out_two_burst_example",
+    "09_empirical_mixed_outage_distribution"
+  ]
+}

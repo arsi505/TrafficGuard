@@ -1,0 +1,152 @@
+{
+  "phase": "D3",
+  "runtime_seconds": 7.7732,
+  "process_rss_mb": 2037.2,
+  "scientific_fingerprint_sha256": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "cleaning_summary": {
+    "raw_rows": 48204,
+    "exact_duplicates_removed": 17,
+    "conflicting_timestamps_excluded": 0,
+    "final_unique_timestamps": 40575,
+    "continuous_segments": 2589,
+    "holiday_hours": {
+      "0": 53
+    }
+  },
+  "scaler_summary": {
+    "training_mean": 3262.318710207435,
+    "training_std": 1991.1560727537096,
+    "training_observation_count": 24345
+  },
+  "arrays": {
+    "train": {
+      "X_shape": [
+        13620,
+        24,
+        7
+      ],
+      "y_shape": [
+        13620,
+        1
+      ],
+      "y_raw_shape": [
+        13620,
+        1
+      ],
+      "traffic_raw_shape": [
+        13620,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    },
+    "validation": {
+      "X_shape": [
+        7541,
+        24,
+        7
+      ],
+      "y_shape": [
+        7541,
+        1
+      ],
+      "y_raw_shape": [
+        7541,
+        1
+      ],
+      "traffic_raw_shape": [
+        7541,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    },
+    "test": {
+      "X_shape": [
+        7662,
+        24,
+        7
+      ],
+      "y_shape": [
+        7662,
+        1
+      ],
+      "y_raw_shape": [
+        7662,
+        1
+      ],
+      "traffic_raw_shape": [
+        7662,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    }
+  },
+  "dataloader_verification": {
+    "batch_size": 128,
+    "train_batches": 107,
+    "val_batches": 59,
+    "test_batches": 60,
+    "sample_batch_X_shape": [
+      128,
+      24,
+      7
+    ],
+    "sample_batch_y_shape": [
+      128,
+      1
+    ],
+    "cuda_available": true,
+    "cuda_batch_transfer_ok": true
+  },
+  "outputs": {
+    "interim_cleaned_csv": {
+      "path": "data/interim/traffic_cleaned.csv",
+      "size_bytes": 1595194,
+      "sha256": "17f70df9ea37dc415f250d1b7fd67862e69c1872ede6b59b237c52ae47910d0a"
+    },
+    "split_manifest": {
+      "path": "data/processed/split_manifest.json",
+      "size_bytes": 911,
+      "sha256": "c202198ded9f6dc1389669f1bd8e6a06bafd31825794b7f7461cdc877e6bf13b"
+    },
+    "scaler": {
+      "path": "data/processed/scaler.json",
+      "size_bytes": 609,
+      "sha256": "a2ec0b1ffd42adb60ea6f86515429453f553fc4310897ee4fa2ec9ab495d6751"
+    },
+    "historical_profiles": {
+      "path": "data/processed/historical_profiles.json",
+      "size_bytes": 27509,
+      "sha256": "787a6170241f2884f6c00a7e313d1bf63bce8ef169bebbbbba0950c4089c7dc5"
+    },
+    "train_npz": {
+      "path": "data/processed/train.npz",
+      "size_bytes": 10897804,
+      "sha256": "83cbf6af01f15df0a5c5c7705f0b14be73642f4376884a24ab1f03a37c6c9ce8"
+    },
+    "validation_npz": {
+      "path": "data/processed/validation.npz",
+      "size_bytes": 6034604,
+      "sha256": "6287715351de5a5ef729cc436fc0c81341d8cb40fdfec0b21a89e0c4c10a39fe"
+    },
+    "test_npz": {
+      "path": "data/processed/test.npz",
+      "size_bytes": 6131404,
+      "sha256": "a7e736d4d05e6b2165121e3b47da905c94443f28166069c6b41b2f41baf881c9"
+    }
+  },
+  "figures_generated": [
+    "01_cleaning_and_sample_progression",
+    "02_chronological_splits",
+    "03_example_24h_window_and_target",
+    "04_original_vs_standardized_traffic",
+    "05_cyclical_hour_encoding",
+    "06_cyclical_weekday_encoding"
+  ]
+}

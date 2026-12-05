@@ -67,6 +67,8 @@ logs/*
 *.log
 results/metrics/*
 !results/metrics/.gitkeep
+!results/metrics/*.json
+!results/metrics/*.csv
 results/figures/*
 !results/figures/.gitkeep
 results/predictions/*

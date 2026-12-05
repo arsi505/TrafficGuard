@@ -1,0 +1,942 @@
+{
+  "dataset_metadata": {
+    "name": "Metro Interstate Traffic Volume",
+    "dataset_id": 492,
+    "doi": "10.24432/C5X60B",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "source_file": "Metro_Interstate_Traffic_Volume.csv.gz",
+    "source_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+    "timezone_note": "Local US Central Time (America/Chicago; subject to daylight saving time transitions)"
+  },
+  "schema_validation": {
+    "is_structurally_valid": true,
+    "has_data_quality_issues": false,
+    "row_count": 48204,
+    "column_count": 9,
+    "actual_columns": [
+      "holiday",
+      "temp",
+      "rain_1h",
+      "snow_1h",
+      "clouds_all",
+      "weather_main",
+      "weather_description",
+      "date_time",
+      "traffic_volume"
+    ],
+    "missing_columns": [],
+    "extra_columns": [],
+    "column_order_matches": true,
+    "raw_dtypes": {
+      "holiday": "str",
+      "temp": "float64",
+      "rain_1h": "float64",
+      "snow_1h": "float64",
+      "clouds_all": "int64",
+      "weather_main": "str",
+      "weather_description": "str",
+      "date_time": "str",
+      "traffic_volume": "int64"
+    },
+    "parsed_dtypes": {
+      "temp": "float64",
+      "rain_1h": "float64",
+      "snow_1h": "float64",
+      "clouds_all": "int64",
+      "traffic_volume": "int64",
+      "date_time": "datetime64[us]",
+      "holiday": "string",
+      "weather_main": "string",
+      "weather_description": "string"
+    },
+    "null_counts": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "empty_string_counts": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "non_numeric_counts": {
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "traffic_volume": 0
+    },
+    "infinite_counts": {
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "traffic_volume": 0
+    },
+    "invalid_timestamp_count": 0,
+    "empty_row_count": 0,
+    "categorical_summaries": {
+      "holiday": {
+        "unique_count": 12,
+        "empty_or_token_count": 0,
+        "none_literal_count": 48143,
+        "unexpected_values": [],
+        "value_counts": {
+          "None": 48143,
+          "Labor Day": 7,
+          "Thanksgiving Day": 6,
+          "Christmas Day": 6,
+          "New Years Day": 6,
+          "Martin Luther King Jr Day": 6,
+          "Columbus Day": 5,
+          "Veterans Day": 5,
+          "Washingtons Birthday": 5,
+          "Memorial Day": 5,
+          "Independence Day": 5,
+          "State Fair": 5
+        }
+      },
+      "weather_main": {
+        "unique_count": 11,
+        "empty_or_token_count": 0,
+        "none_literal_count": 0,
+        "unexpected_values": [],
+        "value_counts": {
+          "Clouds": 15164,
+          "Clear": 13391,
+          "Mist": 5950,
+          "Rain": 5672,
+          "Snow": 2876,
+          "Drizzle": 1821,
+          "Haze": 1360,
+          "Thunderstorm": 1034,
+          "Fog": 912,
+          "Smoke": 20,
+          "Squall": 4
+        }
+      },
+      "weather_description": {
+        "unique_count": 38,
+        "empty_or_token_count": 0,
+        "none_literal_count": 0,
+        "unexpected_values": [],
+        "value_counts": {
+          "sky is clear": 11665,
+          "mist": 5950,
+          "overcast clouds": 5081,
+          "broken clouds": 4666,
+          "scattered clouds": 3461,
+          "light rain": 3372,
+          "few clouds": 1956,
+          "light snow": 1946,
+          "Sky is Clear": 1726,
+          "moderate rain": 1664,
+          "haze": 1360,
+          "light intensity drizzle": 1100,
+          "fog": 912,
+          "proximity thunderstorm": 673,
+          "drizzle": 651,
+          "heavy snow": 616,
+          "heavy intensity rain": 467,
+          "snow": 293,
+          "proximity shower rain": 136,
+          "thunderstorm": 125,
+          "heavy intensity drizzle": 64,
+          "thunderstorm with heavy rain": 63,
+          "thunderstorm with light rain": 54,
+          "proximity thunderstorm with rain": 52,
+          "thunderstorm with rain": 37,
+          "smoke": 20,
+          "very heavy rain": 18,
+          "thunderstorm with light drizzle": 15,
+          "light intensity shower rain": 13,
+          "proximity thunderstorm with drizzle": 13,
+          "light shower snow": 11,
+          "light rain and snow": 6,
+          "shower drizzle": 6,
+          "SQUALLS": 4,
+          "sleet": 3,
+          "freezing rain": 2,
+          "thunderstorm with drizzle": 2,
+          "shower snow": 1
+        }
+      }
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "dimensions": {
+    "raw_row_count": 48204,
+    "column_count": 9,
+    "columns": [
+      "holiday",
+      "temp",
+      "rain_1h",
+      "snow_1h",
+      "clouds_all",
+      "weather_main",
+      "weather_description",
+      "date_time",
+      "traffic_volume"
+    ],
+    "expected_columns_match": true,
+    "memory_usage_bytes": 5383891,
+    "memory_usage_mb": 5.1345,
+    "raw_dtypes": {
+      "holiday": "str",
+      "temp": "float64",
+      "rain_1h": "float64",
+      "snow_1h": "float64",
+      "clouds_all": "int64",
+      "weather_main": "str",
+      "weather_description": "str",
+      "date_time": "str",
+      "traffic_volume": "int64"
+    },
+    "parsed_dtypes": {
+      "temp": "float64",
+      "rain_1h": "float64",
+      "snow_1h": "float64",
+      "clouds_all": "int64",
+      "traffic_volume": "int64",
+      "date_time": "datetime64[us]",
+      "holiday": "string",
+      "weather_main": "string",
+      "weather_description": "string"
+    },
+    "earliest_valid_timestamp": "2012-10-02T09:00:00",
+    "latest_valid_timestamp": "2018-09-30T23:00:00",
+    "collection_duration_hours": 52550.0,
+    "collection_duration_days": 2189.5833333333335
+  },
+  "missing_values": {
+    "null_counts_per_column": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "empty_string_counts_per_column": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "non_numeric_counts_per_column": {
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "traffic_volume": 0
+    },
+    "infinite_counts_per_column": {
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "traffic_volume": 0
+    },
+    "invalid_timestamp_count": 0,
+    "missing_traffic_target_count": 0,
+    "holiday_none_literal_count": 48143,
+    "holiday_none_semantics": "Literal string 'None' denotes a non-holiday observation and is preserved as a valid category rather than treated as missing data."
+  },
+  "duplicates_and_conflicts": {
+    "exact_duplicate_excess_rows": 17,
+    "exact_duplicate_involved_rows": 34,
+    "unique_valid_timestamps": 40575,
+    "repeated_timestamp_groups": 5445,
+    "repeated_timestamp_rows": 13074,
+    "agreeing_traffic_groups": 5445,
+    "conflicting_traffic_groups": 0,
+    "conflicting_timestamp_rows": 0,
+    "agreeing_with_weather_differences_groups": 5430,
+    "weather_differences_among_repeated_groups": {
+      "holiday": 0,
+      "temp": 78,
+      "rain_1h": 9,
+      "snow_1h": 0,
+      "clouds_all": 32,
+      "weather_main": 5349,
+      "weather_description": 5386
+    },
+    "conflicting_timestamp_examples": [],
+    "consolidated_eligible_unique_timestamps": 40575
+  },
+  "temporal_continuity": {
+    "all_valid_unique_timestamps": {
+      "earliest_timestamp": "2012-10-02T09:00:00",
+      "latest_timestamp": "2018-09-30T23:00:00",
+      "collection_duration_hours": 52550.0,
+      "collection_duration_days": 2189.5833333333335,
+      "unique_timestamp_count": 40575,
+      "off_hour_timestamp_count": 0,
+      "expected_nominal_hourly_timestamps": 52551,
+      "absent_hourly_timestamps": 11976,
+      "missing_hour_pct": 22.78929040360792,
+      "intervals_equal_1h": 37986,
+      "intervals_exceeding_1h": 2588,
+      "intervals_below_1h": 0,
+      "missing_hours_by_year": {
+        "2012": 72,
+        "2013": 1466,
+        "2014": 4259,
+        "2015": 5167,
+        "2016": 946,
+        "2017": 47,
+        "2018": 19
+      },
+      "missing_hours_by_month": {
+        "2012-10": 44,
+        "2012-11": 14,
+        "2012-12": 14,
+        "2013-01": 139,
+        "2013-02": 78,
+        "2013-03": 138,
+        "2013-04": 13,
+        "2013-05": 5,
+        "2013-06": 70,
+        "2013-07": 35,
+        "2013-08": 118,
+        "2013-09": 288,
+        "2013-10": 384,
+        "2013-11": 154,
+        "2013-12": 44,
+        "2014-01": 41,
+        "2014-03": 6,
+        "2014-04": 42,
+        "2014-05": 82,
+        "2014-06": 406,
+        "2014-07": 133,
+        "2014-08": 621,
+        "2014-09": 720,
+        "2014-10": 744,
+        "2014-11": 720,
+        "2014-12": 744,
+        "2015-01": 744,
+        "2015-02": 672,
+        "2015-03": 744,
+        "2015-04": 720,
+        "2015-05": 744,
+        "2015-06": 571,
+        "2015-07": 4,
+        "2015-08": 14,
+        "2015-09": 68,
+        "2015-10": 257,
+        "2015-11": 324,
+        "2015-12": 305,
+        "2016-01": 283,
+        "2016-02": 187,
+        "2016-03": 272,
+        "2016-04": 119,
+        "2016-05": 24,
+        "2016-06": 7,
+        "2016-07": 6,
+        "2016-08": 1,
+        "2016-09": 9,
+        "2016-10": 20,
+        "2016-11": 2,
+        "2016-12": 16,
+        "2017-02": 15,
+        "2017-03": 4,
+        "2017-04": 9,
+        "2017-07": 6,
+        "2017-08": 1,
+        "2017-09": 4,
+        "2017-11": 4,
+        "2017-12": 4,
+        "2018-01": 2,
+        "2018-03": 11,
+        "2018-05": 1,
+        "2018-06": 1,
+        "2018-08": 4
+      },
+      "contiguous_segments": {
+        "segment_count": 2589,
+        "min_length_hours": 1,
+        "max_length_hours": 1915,
+        "median_length_hours": 2.0,
+        "mean_length_hours": 15.6720741599073,
+        "segments_ge_25h": 173,
+        "segments_ge_73h": 91
+      },
+      "missing_periods": {
+        "missing_period_count": 2588,
+        "total_missing_hours_from_gaps": 11976.0,
+        "min_missing_hours": 1.0,
+        "max_missing_hours": 7386.0,
+        "median_missing_hours": 1.0,
+        "mean_missing_hours": 4.6275115919629055,
+        "distribution_buckets": {
+          "1h": 2192,
+          "2-3h": 260,
+          "4-6h": 60,
+          "7-12h": 47,
+          "13-24h": 18,
+          "25-72h": 6,
+          ">72h": 5
+        },
+        "top_10_longest_gaps": [
+          {
+            "last_observed_timestamp": "2014-08-08T01:00:00",
+            "next_observed_timestamp": "2015-06-11T20:00:00",
+            "interval_hours": 7387.0,
+            "missing_hours": 7386.0,
+            "gap_start_expected": "2014-08-08T02:00:00",
+            "gap_end_expected": "2015-06-11T19:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-10-27T01:00:00",
+            "next_observed_timestamp": "2013-11-06T04:00:00",
+            "interval_hours": 243.0,
+            "missing_hours": 242.0,
+            "gap_start_expected": "2013-10-27T02:00:00",
+            "gap_end_expected": "2013-11-06T03:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-06-14T20:00:00",
+            "next_observed_timestamp": "2015-06-19T18:00:00",
+            "interval_hours": 118.0,
+            "missing_hours": 117.0,
+            "gap_start_expected": "2015-06-14T21:00:00",
+            "gap_end_expected": "2015-06-19T17:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-04-29T08:00:00",
+            "next_observed_timestamp": "2014-05-04T05:00:00",
+            "interval_hours": 117.0,
+            "missing_hours": 116.0,
+            "gap_start_expected": "2014-04-29T09:00:00",
+            "gap_end_expected": "2014-05-04T04:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-10-23T11:00:00",
+            "next_observed_timestamp": "2015-10-27T08:00:00",
+            "interval_hours": 93.0,
+            "missing_hours": 92.0,
+            "gap_start_expected": "2015-10-23T12:00:00",
+            "gap_end_expected": "2015-10-27T07:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-07-27T16:00:00",
+            "next_observed_timestamp": "2014-07-30T09:00:00",
+            "interval_hours": 65.0,
+            "missing_hours": 64.0,
+            "gap_start_expected": "2014-07-27T17:00:00",
+            "gap_end_expected": "2014-07-30T08:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-08-31T00:00:00",
+            "next_observed_timestamp": "2013-09-01T23:00:00",
+            "interval_hours": 47.0,
+            "missing_hours": 46.0,
+            "gap_start_expected": "2013-08-31T01:00:00",
+            "gap_end_expected": "2013-09-01T22:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-06-22T18:00:00",
+            "next_observed_timestamp": "2015-06-24T04:00:00",
+            "interval_hours": 34.0,
+            "missing_hours": 33.0,
+            "gap_start_expected": "2015-06-22T19:00:00",
+            "gap_end_expected": "2015-06-24T03:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-08-02T02:00:00",
+            "next_observed_timestamp": "2014-08-03T11:00:00",
+            "interval_hours": 33.0,
+            "missing_hours": 32.0,
+            "gap_start_expected": "2014-08-02T03:00:00",
+            "gap_end_expected": "2014-08-03T10:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-09-03T02:00:00",
+            "next_observed_timestamp": "2013-09-04T08:00:00",
+            "interval_hours": 30.0,
+            "missing_hours": 29.0,
+            "gap_start_expected": "2013-09-03T03:00:00",
+            "gap_end_expected": "2013-09-04T07:00:00"
+          }
+        ]
+      }
+    },
+    "eligible_non_conflicting_timestamps": {
+      "earliest_timestamp": "2012-10-02T09:00:00",
+      "latest_timestamp": "2018-09-30T23:00:00",
+      "collection_duration_hours": 52550.0,
+      "collection_duration_days": 2189.5833333333335,
+      "unique_timestamp_count": 40575,
+      "off_hour_timestamp_count": 0,
+      "expected_nominal_hourly_timestamps": 52551,
+      "absent_hourly_timestamps": 11976,
+      "missing_hour_pct": 22.78929040360792,
+      "intervals_equal_1h": 37986,
+      "intervals_exceeding_1h": 2588,
+      "intervals_below_1h": 0,
+      "missing_hours_by_year": {
+        "2012": 72,
+        "2013": 1466,
+        "2014": 4259,
+        "2015": 5167,
+        "2016": 946,
+        "2017": 47,
+        "2018": 19
+      },
+      "missing_hours_by_month": {
+        "2012-10": 44,
+        "2012-11": 14,
+        "2012-12": 14,
+        "2013-01": 139,
+        "2013-02": 78,
+        "2013-03": 138,
+        "2013-04": 13,
+        "2013-05": 5,
+        "2013-06": 70,
+        "2013-07": 35,
+        "2013-08": 118,
+        "2013-09": 288,
+        "2013-10": 384,
+        "2013-11": 154,
+        "2013-12": 44,
+        "2014-01": 41,
+        "2014-03": 6,
+        "2014-04": 42,
+        "2014-05": 82,
+        "2014-06": 406,
+        "2014-07": 133,
+        "2014-08": 621,
+        "2014-09": 720,
+        "2014-10": 744,
+        "2014-11": 720,
+        "2014-12": 744,
+        "2015-01": 744,
+        "2015-02": 672,
+        "2015-03": 744,
+        "2015-04": 720,
+        "2015-05": 744,
+        "2015-06": 571,
+        "2015-07": 4,
+        "2015-08": 14,
+        "2015-09": 68,
+        "2015-10": 257,
+        "2015-11": 324,
+        "2015-12": 305,
+        "2016-01": 283,
+        "2016-02": 187,
+        "2016-03": 272,
+        "2016-04": 119,
+        "2016-05": 24,
+        "2016-06": 7,
+        "2016-07": 6,
+        "2016-08": 1,
+        "2016-09": 9,
+        "2016-10": 20,
+        "2016-11": 2,
+        "2016-12": 16,
+        "2017-02": 15,
+        "2017-03": 4,
+        "2017-04": 9,
+        "2017-07": 6,
+        "2017-08": 1,
+        "2017-09": 4,
+        "2017-11": 4,
+        "2017-12": 4,
+        "2018-01": 2,
+        "2018-03": 11,
+        "2018-05": 1,
+        "2018-06": 1,
+        "2018-08": 4
+      },
+      "contiguous_segments": {
+        "segment_count": 2589,
+        "min_length_hours": 1,
+        "max_length_hours": 1915,
+        "median_length_hours": 2.0,
+        "mean_length_hours": 15.6720741599073,
+        "segments_ge_25h": 173,
+        "segments_ge_73h": 91
+      },
+      "missing_periods": {
+        "missing_period_count": 2588,
+        "total_missing_hours_from_gaps": 11976.0,
+        "min_missing_hours": 1.0,
+        "max_missing_hours": 7386.0,
+        "median_missing_hours": 1.0,
+        "mean_missing_hours": 4.6275115919629055,
+        "distribution_buckets": {
+          "1h": 2192,
+          "2-3h": 260,
+          "4-6h": 60,
+          "7-12h": 47,
+          "13-24h": 18,
+          "25-72h": 6,
+          ">72h": 5
+        },
+        "top_10_longest_gaps": [
+          {
+            "last_observed_timestamp": "2014-08-08T01:00:00",
+            "next_observed_timestamp": "2015-06-11T20:00:00",
+            "interval_hours": 7387.0,
+            "missing_hours": 7386.0,
+            "gap_start_expected": "2014-08-08T02:00:00",
+            "gap_end_expected": "2015-06-11T19:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-10-27T01:00:00",
+            "next_observed_timestamp": "2013-11-06T04:00:00",
+            "interval_hours": 243.0,
+            "missing_hours": 242.0,
+            "gap_start_expected": "2013-10-27T02:00:00",
+            "gap_end_expected": "2013-11-06T03:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-06-14T20:00:00",
+            "next_observed_timestamp": "2015-06-19T18:00:00",
+            "interval_hours": 118.0,
+            "missing_hours": 117.0,
+            "gap_start_expected": "2015-06-14T21:00:00",
+            "gap_end_expected": "2015-06-19T17:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-04-29T08:00:00",
+            "next_observed_timestamp": "2014-05-04T05:00:00",
+            "interval_hours": 117.0,
+            "missing_hours": 116.0,
+            "gap_start_expected": "2014-04-29T09:00:00",
+            "gap_end_expected": "2014-05-04T04:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-10-23T11:00:00",
+            "next_observed_timestamp": "2015-10-27T08:00:00",
+            "interval_hours": 93.0,
+            "missing_hours": 92.0,
+            "gap_start_expected": "2015-10-23T12:00:00",
+            "gap_end_expected": "2015-10-27T07:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-07-27T16:00:00",
+            "next_observed_timestamp": "2014-07-30T09:00:00",
+            "interval_hours": 65.0,
+            "missing_hours": 64.0,
+            "gap_start_expected": "2014-07-27T17:00:00",
+            "gap_end_expected": "2014-07-30T08:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-08-31T00:00:00",
+            "next_observed_timestamp": "2013-09-01T23:00:00",
+            "interval_hours": 47.0,
+            "missing_hours": 46.0,
+            "gap_start_expected": "2013-08-31T01:00:00",
+            "gap_end_expected": "2013-09-01T22:00:00"
+          },
+          {
+            "last_observed_timestamp": "2015-06-22T18:00:00",
+            "next_observed_timestamp": "2015-06-24T04:00:00",
+            "interval_hours": 34.0,
+            "missing_hours": 33.0,
+            "gap_start_expected": "2015-06-22T19:00:00",
+            "gap_end_expected": "2015-06-24T03:00:00"
+          },
+          {
+            "last_observed_timestamp": "2014-08-02T02:00:00",
+            "next_observed_timestamp": "2014-08-03T11:00:00",
+            "interval_hours": 33.0,
+            "missing_hours": 32.0,
+            "gap_start_expected": "2014-08-02T03:00:00",
+            "gap_end_expected": "2014-08-03T10:00:00"
+          },
+          {
+            "last_observed_timestamp": "2013-09-03T02:00:00",
+            "next_observed_timestamp": "2013-09-04T08:00:00",
+            "interval_hours": 30.0,
+            "missing_hours": 29.0,
+            "gap_start_expected": "2013-09-03T03:00:00",
+            "gap_end_expected": "2013-09-04T07:00:00"
+          }
+        ]
+      }
+    },
+    "dst_signatures": {
+      "november_early_morning_repeated_timestamps_count": 58,
+      "november_early_morning_repeated_timestamps_sample": [
+        "2012-11-04T01:00:00",
+        "2012-11-07T00:00:00",
+        "2012-11-07T01:00:00",
+        "2012-11-07T02:00:00",
+        "2012-11-11T01:00:00",
+        "2012-11-11T02:00:00",
+        "2012-11-24T01:00:00",
+        "2015-11-12T01:00:00",
+        "2015-11-12T02:00:00",
+        "2015-11-17T00:00:00"
+      ],
+      "march_spring_forward_1am_to_3am_2h_gaps_count": 19,
+      "march_spring_forward_dates": [
+        "2013-03-14",
+        "2013-03-15",
+        "2013-03-16",
+        "2013-03-17",
+        "2013-03-19",
+        "2014-03-09",
+        "2016-03-02",
+        "2016-03-03",
+        "2016-03-04",
+        "2016-03-05",
+        "2016-03-06",
+        "2016-03-11",
+        "2016-03-15",
+        "2016-03-27",
+        "2016-03-29",
+        "2017-03-12",
+        "2018-03-10",
+        "2018-03-11",
+        "2018-03-29"
+      ]
+    }
+  },
+  "numerical_quality": {
+    "clearly_invalid_values": {
+      "negative_traffic_volume_count": 0,
+      "non_finite_traffic_volume_count": 0,
+      "temp_le_zero_kelvin_count": 10,
+      "temp_le_zero_kelvin_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "negative_rain_1h_count": 0,
+      "negative_snow_1h_count": 0,
+      "clouds_outside_0_100_count": 0
+    },
+    "suspicious_weather_observations": {
+      "temp_below_200K_positive_count": 0,
+      "temp_above_330K_count": 0,
+      "rain_1h_gt_100mm_count": 1,
+      "rain_1h_gt_100mm_values": [
+        9831.3
+      ],
+      "snow_1h_gt_50mm_count": 0
+    },
+    "valid_traffic_observations": {
+      "zero_traffic_volume_count": 2,
+      "traffic_gt_p99_count": 483,
+      "traffic_p99_threshold": 6701.970000000001,
+      "traffic_gt_p999_count": 49,
+      "traffic_p999_threshold": 7023.797000000006,
+      "valid_traffic_rows_with_invalid_weather": 10
+    },
+    "numeric_ranges": {
+      "temp": {
+        "min": 0.0,
+        "max": 310.07,
+        "mean": 281.2058703012198,
+        "median": 282.45
+      },
+      "rain_1h": {
+        "min": 0.0,
+        "max": 9831.3,
+        "mean": 0.33426396149697124,
+        "median": 0.0
+      },
+      "snow_1h": {
+        "min": 0.0,
+        "max": 0.51,
+        "mean": 0.00022238818355323212,
+        "median": 0.0
+      },
+      "clouds_all": {
+        "min": 0.0,
+        "max": 100.0,
+        "mean": 49.36223135009543,
+        "median": 64.0
+      },
+      "traffic_volume": {
+        "min": 0.0,
+        "max": 7280.0,
+        "mean": 3259.8183553232097,
+        "median": 3380.0
+      }
+    }
+  },
+  "traffic_volume_statistics": {
+    "raw_rows": {
+      "count": 48204,
+      "min": 0.0,
+      "max": 7280.0,
+      "mean": 3259.8183553232097,
+      "median": 3380.0,
+      "std": 1986.8606704463589,
+      "q1": 1193.0,
+      "q3": 4933.0,
+      "iqr": 3740.0,
+      "percentiles": {
+        "p1": 257.0,
+        "p5": 339.0,
+        "p10": 425.0,
+        "p25": 1193.0,
+        "p50": 3380.0,
+        "p75": 4933.0,
+        "p90": 5820.0,
+        "p95": 6197.0,
+        "p99": 6701.970000000001
+      },
+      "zero_count": 2,
+      "zero_pct": 0.004149033275246868
+    },
+    "consolidated_eligible_unique_timestamps": {
+      "count": 40575,
+      "min": 0.0,
+      "max": 7280.0,
+      "mean": 3290.650474430068,
+      "median": 3427.0,
+      "std": 1984.7729092722152,
+      "q1": 1248.5,
+      "q3": 4952.0,
+      "iqr": 3703.5,
+      "percentiles": {
+        "p1": 259.0,
+        "p5": 341.0,
+        "p10": 433.0,
+        "p25": 1248.5,
+        "p50": 3427.0,
+        "p75": 4952.0,
+        "p90": 5835.0,
+        "p95": 6217.0,
+        "p99": 6713.0
+      },
+      "zero_count": 2,
+      "zero_pct": 0.004929143561306223
+    }
+  },
+  "forecasting_window_feasibility": [
+    {
+      "window_length_hours": 12,
+      "horizon_hours": 1,
+      "eligible_target_timestamps": 40575,
+      "valid_samples": 31826,
+      "rejected_total": 8749,
+      "rejected_due_to_discontinuity": 8737
+    },
+    {
+      "window_length_hours": 24,
+      "horizon_hours": 1,
+      "eligible_target_timestamps": 40575,
+      "valid_samples": 28871,
+      "rejected_total": 11704,
+      "rejected_due_to_discontinuity": 11681
+    },
+    {
+      "window_length_hours": 48,
+      "horizon_hours": 1,
+      "eligible_target_timestamps": 40575,
+      "valid_samples": 25447,
+      "rejected_total": 15128,
+      "rejected_due_to_discontinuity": 15084
+    },
+    {
+      "window_length_hours": 72,
+      "horizon_hours": 1,
+      "eligible_target_timestamps": 40575,
+      "valid_samples": 23000,
+      "rejected_total": 17575,
+      "rejected_due_to_discontinuity": 17509
+    }
+  ],
+  "chronological_split_feasibility": {
+    "policy": {
+      "method": "chronological",
+      "configured_ratios": {
+        "train": 0.6,
+        "val": 0.2,
+        "test": 0.2
+      },
+      "recommended_window_policy": "conservative_within_partition"
+    },
+    "total_eligible_unique_timestamps": 40575,
+    "partitions": {
+      "train": {
+        "timestamp_count": 24345,
+        "ratio_actual": 0.6,
+        "start_timestamp": "2012-10-02T09:00:00",
+        "end_timestamp": "2016-11-20T05:00:00",
+        "conservative_within_partition_windows": {
+          "L12": 16116,
+          "L24": 13620,
+          "L48": 10945,
+          "L72": 9170
+        },
+        "cross_boundary_target_assigned_windows": {
+          "L12": 16116,
+          "L24": 13620,
+          "L48": 10945,
+          "L72": 9170
+        }
+      },
+      "val": {
+        "timestamp_count": 8115,
+        "ratio_actual": 0.2,
+        "start_timestamp": "2016-11-20T06:00:00",
+        "end_timestamp": "2017-10-26T17:00:00",
+        "conservative_within_partition_windows": {
+          "L12": 7799,
+          "L24": 7541,
+          "L48": 7127,
+          "L72": 6767
+        },
+        "cross_boundary_target_assigned_windows": {
+          "L12": 7811,
+          "L24": 7565,
+          "L48": 7175,
+          "L72": 6839
+        }
+      },
+      "test": {
+        "timestamp_count": 8115,
+        "ratio_actual": 0.2,
+        "start_timestamp": "2017-10-26T18:00:00",
+        "end_timestamp": "2018-09-30T23:00:00",
+        "conservative_within_partition_windows": {
+          "L12": 7887,
+          "L24": 7662,
+          "L48": 7279,
+          "L72": 6919
+        },
+        "cross_boundary_target_assigned_windows": {
+          "L12": 7899,
+          "L24": 7686,
+          "L48": 7327,
+          "L72": 6991
+        }
+      }
+    }
+  }
+}

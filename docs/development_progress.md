@@ -9,7 +9,7 @@ Last updated: 2026-12-05
 | **D1** | Environment and infrastructure | **Completed** | Virtual environment, dependencies, configs, specs, tests, verification script, and local Git initialized and verified. |
 | **D2** | Dataset acquisition and audit | **Completed** | UCI ID 492 acquired (`48,204` rows), schema & audit verified (`40,575` unique timestamps, `28,871` 24h windows), 10 EDA plots generated, unit/integration tests passing. |
 | **D3** | Data preprocessing | **Completed** | Cleaned `40,575` unique timestamps, conservative 60/20/20 splits (`13,620` / `7,541` / `7,662` `L=24` samples), training-only scaler/profiles, NPZ archives, PyTorch Dataset/DataLoader, and leakage/integration tests verified. |
-| **D4** | Outage simulation and reliability features | Not Started | Planned: clean, random, early, middle, recent outage generators + observation mask & staleness. |
+| **D4** | Outage simulation and reliability features | **Completed** | Implemented 21 outage conditions (17 primary + 4 held-out `two_burst`), causal imputation with training-only fallback, staleness normalization, `V1–V4` `TrafficGuardRobustDataset`, benchmarks, 9 figures, and adversarial causality tests. |
 | **D5** | Neural network architectures | Not Started | Planned: 1D-CNN, LSTM, and CNN-LSTM supporting configurable feature counts (7/8/9). |
 | **D6** | Training infrastructure | Not Started | Planned: reproducible training loop, early stopping, multi-seed runs, checkpointing. |
 | **D7** | Research experiments and evaluation | Not Started | Planned: V1–V4 experiments across architectures, outage patterns, and efficiency benchmarks. |
@@ -61,3 +61,17 @@ Last updated: 2026-12-05
 - [x] Implement `scripts/prepare_dataset.py` with reproducible `preprocessing_manifest.json`, `preprocessing_summary.json`, and 6 visualizations under `results/figures/preprocessing/`
 - [x] Document D3 & D4 contracts in `docs/data_preprocessing.md`, `docs/technical_specification.md`, `configs/default.yaml`, and `README.md`
 - [x] Verify unit tests, 10 mandatory data-leakage tests, real-dataset integration tests, `ruff`, `pip check`, and determinism
+
+---
+
+## Phase D4 Checklist
+
+- [x] Create D3 local checkpoint commit (`feat: implement leakage-safe traffic preprocessing pipeline`)
+- [x] Implement outage pattern generators & deterministic SHA-256/PCG64 RNG (`src/trafficguard/robustness/patterns.py`)
+- [x] Implement safe corruption & causal forward-fill + training-only seasonal fallback (`src/trafficguard/robustness/imputation.py`)
+- [x] Implement staleness computation & V1–V4 feature assembly (`src/trafficguard/robustness/reliability_features.py`)
+- [x] Implement 21-condition scenario registry & mixed-outage sampler (`src/trafficguard/robustness/scenarios.py`)
+- [x] Implement `TrafficGuardRobustDataset`, `create_robust_dataloader`, and vectorized simulator (`simulator.py`, `robust_dataset.py`)
+- [x] Implement `scripts/verify_robustness.py` and generate `robustness_verification.json`, `augmentation_benchmark.json`, `scenario_manifest.json`, and 9 figures under `results/figures/robustness/`
+- [x] Extend `configs/default.yaml`, write `docs/robustness_methodology.md`, and update `README.md`, `docs/technical_specification.md`, and `AGENTS.md`
+- [x] Verify unit tests, adversarial causal/leakage Tests A–H, integration tests, `ruff`, `pip check`, and D3 checksum integrity

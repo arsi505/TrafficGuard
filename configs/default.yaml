@@ -13,7 +13,7 @@ project:
   full_title: >-
     TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust
     Traffic Flow Forecasting Under Temporal Sensor Outages
-  phase: D3
+  phase: D4
   config_status: provisional_unoptimized
 
 preprocessing:
@@ -133,6 +133,25 @@ models:
     output_size: 1
 
 robustness:
+  supported_patterns:
+    - clean
+    - random
+    - early
+    - middle
+    - recent
+    - two_burst
+  principal_patterns:
+    - random
+    - early
+    - middle
+    - recent
+  held_out_patterns:
+    - two_burst
+  missing_observation_counts:
+    - 3
+    - 6
+    - 9
+    - 12
   scenarios:
     - clean_observations
     - random_missing_observations
@@ -145,6 +164,31 @@ robustness:
     - 6
     - 9
     - 12
+  primary_scenario_count: 17
+  held_out_scenario_count: 4
+  training_clean_probability: 0.20
+  training_corrupted_probability: 0.80
+  training_pattern_distribution: uniform_over_principal_patterns
+  training_severity_distribution: uniform_over_missing_counts
+  causal_imputation_strategy: causal_forward_fill_with_training_fallback
+  leading_outage_fallback_hierarchy:
+    - weekday_and_hour_average
+    - hour_of_day_average
+    - global_training_mean
+  observation_mask_convention:
+    available: 1
+    missing: 0
+  staleness_convention:
+    available: 0
+    missing_increment: 1
+    leading_outage_start: 1
+  staleness_normalization: divide_by_sequence_length
+  training_augmentation_seeds:
+    - 42
+    - 123
+    - 2026
+  evaluation_seed: 2026
+  evaluation_mask_reproducibility_policy: deterministic_sha256_pcg64_by_eval_seed_partition_sample_id_scenario
 
 evaluation:
   metrics:

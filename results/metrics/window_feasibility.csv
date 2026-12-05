@@ -1,0 +1,5 @@
+window_length_hours,horizon_hours,eligible_target_timestamps,valid_samples,rejected_total,rejected_due_to_discontinuity
+12,1,40575,31826,8749,8737
+24,1,40575,28871,11704,11681
+48,1,40575,25447,15128,15084
+72,1,40575,23000,17575,17509

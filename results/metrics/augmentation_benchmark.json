@@ -1,0 +1,94 @@
+{
+  "batch_size": 128,
+  "num_workers": 0,
+  "process_rss_mb": 1964.27,
+  "cuda_available": true,
+  "cuda_batch_transfer_ok": true,
+  "benchmarks": {
+    "clean_v1_train": {
+      "split": "train",
+      "version": "V1",
+      "mode": "train",
+      "sample_count": 13620,
+      "batch_count": 107,
+      "first_batch_shape": [
+        128,
+        24,
+        7
+      ],
+      "dataset_generation_seconds": 0.05825,
+      "dataloader_iteration_seconds": 4.88495,
+      "total_epoch_seconds": 4.9432,
+      "samples_per_second_iteration": 2788.2,
+      "samples_per_second_end_to_end": 2755.3
+    },
+    "mixed_v2_train": {
+      "split": "train",
+      "version": "V2",
+      "mode": "train",
+      "sample_count": 13620,
+      "batch_count": 107,
+      "first_batch_shape": [
+        128,
+        24,
+        7
+      ],
+      "dataset_generation_seconds": 2.1172,
+      "dataloader_iteration_seconds": 0.13089,
+      "total_epoch_seconds": 2.24809,
+      "samples_per_second_iteration": 104057.6,
+      "samples_per_second_end_to_end": 6058.5
+    },
+    "mixed_v3_train": {
+      "split": "train",
+      "version": "V3",
+      "mode": "train",
+      "sample_count": 13620,
+      "batch_count": 107,
+      "first_batch_shape": [
+        128,
+        24,
+        8
+      ],
+      "dataset_generation_seconds": 2.09908,
+      "dataloader_iteration_seconds": 0.27375,
+      "total_epoch_seconds": 2.37283,
+      "samples_per_second_iteration": 49754.2,
+      "samples_per_second_end_to_end": 5740.0
+    },
+    "mixed_v4_train": {
+      "split": "train",
+      "version": "V4",
+      "mode": "train",
+      "sample_count": 13620,
+      "batch_count": 107,
+      "first_batch_shape": [
+        128,
+        24,
+        9
+      ],
+      "dataset_generation_seconds": 2.21183,
+      "dataloader_iteration_seconds": 0.10124,
+      "total_epoch_seconds": 2.31307,
+      "samples_per_second_iteration": 134526.9,
+      "samples_per_second_end_to_end": 5888.3
+    },
+    "fixed_eval_v4_val_random_k6": {
+      "split": "validation",
+      "version": "V4",
+      "mode": "eval",
+      "sample_count": 7541,
+      "batch_count": 59,
+      "first_batch_shape": [
+        128,
+        24,
+        9
+      ],
+      "dataset_generation_seconds": 0.5528,
+      "dataloader_iteration_seconds": 0.07063,
+      "total_epoch_seconds": 0.62343,
+      "samples_per_second_iteration": 106770.1,
+      "samples_per_second_end_to_end": 12096.0
+    }
+  }
+}

@@ -106,24 +106,23 @@ All architectures (`1D-CNN`, `LSTM`, `CNN-LSTM`) will be evaluated across four s
 
 ---
 
-## 7. D4 Compatibility Contracts (Planned — Not Implemented in D3)
+## 7. D4 Robustness Implementation & Contracts (Implemented)
 
-Phase D4 will consume the clean `(traffic_raw, X_calendar)` histories from D3 and transform them dynamically into variants `V1`–`V4` before applying the frozen training `TrafficVolumeScaler` (`scaler.json`):
+Implemented in `src/trafficguard/robustness/` (`patterns.py`, `imputation.py`, `reliability_features.py`, `scenarios.py`, `simulator.py`, `robust_dataset.py`, `verification.py`):
 
 | Variant | Features (`F`) | Historical `traffic_volume` Handling | Additional Channels |
 | :--- | :---: | :--- | :--- |
-| **V1** | `7` | Genuine clean history (`traffic_raw`), standardized with frozen scaler | None |
-| **V2** | `7` | Controlled outage corruption + causal imputation, standardized with frozen scaler | None |
-| **V3** | `8` | Same as V2 | `observation_mask` (`1` = observed, `0` = missing) |
-| **V4** | `9` | Same as V2 | `observation_mask`, `staleness` |
+| **V1** | `7` | Clean training (`100%` clean); causal imputation during corrupted evaluation | None |
+| **V2** | `7` | Mixed-outage training (`20%` clean / `80%` uniform over 4 principal patterns $\times$ 4 severities) + causal imputation | None |
+| **V3** | `8` | Same mixed-outage & causal imputation as V2 | `observation_mask` (`1` = available, `0` = missing) |
+| **V4** | `9` | Same mixed-outage & causal imputation as V2 & V3 | `observation_mask`, normalized `staleness` (`raw / 24.0`) |
 
-### D4 Causal Reliability Semantics
+### D4 Causal Reliability & Reproducibility Semantics
 
-- **Observation Mask:** `1.0` when the historical hour at offset $k \in \{0,\dots,23\}$ is genuinely observed; `0.0` when occluded by an artificial outage.
-- **Staleness:** `0.0` at every observed timestep (`mask == 1`); positive elapsed nominal hours since the last genuinely observed timestep (`staleness[k] = staleness[k-1] + 1`) when `mask == 0`. Staleness must **never** be inferred from occluded/hidden traffic values.
-- **Leading Outage Convention (No Preceding Observation in Window):**
-  - **Causal Imputation:** When an outage starts at index `k = 0` (no earlier observed value inside the 24-hour window), impute using `data/processed/historical_profiles.json` following the deterministic training-only fallback hierarchy: `weekday_and_hour_average` → `hour_of_day_average` → `global_training_mean`.
-  - **Leading Staleness Convention:** Because no prior valid observation is known within the window at `k = 0`, initialize leading missing steps from a documented unknown-history convention (e.g., `staleness[0] = 1` incrementing by `+1` each missing hour, or capped at `sequence_length`, explicitly finalized and documented in D4) without peeking into occluded or future ground-truth values.
+- **Causal Imputation:** Missing slots are masked to `NaN` in original vehicles-per-hour units, forward-filled strictly from the latest genuine observed step inside the 24-hour window, or filled at leading missing slots from `data/processed/historical_profiles.json` (`weekday_and_hour -> hour -> global_mean`), then transformed with frozen `data/processed/scaler.json`.
+- **Staleness Convention:** `0` when observed (`mask == 1`); `previous + 1` when missing (`mask == 0`), starting at `1` for leading missing slots (`mask[0] == 0`), normalized by `sequence_length = 24`.
+- **Scenario Registry (`21` Total):** `17` primary conditions (`clean`, `{random, early, middle, recent}_k{3,6,9,12}`) + `4` held-out generalization conditions (`two_burst_k{3,6,9,12}`).
+- **Deterministic Randomization:** `SHA-256` -> `PCG64` RNG seeded separately for training (`experiment_seed`, `epoch`, `sample_id`) and fixed evaluation (`eval_seed=2026`, `partition`, `sample_id`, `scenario_id`). `TrafficGuardRobustDataset` supports `set_epoch(epoch)` and exposes `get_sample_details(idx)` separately from `__getitem__(idx)`.
 
 ---
 
