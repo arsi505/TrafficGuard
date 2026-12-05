@@ -1,0 +1,142 @@
+{
+  "recorded_utc": "2026-12-05T09:48:55.791921+00:00",
+  "selection_criterion": "min validation_mixed_mae (computed prior to test evaluation)",
+  "selected_family": {
+    "architecture": "cnn",
+    "version": "V3",
+    "val_mixed_mae_mean": 190.18433350880287,
+    "val_mixed_mae_std": 2.762632234122423,
+    "val_clean_mae_mean": 171.06043679118866
+  },
+  "selected_single_run": {
+    "run_id": "production_cnn_v3_seed2026_6d7215d0",
+    "architecture": "cnn",
+    "version": "V3",
+    "seed": 2026,
+    "best_epoch": 22,
+    "best_val_mixed_mae": 187.3618105514156,
+    "best_val_clean_mae": 164.2984501335732
+  },
+  "neural_family_validation_ranking": [
+    {
+      "architecture": "cnn",
+      "version": "V3",
+      "val_mixed_mae_mean": 190.18433350880287,
+      "val_mixed_mae_std": 2.762632234122423,
+      "val_clean_mae_mean": 171.06043679118866,
+      "val_clean_mae_std": 6.084116306560436,
+      "mean_epochs": 29.333333333333332,
+      "total_runtime_sec": 592.0176
+    },
+    {
+      "architecture": "lstm",
+      "version": "V4",
+      "val_mixed_mae_mean": 197.61233937101147,
+      "val_mixed_mae_std": 4.324847759427223,
+      "val_clean_mae_mean": 175.67587210768147,
+      "val_clean_mae_std": 3.189865644123183,
+      "mean_epochs": 30.0,
+      "total_runtime_sec": 689.1303
+    },
+    {
+      "architecture": "cnn",
+      "version": "V4",
+      "val_mixed_mae_mean": 198.617776510681,
+      "val_mixed_mae_std": 7.185029400397499,
+      "val_clean_mae_mean": 178.48065532516887,
+      "val_clean_mae_std": 9.660569627501044,
+      "mean_epochs": 20.0,
+      "total_runtime_sec": 400.416
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "val_mixed_mae_mean": 199.13750821680026,
+      "val_mixed_mae_std": 4.393595058397929,
+      "val_clean_mae_mean": 177.19011543623643,
+      "val_clean_mae_std": 6.264502439083416,
+      "mean_epochs": 27.333333333333332,
+      "total_runtime_sec": 195.90980000000002
+    },
+    {
+      "architecture": "lstm",
+      "version": "V3",
+      "val_mixed_mae_mean": 202.49688160512733,
+      "val_mixed_mae_std": 3.073490961805152,
+      "val_clean_mae_mean": 179.78984596155655,
+      "val_clean_mae_std": 5.122844127858704,
+      "mean_epochs": 28.0,
+      "total_runtime_sec": 548.8932
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "val_mixed_mae_mean": 204.02038384453454,
+      "val_mixed_mae_std": 10.409811912137188,
+      "val_clean_mae_mean": 181.22959804867938,
+      "val_clean_mae_std": 10.965760879890068,
+      "mean_epochs": 24.666666666666668,
+      "total_runtime_sec": 179.5437
+    },
+    {
+      "architecture": "cnn",
+      "version": "V2",
+      "val_mixed_mae_mean": 215.9554574916941,
+      "val_mixed_mae_std": 4.58470775904865,
+      "val_clean_mae_mean": 189.60030434461802,
+      "val_clean_mae_std": 0.5316422043977789,
+      "mean_epochs": 22.0,
+      "total_runtime_sec": 447.4712
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "val_mixed_mae_mean": 229.71586808128475,
+      "val_mixed_mae_std": 10.649023127202701,
+      "val_clean_mae_mean": 206.2210306156558,
+      "val_clean_mae_std": 12.999456881674492,
+      "mean_epochs": 22.0,
+      "total_runtime_sec": 451.3629
+    },
+    {
+      "architecture": "lstm",
+      "version": "V2",
+      "val_mixed_mae_mean": 245.9191649165093,
+      "val_mixed_mae_std": 35.324122347335496,
+      "val_clean_mae_mean": 222.0102376900348,
+      "val_clean_mae_std": 32.802245886397635,
+      "mean_epochs": 22.0,
+      "total_runtime_sec": 426.56230000000005
+    },
+    {
+      "architecture": "cnn",
+      "version": "V1",
+      "val_mixed_mae_mean": 459.625384544207,
+      "val_mixed_mae_std": 15.079068503774776,
+      "val_clean_mae_mean": 253.47958426751532,
+      "val_clean_mae_std": 5.05496318786457,
+      "mean_epochs": 6.0,
+      "total_runtime_sec": 73.6915
+    },
+    {
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "val_mixed_mae_mean": 511.7355860904184,
+      "val_mixed_mae_std": 42.200147642261314,
+      "val_clean_mae_mean": 200.23759155701734,
+      "val_clean_mae_std": 52.40855860302395,
+      "mean_epochs": 13.0,
+      "total_runtime_sec": 137.5223
+    },
+    {
+      "architecture": "lstm",
+      "version": "V1",
+      "val_mixed_mae_mean": 513.3488049028048,
+      "val_mixed_mae_std": 16.653823562019063,
+      "val_clean_mae_mean": 261.8817130695713,
+      "val_clean_mae_std": 36.196448880983674,
+      "mean_epochs": 7.333333333333333,
+      "total_runtime_sec": 54.2755
+    }
+  ]
+}

@@ -101,3 +101,16 @@ Last updated: 2026-12-05
 - [x] Execute interruption-recovery equivalence test, CPU smoke test, 4 genuine-data neural pilots, bounded baseline pilots, and generate 5 pilot figures
 - [x] Document methodology & protocol in `docs/training_methodology.md`, `docs/experiment_protocol.md`, `configs/default.yaml`, `README.md`, `AGENTS.md`, and `docs/technical_specification.md`
 - [x] Verify unit tests, baseline tests, 14 mandatory regression/integration checks, `pytest`, `ruff`, `pip check`, and D3/D4/D5 integrity
+
+---
+
+## Phase D7 Checklist
+
+- [x] Create D6 local checkpoint commit (`feat: implement reproducible training engine and forecasting baselines`)
+- [x] Verify D1–D6 raw/preprocessing/scenario/validation fingerprints and freeze `results/metrics/experiment_protocol_lock.json` prior to test evaluation
+- [x] Implement D7 production runner, pickle-free `.npz` result store, unified 924-evaluation test evaluator, ablation/statistical analyzers, and Group A–H visualizer (`src/trafficguard/evaluation/`, `scripts/`)
+- [x] Sequentially execute all 36 production neural runs on `cuda:0` and all 8 baseline definitions (`production_training_summary.csv`), and record pre-test validation model selection (`validation_model_selection.json`: `1D-CNN V3`)
+- [x] Evaluate all 924 `(run, scenario)` combinations (`7,079,688` logical predictions across `7,662` frozen test samples) into `results/metrics/test_metrics_per_run.csv` and `results/predictions/`
+- [x] Generate aggregated tables (`test_metrics_aggregated.csv`, `ablation_results.csv`, `robustness_degradation.csv`, `outage_position_analysis.csv`, `severity_analysis.csv`, `held_out_generalization.csv`, `baseline_comparison.csv`, `error_analysis.csv`, `trained_model_benchmark.csv`, `research_findings.json`) and 12 publication figures (`PNG` + `SVG`)
+- [x] Write `docs/research_results.md`, `docs/dashboard_integration_contract.md`, and researcher evidence packages (`experiments/{arslan,faraz,faria}/README.md`)
+- [x] Verify all 19 D7 integrity checks (`scripts/verify_experiments.py`), unit & integration tests (`pytest`), `ruff`, `pip check`, and clean `.gitignore` boundaries

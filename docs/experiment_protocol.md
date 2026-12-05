@@ -57,4 +57,12 @@ Validation protocol manifest: [results/metrics/validation_protocol_manifest.json
 
 # 9. Run complete D6 verification suite (pilots, resume check, CPU smoke, 5 figures)
 .\.venv\Scripts\python.exe scripts\verify_training.py
+
+# 10. Lock D7 protocol, execute 36 neural + 8 baseline runs, evaluate 924 test combinations, analyze & verify
+.\.venv\Scripts\python.exe scripts\run_experiments.py --lock-only
+.\.venv\Scripts\python.exe scripts\run_experiments.py --device cuda:0
+.\.venv\Scripts\python.exe scripts\evaluate_experiments.py --device cuda:0
+.\.venv\Scripts\python.exe scripts\analyze_results.py
+.\.venv\Scripts\python.exe scripts\generate_research_figures.py
+.\.venv\Scripts\python.exe scripts\verify_experiments.py
 ```

@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-05T09:52:44.582961+00:00",
+  "figure_count": 12,
+  "figures_dir": "results/figures/experiments",
+  "figures": [
+    {
+      "figure_id": "A1",
+      "group": "A_Training_Dynamics",
+      "title": "V4 Validation Mixed MAE Trajectories Across Random Seeds",
+      "png_path": "results/figures/experiments/A1_v4_validation_convergence.png",
+      "svg_path": "results/figures/experiments/A1_v4_validation_convergence.svg",
+      "caption": "Epoch-wise SharedValidationProtocol mixed-outage MAE for V4 models with selected best checkpoints marked."
+    },
+    {
+      "figure_id": "A2",
+      "group": "A_Training_Dynamics",
+      "title": "CNN-LSTM V1-V4 Clean vs Mixed Validation Learning Curves",
+      "png_path": "results/figures/experiments/A2_cnn_lstm_v1_v4_clean_vs_mixed_val.png",
+      "svg_path": "results/figures/experiments/A2_cnn_lstm_v1_v4_clean_vs_mixed_val.svg",
+      "caption": "3-seed mean validation trajectories showing V1's clean accuracy vs severe mixed-outage gap compared to V2-V4."
+    },
+    {
+      "figure_id": "B1",
+      "group": "B_Model_Comparison",
+      "title": "Neural Architectures (V1 vs V4) Across Condition Groups",
+      "png_path": "results/figures/experiments/B1_architecture_v1_vs_v4_macro_comparison.png",
+      "svg_path": "results/figures/experiments/B1_architecture_v1_vs_v4_macro_comparison.svg",
+      "caption": "Seed-averaged test MAE with sample SD (ddof=1) error bars across Clean, Primary Outages, Held-Out Two-Burst, and Worst-Case."
+    },
+    {
+      "figure_id": "B2",
+      "group": "B_Model_Comparison",
+      "title": "Architecture x Version (V1-V4) Performance Heatmaps",
+      "png_path": "results/figures/experiments/B2_architecture_version_heatmap.png",
+      "svg_path": "results/figures/experiments/B2_architecture_version_heatmap.svg",
+      "caption": "Test MAE matrix over 3 architectures and 4 experimental versions for primary outages and held-out two-burst generalization."
+    },
+    {
+      "figure_id": "C1",
+      "group": "C_Severity_And_Position",
+      "title": "Outage Severity Degradation Curves (k=0..12)",
+      "png_path": "results/figures/experiments/C1_severity_degradation_curves.png",
+      "svg_path": "results/figures/experiments/C1_severity_degradation_curves.svg",
+      "caption": "Mean test MAE across clean (k=0) and primary missingness durations (k=3, 6, 9, 12) comparing V1 vs V4."
+    },
+    {
+      "figure_id": "C2",
+      "group": "C_Severity_And_Position",
+      "title": "Outage Position Impact Across Patterns (k=6 and k=12)",
+      "png_path": "results/figures/experiments/C2_outage_position_impact_v4.png",
+      "svg_path": "results/figures/experiments/C2_outage_position_impact_v4.svg",
+      "caption": "Comparison of V4 architectures across Early, Middle, Random, Recent, and held-out Two-Burst patterns."
+    },
+    {
+      "figure_id": "D1",
+      "group": "D_Ablation",
+      "title": "Incremental Paired Ablation Deltas (V1->V2->V3->V4)",
+      "png_path": "results/figures/experiments/D1_ablation_paired_deltas.png",
+      "svg_path": "results/figures/experiments/D1_ablation_paired_deltas.svg",
+      "caption": "Seed-matched MAE changes attributable to mixed-outage training (V1->V2), mask indicator (V2->V3), staleness (V3->V4), and cumulative effect (V1->V4)."
+    },
+    {
+      "figure_id": "E1",
+      "group": "E_Held_Out_Generalization",
+      "title": "Generalization Under Unseen Two-Burst Outage Patterns",
+      "png_path": "results/figures/experiments/E1_held_out_two_burst_generalization.png",
+      "svg_path": "results/figures/experiments/E1_held_out_two_burst_generalization.svg",
+      "caption": "Test MAE curves on two_burst_k{3,6,9,12} patterns completely excluded from training and validation."
+    },
+    {
+      "figure_id": "F1",
+      "group": "F_Baselines_And_Efficiency",
+      "title": "Neural Models vs Conventional Baselines",
+      "png_path": "results/figures/experiments/F1_baseline_comparison.png",
+      "svg_path": "results/figures/experiments/F1_baseline_comparison.svg",
+      "caption": "Side-by-side MAE comparison against Persistence, Seasonal Average, and Standard/Robust XGBoost."
+    },
+    {
+      "figure_id": "F2",
+      "group": "F_Baselines_And_Efficiency",
+      "title": "Accuracy vs Latency and Artifact Size Pareto",
+      "png_path": "results/figures/experiments/F2_accuracy_efficiency_pareto.png",
+      "svg_path": "results/figures/experiments/F2_accuracy_efficiency_pareto.svg",
+      "caption": "CPU batch-128 latency and model footprint versus 21-scenario average test MAE."
+    },
+    {
+      "figure_id": "G1",
+      "group": "G_Case_Studies",
+      "title": "Time-Series Test Forecast Case Studies",
+      "png_path": "results/figures/experiments/G1_forecast_case_studies.png",
+      "svg_path": "results/figures/experiments/G1_forecast_case_studies.svg",
+      "caption": "Comparison of ground-truth traffic against Persistence, CNN-LSTM V1, and CNN-LSTM V4 over 120 consecutive test hours."
+    },
+    {
+      "figure_id": "H1",
+      "group": "H_Error_Analysis",
+      "title": "Hourly Test Error Profile (Clean vs recent_k12)",
+      "png_path": "results/figures/experiments/H1_hourly_error_profile.png",
+      "svg_path": "results/figures/experiments/H1_hourly_error_profile.svg",
+      "caption": "Diurnal MAE distribution showing commute-peak error amplification under V1 compared to reliability-aware V4."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "phase": "D7",
+  "verified_at_utc": "2026-12-05T14:52:33.641050+00:00",
+  "overall_passed": true,
+  "checks_passed": 19,
+  "checks_total": 19,
+  "checks": {
+    "01_pre_d7_fingerprints_intact": {
+      "passed": true,
+      "detail": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b"
+    },
+    "02_protocol_lock_verified": {
+      "passed": true,
+      "detail": "experiment_protocol_lock.json"
+    },
+    "03_validation_selection_recorded": {
+      "passed": true,
+      "detail": {
+        "architecture": "cnn",
+        "version": "V3",
+        "val_mixed_mae_mean": 190.18433350880287,
+        "val_mixed_mae_std": 2.762632234122423,
+        "val_clean_mae_mean": 171.06043679118866
+      }
+    },
+    "04_all_36_neural_checkpoints_verified": {
+      "passed": true,
+      "detail": "36/36"
+    },
+    "05_all_8_baselines_verified": {
+      "passed": true,
+      "detail": {
+        "baseline_completed": 8,
+        "xgb_files": 6
+      }
+    },
+    "06_924_test_evaluations_complete": {
+      "passed": true,
+      "detail": {
+        "total": 924
+      }
+    },
+    "07_all_test_metrics_finite": {
+      "passed": true,
+      "detail": "checked MAE, RMSE, MSE, signed_mean_error"
+    },
+    "08_full_7662_test_coverage": {
+      "passed": true,
+      "detail": 7079688
+    },
+    "09_held_out_176_rows_verified": {
+      "passed": true,
+      "detail": 176
+    },
+    "10_pickle_free_predictions_sha_verified": {
+      "passed": true,
+      "detail": {
+        "run_files": 44,
+        "logical_predictions": 7079688
+      }
+    },
+    "11_saved_predictions_metric_consistency": {
+      "passed": true,
+      "detail": "max_diff=0.000000"
+    },
+    "12_deterministic_test_mask_hashes_verified": {
+      "passed": true,
+      "detail": "21 scenarios x 44 runs"
+    },
+    "13_seasonal_average_outage_invariant": {
+      "passed": true,
+      "detail": "mae=284.3149"
+    },
+    "14_all_12_analysis_csvs_present": {
+      "passed": true,
+      "detail": 12
+    },
+    "15_ablation_60_comparisons_complete": {
+      "passed": true,
+      "detail": 60
+    },
+    "16_research_findings_json_present": {
+      "passed": true,
+      "detail": {
+        "architecture": "cnn",
+        "version": "V3",
+        "all_21_mae_mean": 195.4788998813716,
+        "all_21_mae_std": 6.749422613909235,
+        "primary_outage_mae_mean": 195.22733047345318,
+        "held_out_mae_mean": 203.32656237905516,
+        "clean_mae_mean": 168.1133604173321
+      }
+    },
+    "17_research_figures_png_svg_present": {
+      "passed": true,
+      "detail": {
+        "count": 12,
+        "dir": "experiments"
+      }
+    },
+    "18_test_targets_unmodified": {
+      "passed": true,
+      "detail": 7662
+    },
+    "19_phase_scope_no_d8_dashboard_code": {
+      "passed": true,
+      "detail": 0
+    }
+  }
+}

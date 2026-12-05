@@ -152,20 +152,16 @@ Implemented in `src/trafficguard/training/` and `src/trafficguard/evaluation/`:
 
 ---
 
-## 10. Robustness Evaluation Contract (Planned for D7)
+## 10. Robustness Evaluation Contract & Phase D7 Implemented Pipeline
 
-Evaluation scenarios defined in `configs/default.yaml`:
-- `clean_observations` (`0` hours outage)
-- `random_missing_observations`
-- `early_temporal_outage`
-- `middle_temporal_outage`
-- `recent_temporal_outage`
+Evaluation scenarios verified across `7,662` frozen test samples (`eval_seed=2026`):
+- `clean` (`0` hours outage)
+- `random_k{3,6,9,12}`, `early_k{3,6,9,12}`, `middle_k{3,6,9,12}`, `recent_k{3,6,9,12}` (`16` principal outage scenarios)
+- `two_burst_k{3,6,9,12}` (`4` held-out unseen outage scenarios)
 
-Provisional outage durations: `0`, `3`, `6`, `9`, and `12` hours.
-
-Tracked metrics:
-- `MAE` (vehicles/hour)
-- `RMSE` (vehicles/hour)
-- `Relative robustness degradation`
-- `Parameter count`
-- `Inference latency`
+Implemented D7 modules (`src/trafficguard/evaluation/`):
+- `experiment_runner.py` (`freeze_experiment_protocol_lock`, `run_production_training_grid`, `record_validation_model_selection`)
+- `result_store.py` (pickle-free `.npz` storage under `results/predictions/` + `prediction_manifest.json`)
+- `evaluator.py` (924-evaluation unified test harness across 36 neural runs + 8 baselines)
+- `aggregation.py`, `robustness_analysis.py`, `ablation.py`, `statistical_analysis.py`, `visualization.py`
+- **Results & D8 Integration Docs:** [docs/research_results.md](research_results.md), [docs/dashboard_integration_contract.md](dashboard_integration_contract.md)

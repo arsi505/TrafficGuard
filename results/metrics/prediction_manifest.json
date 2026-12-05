@@ -1,0 +1,656 @@
+{
+  "generated_at_utc": "2026-12-05T09:51:22.586621+00:00",
+  "pickle_free": true,
+  "dtype": "float32",
+  "test_sample_count": 7662,
+  "scenario_count": 21,
+  "scenario_ids": [
+    "clean",
+    "random_k3",
+    "random_k6",
+    "random_k9",
+    "random_k12",
+    "early_k3",
+    "early_k6",
+    "early_k9",
+    "early_k12",
+    "middle_k3",
+    "middle_k6",
+    "middle_k9",
+    "middle_k12",
+    "recent_k3",
+    "recent_k6",
+    "recent_k9",
+    "recent_k12",
+    "two_burst_k3",
+    "two_burst_k6",
+    "two_burst_k9",
+    "two_burst_k12"
+  ],
+  "run_file_count": 44,
+  "total_run_scenario_combinations": 924,
+  "logical_predictions_total": 7079688,
+  "shared_context": {
+    "path": "results/predictions/test_shared_context.npz",
+    "sha256": "09c2b5e42436a8f8dc498223698799cf00dda6ebbdbd397e8101d9ab41dce30e",
+    "size_bytes": 72080
+  },
+  "runs": [
+    {
+      "run_id": "production_cnn_v1_seed42_71c7abf6",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_v1_seed42_71c7abf6.npz",
+      "sha256": "1a660a03f414732d83fab35892a6c2a8caeda033e93b2154188c7a26eb1a577e",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570682
+    },
+    {
+      "run_id": "production_cnn_v1_seed123_aa8bf6c7",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_v1_seed123_aa8bf6c7.npz",
+      "sha256": "f39f2440838d93262df1d8db565ff3cd2389828ed9cf9ffb4a63c522a7d0ea3d",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570483
+    },
+    {
+      "run_id": "production_cnn_v1_seed2026_dedc665d",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V1",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_v1_seed2026_dedc665d.npz",
+      "sha256": "5e7389114d32765b8a77c1f283a0d081933fa6c95e3b49dd9958529e64ce2b60",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 573033
+    },
+    {
+      "run_id": "production_cnn_v2_seed42_2c5f21b6",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_v2_seed42_2c5f21b6.npz",
+      "sha256": "b4b408bd348f9d33a15ceec220b73724e9feb0c4531448c9143fbeaa7866d7a0",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571463
+    },
+    {
+      "run_id": "production_cnn_v2_seed123_d7204a80",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_v2_seed123_d7204a80.npz",
+      "sha256": "3807dbe15b43d42d6030efea72e96d3b3eac8c9edc03a34abdd2f4bd58c1d9e0",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571605
+    },
+    {
+      "run_id": "production_cnn_v2_seed2026_3fa425b4",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V2",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_v2_seed2026_3fa425b4.npz",
+      "sha256": "50fdc4b17464c5cd185562f767794b93211cd3bda88f9e41b64e8618e39d7940",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571630
+    },
+    {
+      "run_id": "production_cnn_v3_seed42_4c57c8d9",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_v3_seed42_4c57c8d9.npz",
+      "sha256": "d8b29bf0c40dba6e4b04345f66bc5c3f5b4282a9391457f2051af83198223701",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572429
+    },
+    {
+      "run_id": "production_cnn_v3_seed123_6812d832",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_v3_seed123_6812d832.npz",
+      "sha256": "8727c06907b87cbe590744a1ab220d7e678e689821b2739e6dc86d8954027280",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571827
+    },
+    {
+      "run_id": "production_cnn_v3_seed2026_6d7215d0",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V3",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_v3_seed2026_6d7215d0.npz",
+      "sha256": "3f7b3af149ba5ba0edd0fda3cf744f68996aee5f01ad2d06e376c080338ebd1a",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571815
+    },
+    {
+      "run_id": "production_cnn_v4_seed42_add00497",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_v4_seed42_add00497.npz",
+      "sha256": "9578ba5fa30efe7897f73eca8fcb08726e2133fe3360563f75529a2f0f6606f5",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572216
+    },
+    {
+      "run_id": "production_cnn_v4_seed123_ebe2b030",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_v4_seed123_ebe2b030.npz",
+      "sha256": "2328cffee545f0e4cd54d6e1f83b04c8253b6b3dbd6696c59d5e228320f7bc4a",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571952
+    },
+    {
+      "run_id": "production_cnn_v4_seed2026_a4d44c4a",
+      "model_kind": "neural",
+      "architecture": "cnn",
+      "version": "V4",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_v4_seed2026_a4d44c4a.npz",
+      "sha256": "2168e099ae5e78a5f23ab6170206b959f5a22114dce3b9d9ae5550184ff29892",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571789
+    },
+    {
+      "run_id": "production_lstm_v1_seed42_6df6f4d8",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 42,
+      "path": "results/predictions/runs/production_lstm_v1_seed42_6df6f4d8.npz",
+      "sha256": "90899e83d6c6fadf7dbf5f07af9e3fb08de875ef8eef43acc646097c29cbd94c",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570449
+    },
+    {
+      "run_id": "production_lstm_v1_seed123_e8517ae8",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 123,
+      "path": "results/predictions/runs/production_lstm_v1_seed123_e8517ae8.npz",
+      "sha256": "45c262ddca36bdd75e919b6e34cc5ecf537d21bde793ac4dd614883d9b1fa1be",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572524
+    },
+    {
+      "run_id": "production_lstm_v1_seed2026_1a63b122",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V1",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_lstm_v1_seed2026_1a63b122.npz",
+      "sha256": "818a399e086b5a0daf72ac9f0380ae34a9e0fc3693779620f388ebaa3282d997",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571025
+    },
+    {
+      "run_id": "production_lstm_v2_seed42_da49260f",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 42,
+      "path": "results/predictions/runs/production_lstm_v2_seed42_da49260f.npz",
+      "sha256": "71af3bc9f6267defe3c6a997b15259def737d02d6734a7da62eed588827bbdb9",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571346
+    },
+    {
+      "run_id": "production_lstm_v2_seed123_5804ccc7",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 123,
+      "path": "results/predictions/runs/production_lstm_v2_seed123_5804ccc7.npz",
+      "sha256": "d73efc6297c71af73ae9f06d0865532b46be59fd8181268dee250441ac0e35fe",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571010
+    },
+    {
+      "run_id": "production_lstm_v2_seed2026_9dff8a96",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V2",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_lstm_v2_seed2026_9dff8a96.npz",
+      "sha256": "4dd5f5f46473c906b2e7ac31748ef0b512b605613534ef0fac383317aff86be0",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570963
+    },
+    {
+      "run_id": "production_lstm_v3_seed42_0832cc79",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 42,
+      "path": "results/predictions/runs/production_lstm_v3_seed42_0832cc79.npz",
+      "sha256": "6cef7ea8d2160cdc6e1b347711c0734a8a4c6aa428d01f23803adf8b8565037b",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571868
+    },
+    {
+      "run_id": "production_lstm_v3_seed123_31888046",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 123,
+      "path": "results/predictions/runs/production_lstm_v3_seed123_31888046.npz",
+      "sha256": "9a556650dd05c7fa875ad47d5a8e2f4876845a70a920a331b22f332b167eb3d6",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572277
+    },
+    {
+      "run_id": "production_lstm_v3_seed2026_8e6e7cf7",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V3",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_lstm_v3_seed2026_8e6e7cf7.npz",
+      "sha256": "6f694fcbf48df8cedb799bdc145b2fe1429e6f689573ea4dd2d6b2cd57c87dea",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572012
+    },
+    {
+      "run_id": "production_lstm_v4_seed42_f8fe547e",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 42,
+      "path": "results/predictions/runs/production_lstm_v4_seed42_f8fe547e.npz",
+      "sha256": "03fedeb90ef8d98381a297122ed2dc4e30a4af60ac992b8104e5ed4aedfb9a9f",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571476
+    },
+    {
+      "run_id": "production_lstm_v4_seed123_219220c5",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 123,
+      "path": "results/predictions/runs/production_lstm_v4_seed123_219220c5.npz",
+      "sha256": "406aa0d6662552f83c494639919f4a541b2814713ca2182774fe6aca6390c9a8",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571940
+    },
+    {
+      "run_id": "production_lstm_v4_seed2026_a544f5f8",
+      "model_kind": "neural",
+      "architecture": "lstm",
+      "version": "V4",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_lstm_v4_seed2026_a544f5f8.npz",
+      "sha256": "b5c46e101361ee8d31db54519a5b308a15b1ef687da5e7c01cf542dc58821c84",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572036
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed42_2de35bff",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_lstm_v1_seed42_2de35bff.npz",
+      "sha256": "d516ee7e176b6060cc89cb20a967ae441f8e1d4f81bdb74418f2b8879fdc252d",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571079
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed123_e78214ae",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_lstm_v1_seed123_e78214ae.npz",
+      "sha256": "410c813d7c94b6f4014ff6caca3120b8e9537b648bceda7e1ceb3c3efb98eb38",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570862
+    },
+    {
+      "run_id": "production_cnn_lstm_v1_seed2026_ad87fb34",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V1",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_lstm_v1_seed2026_ad87fb34.npz",
+      "sha256": "1b5fb274abeb08c8a6f8bba8bbe438738247898238969b398b25276b29b5f2d1",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 570388
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed42_736e9fce",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_lstm_v2_seed42_736e9fce.npz",
+      "sha256": "5cc44f76f1577690978339d5f147b249992d0123b56b472323ec9754a21c7e12",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571224
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed123_e89c300a",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_lstm_v2_seed123_e89c300a.npz",
+      "sha256": "d957b64687061e7136c63c5e8357ee65a564922b36d4974fd08d388d8247ab02",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571597
+    },
+    {
+      "run_id": "production_cnn_lstm_v2_seed2026_884d3227",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V2",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_lstm_v2_seed2026_884d3227.npz",
+      "sha256": "ea7b6317a94e1f77c85ee7eb18df4c2afad16975d0356b65c4afa2ca8afb0b47",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571593
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed42_ec587497",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_lstm_v3_seed42_ec587497.npz",
+      "sha256": "27f30cd1eb9196e108186b26819366dd3c5f1c97fc133fb04f70065fecb9edf3",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571886
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed123_e5cc2b72",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_lstm_v3_seed123_e5cc2b72.npz",
+      "sha256": "df3538b8d413105cce119bf07f050296711521bbfb1dbde3b3610423646e604b",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571456
+    },
+    {
+      "run_id": "production_cnn_lstm_v3_seed2026_3922ee24",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V3",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_lstm_v3_seed2026_3922ee24.npz",
+      "sha256": "0aafbc364eda5648580d740cfacd9a49cc0eff2d252c2c95e355dc3ba2e5c2b8",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572369
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed42_9b77f49d",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 42,
+      "path": "results/predictions/runs/production_cnn_lstm_v4_seed42_9b77f49d.npz",
+      "sha256": "f0238bebcf83ce4a0f7e5054df8496870b7c71bdfb46bf17c621cb99afde51df",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571372
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed123_3fec1e6c",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 123,
+      "path": "results/predictions/runs/production_cnn_lstm_v4_seed123_3fec1e6c.npz",
+      "sha256": "023efd0219d6eb003df4544996d7da57348d126c5c2537a7e053d5306e2ecd97",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 571773
+    },
+    {
+      "run_id": "production_cnn_lstm_v4_seed2026_b7c306a2",
+      "model_kind": "neural",
+      "architecture": "cnn_lstm",
+      "version": "V4",
+      "seed": 2026,
+      "path": "results/predictions/runs/production_cnn_lstm_v4_seed2026_b7c306a2.npz",
+      "sha256": "60281a6e59aa3cdc0723e62d84ebda72dc203fce7a159b238137c7e94e7a1178",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 572168
+    },
+    {
+      "run_id": "baseline_persistence",
+      "model_kind": "baseline",
+      "architecture": "persistence",
+      "version": "V1_mask_aware",
+      "seed": null,
+      "path": "results/predictions/runs/baseline_persistence.npz",
+      "sha256": "eb4b38b5dc787ad5d2e48971f063dd52736eac108c1dbf17b9aeaefe2678960b",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 93374
+    },
+    {
+      "run_id": "baseline_seasonal_average",
+      "model_kind": "baseline",
+      "architecture": "seasonal_average",
+      "version": "training_profiles",
+      "seed": null,
+      "path": "results/predictions/runs/baseline_seasonal_average.npz",
+      "sha256": "72904e977885de6111ce05fe9c9517da32d50394d2ed4d5205c09d0dcad0716e",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 5135
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed42",
+      "model_kind": "baseline",
+      "architecture": "xgboost_standard",
+      "version": "V1",
+      "seed": 42,
+      "path": "results/predictions/runs/baseline_xgboost_standard_seed42.npz",
+      "sha256": "44d04f0be52333f5064f4235491a8e2e1af30dde544f79098fd4832919c0d79c",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 541247
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed123",
+      "model_kind": "baseline",
+      "architecture": "xgboost_standard",
+      "version": "V1",
+      "seed": 123,
+      "path": "results/predictions/runs/baseline_xgboost_standard_seed123.npz",
+      "sha256": "44d04f0be52333f5064f4235491a8e2e1af30dde544f79098fd4832919c0d79c",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 541247
+    },
+    {
+      "run_id": "baseline_xgboost_standard_seed2026",
+      "model_kind": "baseline",
+      "architecture": "xgboost_standard",
+      "version": "V1",
+      "seed": 2026,
+      "path": "results/predictions/runs/baseline_xgboost_standard_seed2026.npz",
+      "sha256": "44d04f0be52333f5064f4235491a8e2e1af30dde544f79098fd4832919c0d79c",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 541247
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed42",
+      "model_kind": "baseline",
+      "architecture": "xgboost_robust",
+      "version": "V4",
+      "seed": 42,
+      "path": "results/predictions/runs/baseline_xgboost_robust_seed42.npz",
+      "sha256": "7790dfb258519293fd928378f2cdfb7497b1fd5368d4fe998826b41448497c8a",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 554050
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed123",
+      "model_kind": "baseline",
+      "architecture": "xgboost_robust",
+      "version": "V4",
+      "seed": 123,
+      "path": "results/predictions/runs/baseline_xgboost_robust_seed123.npz",
+      "sha256": "7a90fc3287994af389987e98e6730ebe58960982ca7b34ea93ce438f8afd4d9f",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 524176
+    },
+    {
+      "run_id": "baseline_xgboost_robust_seed2026",
+      "model_kind": "baseline",
+      "architecture": "xgboost_robust",
+      "version": "V4",
+      "seed": 2026,
+      "path": "results/predictions/runs/baseline_xgboost_robust_seed2026.npz",
+      "sha256": "f2d87bedb592abf3275a78aa0eaa8092ff02957effc2e71f38ff145d269fe409",
+      "shape": [
+        21,
+        7662
+      ],
+      "size_bytes": 549133
+    }
+  ]
+}
