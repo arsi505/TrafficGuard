@@ -33,7 +33,15 @@ dataset:
   name: Metro Interstate Traffic Volume
   source: UCI Machine Learning Repository
   dataset_id: 492
-  license: CC BY 4.0
+  creator: John Hogue
+  publication_year: 2019
+  doi: 10.24432/C5X60B
+  license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  source_url: https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume
+  archive_url: https://archive.ics.uci.edu/static/public/492/metro%2Binterstate%2Btraffic%2Bvolume.zip
+  archive_filename: metro+interstate+traffic+volume.zip
+  expected_filename: Metro_Interstate_Traffic_Volume.csv.gz
+  timezone_note: Local US Central Time (America/Chicago; subject to daylight saving time transitions)
   target_column: traffic_volume
   timestamp_column: date_time
 

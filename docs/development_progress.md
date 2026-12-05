@@ -7,8 +7,8 @@ Last updated: 2026-12-05
 | Phase | Name | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | **D1** | Environment and infrastructure | **Completed** | Virtual environment, dependencies, configs, specs, tests, verification script, and local Git initialized and verified. |
-| **D2** | Dataset acquisition and audit | Not Started | Planned: UCI Metro Interstate Traffic Volume (ID 492) download and schema/quality audit. |
-| **D3** | Data preprocessing | Not Started | Planned: chronological 60/20/20 split, cyclical/calendar features, train-only normalization. |
+| **D2** | Dataset acquisition and audit | **Completed** | UCI ID 492 acquired (`48,204` rows), schema & audit verified (`40,575` unique timestamps, `28,871` 24h windows), 10 EDA plots generated, unit/integration tests passing. |
+| **D3** | Data preprocessing | Not Started | Planned: chronological 60/20/20 split (`13,620` / `7,541` / `7,662` conservative `L=24` samples), cyclical/calendar features, train-only normalization. |
 | **D4** | Outage simulation and reliability features | Not Started | Planned: clean, random, early, middle, recent outage generators + observation mask & staleness. |
 | **D5** | Neural network architectures | Not Started | Planned: 1D-CNN, LSTM, and CNN-LSTM supporting configurable feature counts (7/8/9). |
 | **D6** | Training infrastructure | Not Started | Planned: reproducible training loop, early stopping, multi-seed runs, checkpointing. |
@@ -32,3 +32,17 @@ Last updated: 2026-12-05
 - [x] Initialize local Git repository on `main` branch
 - [x] Implement `scripts/verify_environment.py` and `tests/test_environment.py`
 - [x] Complete final verification suite (`pip check`, `verify_environment.py`, `pytest`, `ruff check`, `ruff format --check`)
+
+---
+
+## Phase D2 Checklist
+
+- [x] Create D1 local checkpoint commit (`chore: initialize TrafficGuard research infrastructure`)
+- [x] Implement idempotent dataset acquisition (`src/trafficguard/data/download.py`, `scripts/download_dataset.py`) and acquire UCI ID 492 into `data/raw/`
+- [x] Record provenance & attribution in `data/README.md` and `data/raw/dataset_manifest.json`
+- [x] Implement schema validation (`src/trafficguard/data/schema.py`) preserving literal `"None"` in `holiday`
+- [x] Implement independent audit (`src/trafficguard/data/audit.py`, `scripts/audit_dataset.py`) and generate `results/metrics/` artifacts
+- [x] Implement EDA module (`src/trafficguard/data/eda.py`, `scripts/explore_dataset.py`) and generate 10 figures + aggregated data under `results/figures/eda/`
+- [x] Document audit findings & D3 rules in `docs/dataset_audit.md`, `docs/technical_specification.md`, and `README.md`
+- [x] Add synthetic unit tests (`tests/unit/test_data_audit.py`) and real-dataset integration tests (`tests/integration/test_dataset_pipeline.py`)
+- [x] Verify `pytest`, `ruff check .`, `ruff format --check .`, `pip check`, and raw dataset SHA-256 integrity

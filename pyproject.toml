@@ -40,7 +40,7 @@ include = ["trafficguard*"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_functions = ["test_*"]
-addopts = "-v --strict-markers --tb=short"
+addopts = "-v --strict-markers --tb=short --basetemp=.pytest_cache/tmp"
 markers = [
     "gpu: tests that require a working CUDA-capable GPU",
     "integration: integration tests across modules",

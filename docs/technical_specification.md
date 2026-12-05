@@ -8,11 +8,19 @@
 ## 1. Problem Formulation
 
 - **Task:** Univariate/multivariate-input single-step regression predicting next-hour traffic volume (`forecast_horizon = 1`, `measurement_frequency = hourly`).
-- **Dataset:** Metro Interstate Traffic Volume (UCI Machine Learning Repository, Dataset ID: `492`, License: `CC BY 4.0`).
+- **Dataset:** Metro Interstate Traffic Volume (UCI Machine Learning Repository, Dataset ID: `492`, DOI: `10.24432/C5X60B`, License: `CC BY 4.0`).
+- **Geographic Scope:** Single-location corridor (MnDOT station 301, westbound I-94 between Minneapolis and Saint Paul, Minnesota); not a city-wide network.
 - **Target Variable:** `traffic_volume` (vehicles per hour).
-- **Timestamp Column:** `date_time`.
-- **Provisional Historical Window:** `sequence_length = 24` hours.
-- **Splitting Policy:** Chronological split (`0.60` train / `0.20` validation / `0.20` test) to preserve temporal ordering and prevent future-to-past data leakage.
+- **Timestamp Column:** `date_time` (naive local US Central Time; preserved as-is without silent UTC conversion).
+- **Provisional Historical Window:** `sequence_length = 24` hours (`28,871` total feasible `24h + 1h` contiguous samples across `40,575` consolidated unique hourly timestamps).
+- **Splitting Policy:** Deterministic chronological split (`0.60` train / `0.20` validation / `0.20` test) under the **conservative within-partition window policy** (`13,620` train / `7,541` val / `7,662` test `L=24` samples) so that complete input windows and targets lie within the same partition and no future observations leak across boundaries.
+
+### D2-Informed D3 Preprocessing Rules (Planned)
+
+1. Load raw CSV with `keep_default_na=False` so literal `"None"` in `holiday` is preserved as `is_holiday = 0`.
+2. Consolidate repeated timestamps only when `traffic_volume` agrees (`48,204` raw rows -> `40,575` unique hourly records, `0` conflicting targets observed).
+3. Retain valid `traffic_volume` observations even when unused weather fields contain anomalies (`temp=0.0` or `rain_1h=9831.3`).
+4. Never interpolate across real multi-hour missing periods (`11,976` absent hours) as ground-truth observations; construct forecasting windows only from contiguous hourly segments.
 
 ---
 
