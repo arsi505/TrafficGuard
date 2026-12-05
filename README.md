@@ -1,0 +1,142 @@
+# TrafficGuard
+
+**TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust Traffic Flow Forecasting Under Temporal Sensor Outages**
+
+---
+
+## 1. Project Overview
+
+TrafficGuard is an undergraduate Deep Learning research project developed as one integrated software system (`src/trafficguard/`, unified experiment pipeline, evaluation framework, and interactive Streamlit dashboard) covering three interconnected research components:
+
+- **Arslan:** CNN-LSTM hybrid architecture, temporal sensor outage simulation, and robustness evaluation. *(Currently responsible for complete technical development.)*
+- **Faraz:** LSTM architecture, sequential learning, and unseen-outage generalization.
+- **Faria:** 1D-CNN architecture, convolutional learning, and computational efficiency.
+
+---
+
+## 2. Research Problem & Proposed Questions
+
+Real-world intelligent transportation systems depend on roadside loop detectors and traffic sensors that frequently experience temporary telemetry dropouts, delayed packets, or sustained outages. Standard time-series forecasters trained on clean historical windows often degrade sharply when consecutive recent or mid-window observations are missing.
+
+### Proposed Research Questions
+
+1. How severely do controlled missing observations—and specifically **early**, **middle**, and **recent** temporal sensor outages of 3–12 hours—degrade next-hour traffic flow forecasting across `1D-CNN`, `LSTM`, and `CNN-LSTM` models?
+2. To what extent does **mixed-outage training** (`V2`) improve robustness compared with standard clean-data training (`V1`)?
+3. Do explicit **observation masks** (`V3`) and **staleness-aware features** (`V4`) provide measurable accuracy and robustness gains under both seen and unseen outage durations/patterns?
+4. What are the accuracy-vs.-efficiency trade-offs (MAE, RMSE, relative robustness degradation, parameter count, and inference latency) across the three architectures?
+
+---
+
+## 3. Planned Neural Architectures & Variants
+
+*(Planned contracts documented in [docs/technical_specification.md](docs/technical_specification.md); not yet implemented in Phase D1.)*
+
+- **Architectures:** `1D-CNN`, `LSTM`, and `CNN-LSTM`
+- **Input Tensor Contract:** `(Batch size, Sequence length, Feature count)` with provisional `sequence_length = 24` and single-step regression output `(Batch size, 1)`
+- **Model Variants:**
+  - `V1`: Clean-data training with 7 standard historical features (`traffic_volume`, `hour_sin`, `hour_cos`, `weekday_sin`, `weekday_cos`, `is_weekend`, `is_holiday`)
+  - `V2`: Mixed-outage training with the 7 standard features
+  - `V3`: Mixed-outage training with 8 features (`+ observation_mask`)
+  - `V4`: Mixed-outage training with 9 features (`+ observation_mask`, `+ staleness`)
+- **Dataset (Target for Phase D2):** Metro Interstate Traffic Volume (UCI Machine Learning Repository, ID `492`, CC BY 4.0)
+
+---
+
+## 4. Environment Setup Instructions
+
+### Prerequisites
+
+- Windows 10/11 (64-bit)
+- Python `3.11` (verified with Python `3.11.9`)
+- Git
+
+### Virtual Environment & Dependency Installation
+
+```powershell
+# 1. Create isolated virtual environment with Python 3.11
+py -3.11 -m venv .venv
+
+# 2. Upgrade packaging tools inside .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
+
+# 3. Install PyTorch (CUDA 11.8 build for NVIDIA GPUs with Driver >= 452.39)
+.\.venv\Scripts\pip.exe install torch==2.7.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+
+# Alternative CPU-only PyTorch build (if no compatible NVIDIA GPU/driver is present):
+# .\.venv\Scripts\pip.exe install torch --index-url https://download.pytorch.org/whl/cpu
+
+# 4. Install runtime + development dependencies and editable TrafficGuard package
+.\.venv\Scripts\pip.exe install -r requirements-dev.txt
+.\.venv\Scripts\pip.exe install -e . --no-build-isolation --no-deps
+```
+
+For exact pinned environment reproduction, see `requirements-lock.txt`.
+
+---
+
+## 5. Project Directory Structure
+
+```text
+TrafficGuard/
+├── .venv/                  # Isolated Python 3.11 virtual environment (gitignored)
+├── configs/                # Central YAML configuration (configs/default.yaml)
+├── data/                   # raw/, interim/, processed/ (large data files gitignored)
+├── src/trafficguard/       # Core installable package
+│   ├── data/
+│   ├── models/
+│   ├── robustness/
+│   ├── training/
+│   ├── evaluation/
+│   └── utils/
+├── scripts/                # CLI utilities (e.g., verify_environment.py)
+├── experiments/            # arslan/, faraz/, faria/
+├── checkpoints/            # Saved model weights (gitignored)
+├── results/                # metrics/, figures/, predictions/, benchmarks/
+├── dashboard/              # pages/, components/, assets/
+├── notebooks/              # Exploratory notebooks
+├── tests/                  # unit/, integration/, test_environment.py
+├── logs/                   # Runtime & verification logs (gitignored)
+├── docs/                   # environment_report.md, technical_specification.md, development_progress.md
+├── reports/                # arslan/, faraz/, faria/
+└── presentations/          # Academic slides
+```
+
+---
+
+## 6. Running Environment Verification & Quality Checks
+
+Always invoke commands using the `.venv` Python executable:
+
+```powershell
+# Environment verification script (writes logs/environment_verification.json)
+.\.venv\Scripts\python.exe scripts\verify_environment.py
+
+# Dependency compatibility check
+.\.venv\Scripts\pip.exe check
+
+# Automated smoke tests
+.\.venv\Scripts\python.exe -m pytest
+
+# Linting and formatting checks
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m ruff format --check .
+```
+
+---
+
+## 7. Development Phase Roadmap & Current Status
+
+| Phase | Scope | Status |
+| :--- | :--- | :--- |
+| **D1** | Environment and infrastructure | Completed |
+| **D2** | Dataset acquisition and audit | Pending |
+| **D3** | Data preprocessing | Pending |
+| **D4** | Outage simulation and reliability features | Pending |
+| **D5** | Neural network architectures | Pending |
+| **D6** | Training infrastructure | Pending |
+| **D7** | Research experiments and evaluation | Pending |
+| **D8** | Interactive dashboard | Pending |
+| **D9** | Testing and quality assurance | Pending |
+| **D10** | Documentation and GitHub publication | Pending |
+
+See [docs/development_progress.md](docs/development_progress.md) for detailed phase status and [docs/environment_report.md](docs/environment_report.md) for verified hardware/software diagnostics.

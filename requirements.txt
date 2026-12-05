@@ -1,0 +1,32 @@
+# TrafficGuard Runtime & Experiment Dependencies
+# PyTorch CUDA 11.8 wheel index (compatible with NVIDIA Driver 462.30+ on Windows)
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# Deep Learning
+torch==2.7.1+cu118
+
+# Data Engineering
+numpy>=2.4,<3.0
+pandas>=3.1,<4.0
+scipy>=1.17,<2.0
+
+# Machine Learning & Evaluation
+scikit-learn>=1.9,<2.0
+xgboost>=3.2,<4.0
+
+# Visualization
+matplotlib>=3.11,<4.0
+seaborn>=0.13,<1.0
+plotly>=7.2,<8.0
+
+# Application & Dashboard
+streamlit>=1.68,<2.0
+
+# Configuration & Utilities
+PyYAML>=6.0,<7.0
+tqdm>=4.70,<5.0
+psutil>=7.2,<8.0
+requests>=2.34,<3.0
+
+# Experiment Tracking
+tensorboard>=2.22,<3.0
