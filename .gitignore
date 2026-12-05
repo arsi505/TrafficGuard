@@ -39,6 +39,10 @@ data/interim/*
 !data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/scaler.json
+!data/processed/historical_profiles.json
+!data/processed/split_manifest.json
+!data/processed/preprocessing_manifest.json
 *.csv
 *.parquet
 *.feather

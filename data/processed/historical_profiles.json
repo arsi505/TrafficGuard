@@ -1,0 +1,1291 @@
+{
+  "fit_partition": "train",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "training_start_timestamp": "2012-10-02T09:00:00",
+  "training_end_timestamp": "2016-11-20T05:00:00",
+  "fallback_hierarchy": [
+    "weekday_and_hour_average",
+    "hour_of_day_average",
+    "global_training_mean"
+  ],
+  "global": {
+    "mean": 3262.318710207435,
+    "count": 24345
+  },
+  "by_hour": {
+    "0": {
+      "mean": 827.0047801147227,
+      "count": 1046
+    },
+    "1": {
+      "mean": 515.1183317167798,
+      "count": 1031
+    },
+    "2": {
+      "mean": 390.2120038722168,
+      "count": 1033
+    },
+    "3": {
+      "mean": 368.79597989949747,
+      "count": 995
+    },
+    "4": {
+      "mean": 683.6054421768707,
+      "count": 1029
+    },
+    "5": {
+      "mean": 2063.8882294757664,
+      "count": 1011
+    },
+    "6": {
+      "mean": 4174.563924677899,
+      "count": 1009
+    },
+    "7": {
+      "mean": 4766.427855711423,
+      "count": 998
+    },
+    "8": {
+      "mean": 4577.3031496062995,
+      "count": 1016
+    },
+    "9": {
+      "mean": 4371.416580310881,
+      "count": 965
+    },
+    "10": {
+      "mean": 4182.907766990291,
+      "count": 1030
+    },
+    "11": {
+      "mean": 4481.6963562753035,
+      "count": 988
+    },
+    "12": {
+      "mean": 4727.673891625615,
+      "count": 1015
+    },
+    "13": {
+      "mean": 4732.62311557789,
+      "count": 995
+    },
+    "14": {
+      "mean": 4967.241650294695,
+      "count": 1018
+    },
+    "15": {
+      "mean": 5260.773604060913,
+      "count": 985
+    },
+    "16": {
+      "mean": 5661.456754130223,
+      "count": 1029
+    },
+    "17": {
+      "mean": 5327.322515212982,
+      "count": 986
+    },
+    "18": {
+      "mean": 4289.358565737052,
+      "count": 1004
+    },
+    "19": {
+      "mean": 3274.8296812749004,
+      "count": 1004
+    },
+    "20": {
+      "mean": 2826.188349514563,
+      "count": 1030
+    },
+    "21": {
+      "mean": 2665.541910331384,
+      "count": 1026
+    },
+    "22": {
+      "mean": 2185.8153846153846,
+      "count": 1040
+    },
+    "23": {
+      "mean": 1462.0527306967986,
+      "count": 1062
+    }
+  },
+  "by_weekday_and_hour": {
+    "0_0": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 0,
+      "mean": 619.1118421052631,
+      "count": 152
+    },
+    "0_1": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 1,
+      "mean": 374.93706293706293,
+      "count": 143
+    },
+    "0_2": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 2,
+      "mean": 285.71140939597313,
+      "count": 149
+    },
+    "0_3": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 3,
+      "mean": 330.3286713286713,
+      "count": 143
+    },
+    "0_4": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 4,
+      "mean": 787.9310344827586,
+      "count": 145
+    },
+    "0_5": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 5,
+      "mean": 2555.72,
+      "count": 150
+    },
+    "0_6": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 6,
+      "mean": 5176.445205479452,
+      "count": 146
+    },
+    "0_7": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 7,
+      "mean": 5889.033783783784,
+      "count": 148
+    },
+    "0_8": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 8,
+      "mean": 5255.0,
+      "count": 140
+    },
+    "0_9": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 9,
+      "mean": 4572.107142857143,
+      "count": 140
+    },
+    "0_10": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 10,
+      "mean": 4109.798611111111,
+      "count": 144
+    },
+    "0_11": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 11,
+      "mean": 4333.091549295775,
+      "count": 142
+    },
+    "0_12": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 12,
+      "mean": 4586.786206896551,
+      "count": 145
+    },
+    "0_13": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 13,
+      "mean": 4627.2535211267605,
+      "count": 142
+    },
+    "0_14": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 14,
+      "mean": 4950.574468085107,
+      "count": 141
+    },
+    "0_15": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 15,
+      "mean": 5359.580419580419,
+      "count": 143
+    },
+    "0_16": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 16,
+      "mean": 5964.4647887323945,
+      "count": 142
+    },
+    "0_17": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 17,
+      "mean": 5641.485915492958,
+      "count": 142
+    },
+    "0_18": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 18,
+      "mean": 4140.895833333333,
+      "count": 144
+    },
+    "0_19": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 19,
+      "mean": 3031.006711409396,
+      "count": 149
+    },
+    "0_20": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 20,
+      "mean": 2574.5555555555557,
+      "count": 144
+    },
+    "0_21": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 21,
+      "mean": 2279.8366013071895,
+      "count": 153
+    },
+    "0_22": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 22,
+      "mean": 1680.3197278911564,
+      "count": 147
+    },
+    "0_23": {
+      "weekday": 0,
+      "weekday_name": "Monday",
+      "hour": 23,
+      "mean": 1099.6040268456377,
+      "count": 149
+    },
+    "1_0": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 0,
+      "mean": 590.8187919463087,
+      "count": 149
+    },
+    "1_1": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 1,
+      "mean": 371.6993006993007,
+      "count": 143
+    },
+    "1_2": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 2,
+      "mean": 280.56643356643355,
+      "count": 143
+    },
+    "1_3": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 3,
+      "mean": 352.64084507042253,
+      "count": 142
+    },
+    "1_4": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 4,
+      "mean": 826.9183673469388,
+      "count": 147
+    },
+    "1_5": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 5,
+      "mean": 2726.6838235294117,
+      "count": 136
+    },
+    "1_6": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 6,
+      "mean": 5506.818181818182,
+      "count": 143
+    },
+    "1_7": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 7,
+      "mean": 6146.318181818182,
+      "count": 132
+    },
+    "1_8": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 8,
+      "mean": 5595.302816901409,
+      "count": 142
+    },
+    "1_9": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 9,
+      "mean": 4990.3722627737225,
+      "count": 137
+    },
+    "1_10": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 10,
+      "mean": 4346.253424657534,
+      "count": 146
+    },
+    "1_11": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 11,
+      "mean": 4565.693430656935,
+      "count": 137
+    },
+    "1_12": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 12,
+      "mean": 4782.888888888889,
+      "count": 144
+    },
+    "1_13": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 13,
+      "mean": 4813.294117647059,
+      "count": 136
+    },
+    "1_14": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 14,
+      "mean": 5148.281690140845,
+      "count": 142
+    },
+    "1_15": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 15,
+      "mean": 5642.152173913043,
+      "count": 138
+    },
+    "1_16": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 16,
+      "mean": 6345.93006993007,
+      "count": 143
+    },
+    "1_17": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 17,
+      "mean": 5982.955882352941,
+      "count": 136
+    },
+    "1_18": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 18,
+      "mean": 4472.1021897810215,
+      "count": 137
+    },
+    "1_19": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 19,
+      "mean": 3199.2554744525546,
+      "count": 137
+    },
+    "1_20": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 20,
+      "mean": 2805.2361111111113,
+      "count": 144
+    },
+    "1_21": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 21,
+      "mean": 2619.340277777778,
+      "count": 144
+    },
+    "1_22": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 22,
+      "mean": 1968.2739726027398,
+      "count": 146
+    },
+    "1_23": {
+      "weekday": 1,
+      "weekday_name": "Tuesday",
+      "hour": 23,
+      "mean": 1266.530612244898,
+      "count": 147
+    },
+    "2_0": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 0,
+      "mean": 616.0866666666667,
+      "count": 150
+    },
+    "2_1": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 1,
+      "mean": 389.51408450704224,
+      "count": 142
+    },
+    "2_2": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 2,
+      "mean": 302.65562913907286,
+      "count": 151
+    },
+    "2_3": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 3,
+      "mean": 368.45588235294116,
+      "count": 136
+    },
+    "2_4": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 4,
+      "mean": 844.2635135135135,
+      "count": 148
+    },
+    "2_5": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 5,
+      "mean": 2760.942857142857,
+      "count": 140
+    },
+    "2_6": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 6,
+      "mean": 5588.513513513513,
+      "count": 148
+    },
+    "2_7": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 7,
+      "mean": 6213.27205882353,
+      "count": 136
+    },
+    "2_8": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 8,
+      "mean": 5787.768707482993,
+      "count": 147
+    },
+    "2_9": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 9,
+      "mean": 5033.409090909091,
+      "count": 132
+    },
+    "2_10": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 10,
+      "mean": 4482.35294117647,
+      "count": 153
+    },
+    "2_11": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 11,
+      "mean": 4675.821428571428,
+      "count": 140
+    },
+    "2_12": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 12,
+      "mean": 4865.212328767123,
+      "count": 146
+    },
+    "2_13": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 13,
+      "mean": 4889.933823529412,
+      "count": 136
+    },
+    "2_14": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 14,
+      "mean": 5227.576158940397,
+      "count": 151
+    },
+    "2_15": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 15,
+      "mean": 5670.475524475524,
+      "count": 143
+    },
+    "2_16": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 16,
+      "mean": 6354.7806451612905,
+      "count": 155
+    },
+    "2_17": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 17,
+      "mean": 6046.562962962963,
+      "count": 135
+    },
+    "2_18": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 18,
+      "mean": 4559.793333333333,
+      "count": 150
+    },
+    "2_19": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 19,
+      "mean": 3293.9225352112676,
+      "count": 142
+    },
+    "2_20": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 20,
+      "mean": 2872.326797385621,
+      "count": 153
+    },
+    "2_21": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 21,
+      "mean": 2612.6923076923076,
+      "count": 143
+    },
+    "2_22": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 22,
+      "mean": 1883.921568627451,
+      "count": 153
+    },
+    "2_23": {
+      "weekday": 2,
+      "weekday_name": "Wednesday",
+      "hour": 23,
+      "mean": 1232.5584415584415,
+      "count": 154
+    },
+    "3_0": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 0,
+      "mean": 639.8344827586207,
+      "count": 145
+    },
+    "3_1": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 1,
+      "mean": 387.29333333333335,
+      "count": 150
+    },
+    "3_2": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 2,
+      "mean": 293.4594594594595,
+      "count": 148
+    },
+    "3_3": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 3,
+      "mean": 358.93706293706293,
+      "count": 143
+    },
+    "3_4": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 4,
+      "mean": 820.4625850340136,
+      "count": 147
+    },
+    "3_5": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 5,
+      "mean": 2745.375886524823,
+      "count": 141
+    },
+    "3_6": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 6,
+      "mean": 5400.186206896552,
+      "count": 145
+    },
+    "3_7": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 7,
+      "mean": 6131.3216783216785,
+      "count": 143
+    },
+    "3_8": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 8,
+      "mean": 5548.668965517241,
+      "count": 145
+    },
+    "3_9": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 9,
+      "mean": 5023.492753623188,
+      "count": 138
+    },
+    "3_10": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 10,
+      "mean": 4465.711267605634,
+      "count": 142
+    },
+    "3_11": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 11,
+      "mean": 4774.013986013986,
+      "count": 143
+    },
+    "3_12": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 12,
+      "mean": 4953.678082191781,
+      "count": 146
+    },
+    "3_13": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 13,
+      "mean": 4957.161971830986,
+      "count": 142
+    },
+    "3_14": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 14,
+      "mean": 5315.884353741497,
+      "count": 147
+    },
+    "3_15": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 15,
+      "mean": 5719.281690140845,
+      "count": 142
+    },
+    "3_16": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 16,
+      "mean": 6254.433333333333,
+      "count": 150
+    },
+    "3_17": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 17,
+      "mean": 5916.042857142857,
+      "count": 140
+    },
+    "3_18": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 18,
+      "mean": 4564.319727891157,
+      "count": 147
+    },
+    "3_19": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 19,
+      "mean": 3365.731034482759,
+      "count": 145
+    },
+    "3_20": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 20,
+      "mean": 2973.04,
+      "count": 150
+    },
+    "3_21": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 21,
+      "mean": 2904.3986486486488,
+      "count": 148
+    },
+    "3_22": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 22,
+      "mean": 2330.8979591836733,
+      "count": 147
+    },
+    "3_23": {
+      "weekday": 3,
+      "weekday_name": "Thursday",
+      "hour": 23,
+      "mean": 1400.1045751633987,
+      "count": 153
+    },
+    "4_0": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 0,
+      "mean": 758.8376623376623,
+      "count": 154
+    },
+    "4_1": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 1,
+      "mean": 455.5629139072848,
+      "count": 151
+    },
+    "4_2": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 2,
+      "mean": 343.1476510067114,
+      "count": 149
+    },
+    "4_3": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 3,
+      "mean": 387.32236842105266,
+      "count": 152
+    },
+    "4_4": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 4,
+      "mean": 773.5342465753424,
+      "count": 146
+    },
+    "4_5": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 5,
+      "mean": 2490.0337837837837,
+      "count": 148
+    },
+    "4_6": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 6,
+      "mean": 5162.965753424657,
+      "count": 146
+    },
+    "4_7": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 7,
+      "mean": 5995.148648648648,
+      "count": 148
+    },
+    "4_8": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 8,
+      "mean": 5327.724137931034,
+      "count": 145
+    },
+    "4_9": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 9,
+      "mean": 4805.8601398601395,
+      "count": 143
+    },
+    "4_10": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 10,
+      "mean": 4542.76,
+      "count": 150
+    },
+    "4_11": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 11,
+      "mean": 4964.2972972972975,
+      "count": 148
+    },
+    "4_12": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 12,
+      "mean": 5205.2827586206895,
+      "count": 145
+    },
+    "4_13": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 13,
+      "mean": 5167.784722222223,
+      "count": 144
+    },
+    "4_14": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 14,
+      "mean": 5446.25,
+      "count": 148
+    },
+    "4_15": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 15,
+      "mean": 5753.0496453900705,
+      "count": 141
+    },
+    "4_16": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 16,
+      "mean": 6021.122448979592,
+      "count": 147
+    },
+    "4_17": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 17,
+      "mean": 5533.2027027027025,
+      "count": 148
+    },
+    "4_18": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 18,
+      "mean": 4645.482758620689,
+      "count": 145
+    },
+    "4_19": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 19,
+      "mean": 3605.7266666666665,
+      "count": 150
+    },
+    "4_20": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 20,
+      "mean": 2993.0,
+      "count": 148
+    },
+    "4_21": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 21,
+      "mean": 2938.0794701986756,
+      "count": 151
+    },
+    "4_22": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 22,
+      "mean": 2658.5436241610737,
+      "count": 149
+    },
+    "4_23": {
+      "weekday": 4,
+      "weekday_name": "Friday",
+      "hour": 23,
+      "mean": 1890.5408805031448,
+      "count": 159
+    },
+    "5_0": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 0,
+      "mean": 1230.1333333333334,
+      "count": 150
+    },
+    "5_1": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 1,
+      "mean": 764.6623376623377,
+      "count": 154
+    },
+    "5_2": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 2,
+      "mean": 595.6375838926175,
+      "count": 149
+    },
+    "5_3": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 3,
+      "mean": 405.36619718309856,
+      "count": 142
+    },
+    "5_4": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 4,
+      "mean": 412.4829931972789,
+      "count": 147
+    },
+    "5_5": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 5,
+      "mean": 764.8851351351351,
+      "count": 148
+    },
+    "5_6": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 6,
+      "mean": 1315.125,
+      "count": 136
+    },
+    "5_7": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 7,
+      "mean": 1970.6241610738255,
+      "count": 149
+    },
+    "5_8": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 8,
+      "mean": 2808.0,
+      "count": 146
+    },
+    "5_9": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 9,
+      "mean": 3507.427536231884,
+      "count": 138
+    },
+    "5_10": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 10,
+      "mean": 3917.958904109589,
+      "count": 146
+    },
+    "5_11": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 11,
+      "mean": 4290.688405797101,
+      "count": 138
+    },
+    "5_12": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 12,
+      "mean": 4582.678082191781,
+      "count": 146
+    },
+    "5_13": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 13,
+      "mean": 4514.503401360545,
+      "count": 147
+    },
+    "5_14": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 14,
+      "mean": 4493.555555555556,
+      "count": 144
+    },
+    "5_15": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 15,
+      "mean": 4460.525547445255,
+      "count": 137
+    },
+    "5_16": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 16,
+      "mean": 4450.791666666667,
+      "count": 144
+    },
+    "5_17": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 17,
+      "mean": 4275.828571428571,
+      "count": 140
+    },
+    "5_18": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 18,
+      "mean": 3969.034965034965,
+      "count": 143
+    },
+    "5_19": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 19,
+      "mean": 3302.0285714285715,
+      "count": 140
+    },
+    "5_20": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 20,
+      "mean": 2860.6083916083917,
+      "count": 143
+    },
+    "5_21": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 21,
+      "mean": 2948.7801418439717,
+      "count": 141
+    },
+    "5_22": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 22,
+      "mean": 2973.6241610738257,
+      "count": 149
+    },
+    "5_23": {
+      "weekday": 5,
+      "weekday_name": "Saturday",
+      "hour": 23,
+      "mean": 2112.9333333333334,
+      "count": 150
+    },
+    "6_0": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 0,
+      "mean": 1344.7945205479452,
+      "count": 146
+    },
+    "6_1": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 1,
+      "mean": 840.3040540540541,
+      "count": 148
+    },
+    "6_2": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 2,
+      "mean": 634.6180555555555,
+      "count": 144
+    },
+    "6_3": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 3,
+      "mean": 377.86131386861314,
+      "count": 137
+    },
+    "6_4": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 4,
+      "mean": 325.4563758389262,
+      "count": 149
+    },
+    "6_5": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 5,
+      "mean": 520.581081081081,
+      "count": 148
+    },
+    "6_6": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 6,
+      "mean": 869.8068965517241,
+      "count": 145
+    },
+    "6_7": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 7,
+      "mean": 1206.443661971831,
+      "count": 142
+    },
+    "6_8": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 8,
+      "mean": 1870.5960264900662,
+      "count": 151
+    },
+    "6_9": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 9,
+      "mean": 2669.5328467153286,
+      "count": 137
+    },
+    "6_10": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 10,
+      "mean": 3413.8523489932886,
+      "count": 149
+    },
+    "6_11": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 11,
+      "mean": 3735.6214285714286,
+      "count": 140
+    },
+    "6_12": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 12,
+      "mean": 4107.51048951049,
+      "count": 143
+    },
+    "6_13": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 13,
+      "mean": 4192.844594594595,
+      "count": 148
+    },
+    "6_14": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 14,
+      "mean": 4163.0965517241375,
+      "count": 145
+    },
+    "6_15": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 15,
+      "mean": 4195.297872340426,
+      "count": 141
+    },
+    "6_16": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 16,
+      "mean": 4202.986486486487,
+      "count": 148
+    },
+    "6_17": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 17,
+      "mean": 3971.7586206896553,
+      "count": 145
+    },
+    "6_18": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 18,
+      "mean": 3633.753623188406,
+      "count": 138
+    },
+    "6_19": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 19,
+      "mean": 3114.1843971631206,
+      "count": 141
+    },
+    "6_20": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 20,
+      "mean": 2694.804054054054,
+      "count": 148
+    },
+    "6_21": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 21,
+      "mean": 2369.5342465753424,
+      "count": 146
+    },
+    "6_22": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 22,
+      "mean": 1804.013422818792,
+      "count": 149
+    },
+    "6_23": {
+      "weekday": 6,
+      "weekday_name": "Sunday",
+      "hour": 23,
+      "mean": 1207.42,
+      "count": 150
+    }
+  }
+}

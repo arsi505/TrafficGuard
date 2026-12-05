@@ -1,0 +1,223 @@
+{
+  "phase": "D3",
+  "scientific_fingerprint_sha256": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+  "git_revision": "6f6b4de3dd0d5f1236d23c7f6db0d796ac6cb01a",
+  "source_dataset": {
+    "path": "data/raw/Metro_Interstate_Traffic_Volume.csv.gz",
+    "sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07"
+  },
+  "preprocessing_config": {
+    "sequence_length": 24,
+    "forecast_horizon": 1,
+    "measurement_frequency": "hourly",
+    "feature_order": [
+      "traffic_volume",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "is_weekend",
+      "is_holiday"
+    ],
+    "timestamp_policy": "Naive local US Central Time preserved without UTC conversion or DST localization; nominal 1-hour grid continuity enforced.",
+    "cleaning_rules": [
+      "preserve_literal_None_holiday",
+      "remove_exact_duplicate_rows",
+      "exclude_conflicting_traffic_targets",
+      "retain_valid_zero_and_peak_traffic",
+      "retain_valid_traffic_despite_unused_weather_anomalies",
+      "no_synthetic_imputation_across_gaps"
+    ]
+  },
+  "cleaning_report": {
+    "schema_structurally_valid": true,
+    "raw_row_count": 48204,
+    "invalid_timestamp_rows": 0,
+    "invalid_traffic_target_rows": 0,
+    "excluded_invalid_rows": 0,
+    "exact_duplicate_rows_removed": 17,
+    "repeated_timestamp_groups_after_exact_dedup": 5430,
+    "conflicting_timestamp_groups_excluded": 0,
+    "conflicting_timestamps": [],
+    "holiday_discrepancies_resolved": [],
+    "final_unique_timestamps": 40575,
+    "zero_traffic_observations_retained": 2,
+    "continuous_segment_count": 2589,
+    "earliest_timestamp": "2012-10-02T09:00:00",
+    "latest_timestamp": "2018-09-30T23:00:00",
+    "holiday_observation_count": 53,
+    "holiday_hour_distribution": {
+      "0": 53
+    },
+    "cleaned_columns": [
+      "date_time",
+      "traffic_volume",
+      "holiday",
+      "is_holiday",
+      "segment_id"
+    ]
+  },
+  "split_manifest": {
+    "method": "chronological",
+    "window_policy": "conservative_within_partition",
+    "configured_ratios": {
+      "train": 0.6,
+      "validation": 0.2,
+      "test": 0.2
+    },
+    "total_eligible_observations": 40575,
+    "partitions": {
+      "train": {
+        "observation_count": 24345,
+        "actual_ratio": 0.6,
+        "start_timestamp": "2012-10-02T09:00:00",
+        "end_timestamp": "2016-11-20T05:00:00",
+        "window_count": 13620
+      },
+      "validation": {
+        "observation_count": 8115,
+        "actual_ratio": 0.2,
+        "start_timestamp": "2016-11-20T06:00:00",
+        "end_timestamp": "2017-10-26T17:00:00",
+        "window_count": 7541
+      },
+      "test": {
+        "observation_count": 8115,
+        "actual_ratio": 0.2,
+        "start_timestamp": "2017-10-26T18:00:00",
+        "end_timestamp": "2018-09-30T23:00:00",
+        "window_count": 7662
+      }
+    },
+    "total_window_count": 28823
+  },
+  "global_24h_windows_before_partition": 28871,
+  "total_partitioned_24h_windows": 28823,
+  "normalization": {
+    "method": "z_score_standardization",
+    "training_mean": 3262.318710207435,
+    "training_std": 1991.1560727537096,
+    "std_ddof": 0,
+    "training_observation_count": 24345,
+    "training_start_timestamp": "2012-10-02T09:00:00",
+    "training_end_timestamp": "2016-11-20T05:00:00",
+    "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+    "feature_names": [
+      "traffic_volume",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "is_weekend",
+      "is_holiday"
+    ],
+    "scaled_feature": "traffic_volume",
+    "config_version": "D3"
+  },
+  "arrays": {
+    "train": {
+      "X_shape": [
+        13620,
+        24,
+        7
+      ],
+      "y_shape": [
+        13620,
+        1
+      ],
+      "y_raw_shape": [
+        13620,
+        1
+      ],
+      "traffic_raw_shape": [
+        13620,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    },
+    "validation": {
+      "X_shape": [
+        7541,
+        24,
+        7
+      ],
+      "y_shape": [
+        7541,
+        1
+      ],
+      "y_raw_shape": [
+        7541,
+        1
+      ],
+      "traffic_raw_shape": [
+        7541,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    },
+    "test": {
+      "X_shape": [
+        7662,
+        24,
+        7
+      ],
+      "y_shape": [
+        7662,
+        1
+      ],
+      "y_raw_shape": [
+        7662,
+        1
+      ],
+      "traffic_raw_shape": [
+        7662,
+        24
+      ],
+      "X_dtype": "float32",
+      "y_dtype": "float32",
+      "timestamp_dtype": "datetime64[s]"
+    }
+  },
+  "outputs": {
+    "interim_cleaned_csv": {
+      "path": "data/interim/traffic_cleaned.csv",
+      "size_bytes": 1595194,
+      "sha256": "17f70df9ea37dc415f250d1b7fd67862e69c1872ede6b59b237c52ae47910d0a"
+    },
+    "split_manifest": {
+      "path": "data/processed/split_manifest.json",
+      "size_bytes": 911,
+      "sha256": "c202198ded9f6dc1389669f1bd8e6a06bafd31825794b7f7461cdc877e6bf13b"
+    },
+    "scaler": {
+      "path": "data/processed/scaler.json",
+      "size_bytes": 609,
+      "sha256": "a2ec0b1ffd42adb60ea6f86515429453f553fc4310897ee4fa2ec9ab495d6751"
+    },
+    "historical_profiles": {
+      "path": "data/processed/historical_profiles.json",
+      "size_bytes": 27509,
+      "sha256": "787a6170241f2884f6c00a7e313d1bf63bce8ef169bebbbbba0950c4089c7dc5"
+    },
+    "train_npz": {
+      "path": "data/processed/train.npz",
+      "size_bytes": 10897804,
+      "sha256": "83cbf6af01f15df0a5c5c7705f0b14be73642f4376884a24ab1f03a37c6c9ce8"
+    },
+    "validation_npz": {
+      "path": "data/processed/validation.npz",
+      "size_bytes": 6034604,
+      "sha256": "6287715351de5a5ef729cc436fc0c81341d8cb40fdfec0b21a89e0c4c10a39fe"
+    },
+    "test_npz": {
+      "path": "data/processed/test.npz",
+      "size_bytes": 6131404,
+      "sha256": "a7e736d4d05e6b2165121e3b47da905c94443f28166069c6b41b2f41baf881c9"
+    }
+  },
+  "stale_previous_artifacts_replaced": false
+}

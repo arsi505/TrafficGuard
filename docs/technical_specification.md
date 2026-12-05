@@ -88,7 +88,46 @@ All architectures (`1D-CNN`, `LSTM`, `CNN-LSTM`) will be evaluated across four s
 
 ---
 
-## 6. Robustness Evaluation Contract (Planned)
+## 6. D3 Prepared Dataset & PyTorch Interface Contracts (Implemented)
+
+- **Prepared Split Archives (`data/processed/{train,validation,test}.npz`, pickle-free):**
+  - `X`: `float32` `(N, 24, 7)` — standardized `traffic_volume` at feature index `0` followed by `hour_sin`, `hour_cos`, `weekday_sin`, `weekday_cos`, `is_weekend`, `is_holiday`.
+  - `y`: `float32` `(N, 1)` — standardized target `traffic_volume` at `t`.
+  - `y_raw`: `float32` `(N, 1)` — original vehicles/hour target at `t`.
+  - `traffic_raw`: `float32` `(N, 24)` — original unscaled historical `traffic_volume` for `[t-24 .. t-1]`.
+  - `target_timestamps`, `window_start_timestamps`, `window_end_timestamps`: `datetime64[s]` `(N,)`.
+- **Frozen Training Artifacts:**
+  - `data/processed/scaler.json` (`TrafficVolumeScaler`, `ddof=0` population std on `24,345` training observations).
+  - `data/processed/historical_profiles.json` (training-only `weekday_and_hour`, `by_hour`, `global` means and counts).
+  - `data/processed/split_manifest.json` and `data/processed/preprocessing_manifest.json`.
+- **PyTorch Interface (`src/trafficguard/data/dataset.py`):**
+  - `TrafficGuardWindowDataset` returns `(X[idx], y[idx])` as `float32` tensors and exposes `get_record(idx)` for evaluation metadata (`y_raw`, `traffic_raw`, timestamps, deterministic `sample_id`).
+  - `create_dataloader` uses `num_workers=0` default on Windows, deterministic ordering (`shuffle=False`) for validation/test, and `pin_memory` enabled only when CUDA is active.
+
+---
+
+## 7. D4 Compatibility Contracts (Planned — Not Implemented in D3)
+
+Phase D4 will consume the clean `(traffic_raw, X_calendar)` histories from D3 and transform them dynamically into variants `V1`–`V4` before applying the frozen training `TrafficVolumeScaler` (`scaler.json`):
+
+| Variant | Features (`F`) | Historical `traffic_volume` Handling | Additional Channels |
+| :--- | :---: | :--- | :--- |
+| **V1** | `7` | Genuine clean history (`traffic_raw`), standardized with frozen scaler | None |
+| **V2** | `7` | Controlled outage corruption + causal imputation, standardized with frozen scaler | None |
+| **V3** | `8` | Same as V2 | `observation_mask` (`1` = observed, `0` = missing) |
+| **V4** | `9` | Same as V2 | `observation_mask`, `staleness` |
+
+### D4 Causal Reliability Semantics
+
+- **Observation Mask:** `1.0` when the historical hour at offset $k \in \{0,\dots,23\}$ is genuinely observed; `0.0` when occluded by an artificial outage.
+- **Staleness:** `0.0` at every observed timestep (`mask == 1`); positive elapsed nominal hours since the last genuinely observed timestep (`staleness[k] = staleness[k-1] + 1`) when `mask == 0`. Staleness must **never** be inferred from occluded/hidden traffic values.
+- **Leading Outage Convention (No Preceding Observation in Window):**
+  - **Causal Imputation:** When an outage starts at index `k = 0` (no earlier observed value inside the 24-hour window), impute using `data/processed/historical_profiles.json` following the deterministic training-only fallback hierarchy: `weekday_and_hour_average` → `hour_of_day_average` → `global_training_mean`.
+  - **Leading Staleness Convention:** Because no prior valid observation is known within the window at `k = 0`, initialize leading missing steps from a documented unknown-history convention (e.g., `staleness[0] = 1` incrementing by `+1` each missing hour, or capped at `sequence_length`, explicitly finalized and documented in D4) without peeking into occluded or future ground-truth values.
+
+---
+
+## 8. Robustness Evaluation Contract (Planned)
 
 Evaluation scenarios defined in `configs/default.yaml`:
 - `clean_observations` (`0` hours outage)

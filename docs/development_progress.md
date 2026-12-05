@@ -8,7 +8,7 @@ Last updated: 2026-12-05
 | :--- | :--- | :--- | :--- |
 | **D1** | Environment and infrastructure | **Completed** | Virtual environment, dependencies, configs, specs, tests, verification script, and local Git initialized and verified. |
 | **D2** | Dataset acquisition and audit | **Completed** | UCI ID 492 acquired (`48,204` rows), schema & audit verified (`40,575` unique timestamps, `28,871` 24h windows), 10 EDA plots generated, unit/integration tests passing. |
-| **D3** | Data preprocessing | Not Started | Planned: chronological 60/20/20 split (`13,620` / `7,541` / `7,662` conservative `L=24` samples), cyclical/calendar features, train-only normalization. |
+| **D3** | Data preprocessing | **Completed** | Cleaned `40,575` unique timestamps, conservative 60/20/20 splits (`13,620` / `7,541` / `7,662` `L=24` samples), training-only scaler/profiles, NPZ archives, PyTorch Dataset/DataLoader, and leakage/integration tests verified. |
 | **D4** | Outage simulation and reliability features | Not Started | Planned: clean, random, early, middle, recent outage generators + observation mask & staleness. |
 | **D5** | Neural network architectures | Not Started | Planned: 1D-CNN, LSTM, and CNN-LSTM supporting configurable feature counts (7/8/9). |
 | **D6** | Training infrastructure | Not Started | Planned: reproducible training loop, early stopping, multi-seed runs, checkpointing. |
@@ -46,3 +46,18 @@ Last updated: 2026-12-05
 - [x] Document audit findings & D3 rules in `docs/dataset_audit.md`, `docs/technical_specification.md`, and `README.md`
 - [x] Add synthetic unit tests (`tests/unit/test_data_audit.py`) and real-dataset integration tests (`tests/integration/test_dataset_pipeline.py`)
 - [x] Verify `pytest`, `ruff check .`, `ruff format --check .`, `pip check`, and raw dataset SHA-256 integrity
+
+---
+
+## Phase D3 Checklist
+
+- [x] Create D2 local checkpoint commit (`feat: acquire and independently audit traffic dataset`)
+- [x] Implement cleaning & timestamp consolidation (`src/trafficguard/data/preprocessing.py`) -> `data/interim/traffic_cleaned.csv`
+- [x] Implement deterministic 7-feature calendar engineering (`src/trafficguard/data/features.py`)
+- [x] Implement chronological 60/20/20 splitting (`src/trafficguard/data/splitting.py`) -> `data/processed/split_manifest.json`
+- [x] Implement training-only `TrafficVolumeScaler` & historical fallback profiles (`src/trafficguard/data/scaling.py`) -> `scaler.json`, `historical_profiles.json`
+- [x] Implement leakage-free sliding-window NPZ generation (`src/trafficguard/data/windowing.py`) -> `train.npz`, `validation.npz`, `test.npz`
+- [x] Implement `TrafficGuardWindowDataset` & `create_dataloader` (`src/trafficguard/data/dataset.py`)
+- [x] Implement `scripts/prepare_dataset.py` with reproducible `preprocessing_manifest.json`, `preprocessing_summary.json`, and 6 visualizations under `results/figures/preprocessing/`
+- [x] Document D3 & D4 contracts in `docs/data_preprocessing.md`, `docs/technical_specification.md`, `configs/default.yaml`, and `README.md`
+- [x] Verify unit tests, 10 mandatory data-leakage tests, real-dataset integration tests, `ruff`, `pip check`, and determinism

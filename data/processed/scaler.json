@@ -1,0 +1,21 @@
+{
+  "method": "z_score_standardization",
+  "training_mean": 3262.318710207435,
+  "training_std": 1991.1560727537096,
+  "std_ddof": 0,
+  "training_observation_count": 24345,
+  "training_start_timestamp": "2012-10-02T09:00:00",
+  "training_end_timestamp": "2016-11-20T05:00:00",
+  "source_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+  "feature_names": [
+    "traffic_volume",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "is_weekend",
+    "is_holiday"
+  ],
+  "scaled_feature": "traffic_volume",
+  "config_version": "D3"
+}

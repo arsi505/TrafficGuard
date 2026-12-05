@@ -13,8 +13,16 @@ project:
   full_title: >-
     TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust
     Traffic Flow Forecasting Under Temporal Sensor Outages
-  phase: D1
+  phase: D3
   config_status: provisional_unoptimized
+
+preprocessing:
+  scaler_method: z_score_standardization
+  scaler_std_ddof: 0
+  preserve_zero_traffic: true
+  holiday_none_token: "None"
+  dataloader_num_workers: 0
+  allow_pickle: false
 
 paths:
   data_raw: data/raw

@@ -130,7 +130,7 @@ Always invoke commands using the `.venv` Python executable:
 | :--- | :--- | :--- |
 | **D1** | Environment and infrastructure | Completed |
 | **D2** | Dataset acquisition and audit | Completed |
-| **D3** | Data preprocessing | Pending |
+| **D3** | Data preprocessing | Completed |
 | **D4** | Outage simulation and reliability features | Pending |
 | **D5** | Neural network architectures | Pending |
 | **D6** | Training infrastructure | Pending |
@@ -144,6 +144,7 @@ Always invoke commands using the `.venv` Python executable:
 > Hogue, J. (2019). *Metro Interstate Traffic Volume* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5X60B. (`CC BY 4.0`)
 
 - **Acquisition & Verification:** Official UCI archive acquired into `data/raw/` (`48,204` raw rows, `40,575` consolidated unique hourly timestamps, `28,871` contiguous `24h + 1h` samples; conservative 60/20/20 split yields `13,620` train / `7,541` val / `7,662` test samples).
-- **Audit & EDA Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`.
+- **D3 Preprocessing Pipeline:** Executed via `scripts/prepare_dataset.py`, producing `data/interim/traffic_cleaned.csv`, training-only `data/processed/scaler.json` (`mean=3262.32`, `std=1991.16`), `data/processed/historical_profiles.json`, pickle-free NPZ sequence archives (`train.npz`, `validation.npz`, `test.npz`), and `TrafficGuardWindowDataset`.
+- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`.
 
-See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), and [docs/dataset_audit.md](docs/dataset_audit.md) for full details.
+See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), and [docs/data_preprocessing.md](docs/data_preprocessing.md) for full details.
