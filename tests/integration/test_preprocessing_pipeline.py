@@ -98,11 +98,15 @@ def test_real_dataset_preprocessing_determinism_and_raw_preservation() -> None:
     processed_dir = resolve_project_path(cfg["paths"]["data_processed"])
 
     before_sha = compute_sha256(raw_path)
-    prev_manifest = json.loads(
-        (processed_dir / "preprocessing_manifest.json").read_text(encoding="utf-8")
-    )
+    manifest_path = processed_dir / "preprocessing_manifest.json"
+    original_manifest_bytes = manifest_path.read_bytes()
+    prev_manifest = json.loads(original_manifest_bytes)
 
-    summary = run_preprocessing_pipeline(generate_plots=False, write_summary=False)
+    try:
+        summary = run_preprocessing_pipeline(generate_plots=False, write_summary=False)
+    finally:
+        # The deterministic replay rewrites provenance metadata; retain its exact original bytes.
+        manifest_path.write_bytes(original_manifest_bytes)
     after_sha = compute_sha256(raw_path)
 
     assert after_sha == before_sha

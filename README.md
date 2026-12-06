@@ -1,5 +1,9 @@
 # TrafficGuard
 
+## Interactive research dashboard (D8)
+
+Launch locally with `run_trafficguard.bat` or `./.venv/Scripts/python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501` in PowerShell. The eight-page app reads the frozen D7 evidence and performs real production-checkpoint inference. See [dashboard user guide](docs/dashboard_user_guide.md), [architecture](docs/dashboard_architecture.md), and [presentation demo guide](docs/presentation_demo_guide.md).
+
 **TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust Traffic Flow Forecasting Under Temporal Sensor Outages**
 
 ---
@@ -135,7 +139,7 @@ Always invoke commands using the `.venv` Python executable:
 | **D5** | Neural network architectures | Completed |
 | **D6** | Training infrastructure | Completed |
 | **D7** | Research experiments and evaluation | Completed |
-| **D8** | Interactive dashboard | Pending |
+| **D8** | Interactive dashboard | Partially verified; browser visual check pending |
 | **D9** | Testing and quality assurance | Pending |
 | **D10** | Documentation and GitHub publication | Pending |
 

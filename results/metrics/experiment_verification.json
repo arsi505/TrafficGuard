@@ -1,6 +1,6 @@
 {
   "phase": "D7",
-  "verified_at_utc": "2026-12-05T14:52:33.641050+00:00",
+  "verified_at_utc": "2026-12-06T09:25:42.324670+00:00",
   "overall_passed": true,
   "checks_passed": 19,
   "checks_total": 19,
@@ -102,9 +102,9 @@
       "passed": true,
       "detail": 7662
     },
-    "19_phase_scope_no_d8_dashboard_code": {
+    "19_d8_frozen_artifact_integrity": {
       "passed": true,
-      "detail": 0
+      "detail": []
     }
   }
 }

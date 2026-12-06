@@ -1,5 +1,9 @@
 # TrafficGuard Technical Specification & Shared Contracts
 
+## D8 dashboard implementation note
+
+`dashboard/app.py` is the single local Streamlit entrypoint. The eight callable pages use the service adapters in `dashboard/services/`, which call the verified `trafficguard` preprocessing, robustness, model, and result-store packages. Live inference loads only production checkpoints, uses frozen training normalization, and compares test samples to archived D7 predictions without altering them. See [dashboard architecture](dashboard_architecture.md) and [handover audit](d8_handover_audit.md).
+
 > **Status:** Planned Architecture & Interface Contract (Established in Phase D1).  
 > **Note:** Model architectures, outage simulators, and dataset preprocessing pipelines specified below are **not** implemented in Phase D1; they will be implemented in Phases D2–D6.
 

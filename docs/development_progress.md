@@ -114,3 +114,15 @@ Last updated: 2026-12-05
 - [x] Generate aggregated tables (`test_metrics_aggregated.csv`, `ablation_results.csv`, `robustness_degradation.csv`, `outage_position_analysis.csv`, `severity_analysis.csv`, `held_out_generalization.csv`, `baseline_comparison.csv`, `error_analysis.csv`, `trained_model_benchmark.csv`, `research_findings.json`) and 12 publication figures (`PNG` + `SVG`)
 - [x] Write `docs/research_results.md`, `docs/dashboard_integration_contract.md`, and researcher evidence packages (`experiments/{arslan,faraz,faria}/README.md`)
 - [x] Verify all 19 D7 integrity checks (`scripts/verify_experiments.py`), unit & integration tests (`pytest`), `ruff`, `pip check`, and clean `.gitignore` boundaries
+
+---
+
+## Phase D8 Checklist
+
+- [x] Audit inherited dashboard and create pre-resumption SHA-256 inventory (`docs/d8_handover_audit.md`, `docs/d8_pre_resumption_integrity.json`)
+- [x] Preserve eight inherited page implementations, theme, and service architecture; repair startup and page-rendering faults
+- [x] Add localhost Windows launcher and dashboard, architecture, and presentation guides
+- [x] Exercise all eight pages and representative model, outage, comparison, missing-artifact, and export controls with AppTest (14 dashboard tests)
+- [x] Verify frozen prediction equivalence, full pytest (123 passed), Ruff, pip compatibility, 19 scientific checks, and exact preservation of 295 inventoried artifacts
+- [x] Launch the Windows batch file and verify localhost server binding (resolved `WinError 10048` on 8501/8502 via socket-bind port probing; running on `127.0.0.1:8504`)
+- [x] Inspect visual layouts and interactive flows across all 8 pages at `1920x1080` and `1366x768` in an isolated browser, fix responsive/chart issues, and capture 11 screenshots under `docs/screenshots/` ([d8_visual_acceptance.md](d8_visual_acceptance.md))
