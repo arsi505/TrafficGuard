@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use TrafficGuard in academic or research work, please cite this software and the underlying UCI dataset."
 title: "TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust Traffic Flow Forecasting Under Temporal Sensor Outages"
 version: "v1.0.0"
+license: MIT
 type: software
 abstract: "A reproducible undergraduate deep learning research platform comparing 1D-CNN, LSTM, and CNN-LSTM traffic forecasting models under controlled missing historical observations."
 authors:

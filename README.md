@@ -90,6 +90,10 @@ See [docs/research_results.md](docs/research_results.md) for full tables and err
 Tested on **Windows 11 Pro (PowerShell, Python 3.11.9)**. GPU is optional; interactive inference defaults to CPU.
 
 ```powershell
+# 0. Clone the repository
+git clone https://github.com/arsi505/TrafficGuard.git
+cd TrafficGuard
+
 # 1. Create and activate Python 3.11 virtual environment
 py -3.11 -m venv .venv
 
@@ -99,8 +103,10 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
 .\.venv\Scripts\pip.exe install -e . --no-build-isolation --no-deps
 
-# 3. Restore pretrained release artifacts (from local dist/ or downloaded release ZIP)
-.\.venv\Scripts\python.exe scripts\restore_release_artifacts.py --archive dist\trafficguard-pretrained-v1.0.0.zip
+# 3. Restore pretrained release artifacts directly from GitHub Release v1.0.0 (verifies SHA-256)
+.\.venv\Scripts\python.exe scripts\restore_release_artifacts.py --url https://github.com/arsi505/TrafficGuard/releases/download/v1.0.0/trafficguard-pretrained-v1.0.0.zip
+# Or restore from a locally downloaded archive:
+# .\.venv\Scripts\python.exe scripts\restore_release_artifacts.py --archive dist\trafficguard-pretrained-v1.0.0.zip
 
 # 4. Launch the interactive Streamlit application (or run .\run_trafficguard.bat)
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8504 --server.headless true
@@ -128,7 +134,7 @@ py -3.11 -m venv .venv
 
 ## J. Quality Assurance
 
-- **Automated Tests:** `128` passing tests (`pytest`, including unit, data-leakage, model, training, D7 pipeline, Streamlit AppTest, and D9 regression suites).
+- **Automated Tests:** `131` passing tests (`pytest`, including unit, data-leakage, model, training, D7 pipeline, Streamlit AppTest, and D9/D10 regression suites).
 - **Scientific Audits:** `19/19` integrity checks (`scripts/verify_experiments.py`), `294/294` immutable artifact SHA-256 matches, `924/924` zero-discrepancy independent metric recalculations (`d9_scientific_audit.json`), and `876/876` archived prediction equivalence checks (`max_abs_discrepancy = 0.000977` v/h).
 - **Code Quality:** `ruff check .`, `ruff format --check .`, and `pip check` pass cleanly.
 
@@ -166,9 +172,20 @@ TrafficGuard/
 
 ---
 
-## M. Citation, Licensing & Attribution
+## M. Learning TrafficGuard
 
-- **Dataset Attribution (`CC BY 4.0`):** Hogue, J. (2019). *Metro Interstate Traffic Volume* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5X60B>.
-- **Source-Code Licensing Status:** `pyproject.toml` lists provisional `MIT` metadata from Phase D1; formal root `LICENSE` approval remains pending project owner confirmation (third-party dataset remains `CC BY 4.0`).
+TrafficGuard includes a structured academic learning hub for both newcomers and the three presentation participants:
+
+- **Start Here:** [Shared Academic Learning Hub](docs/learning/README.md) · [Shared Deep Learning & Time-Series Fundamentals](docs/learning/shared_fundamentals.md) · [Presentation Structure (~42 min)](docs/learning/presentation_structure.md)
+- **Arslan (CNN-LSTM & Forecasting Reliability):** [Study Guide](experiments/arslan/STUDY_GUIDE.md) · [Study-File Index](experiments/arslan/STUDY_FILE_INDEX.md) · [ChatGPT Study Prompt](experiments/arslan/CHATGPT_STUDY_PROMPT.md)
+- **Faraz (LSTM & Held-Out Outage Generalization):** [Study Guide](experiments/faraz/STUDY_GUIDE.md) · [Study-File Index](experiments/faraz/STUDY_FILE_INDEX.md) · [ChatGPT Study Prompt](experiments/faraz/CHATGPT_STUDY_PROMPT.md)
+- **Faria (1D-CNN & Computational Efficiency):** [Study Guide](experiments/faria/STUDY_GUIDE.md) · [Study-File Index](experiments/faria/STUDY_FILE_INDEX.md) · [ChatGPT Study Prompt](experiments/faria/CHATGPT_STUDY_PROMPT.md)
+
+---
+
+## N. Citation, Licensing & Attribution
+
+- **Source-Code License (`MIT`):** Original TrafficGuard source code, scripts, and documentation are licensed under the [MIT License](LICENSE) (Copyright © 2026 Muhammad Arslan).
+- **Dataset Attribution (`CC BY 4.0`):** Hogue, J. (2019). *Metro Interstate Traffic Volume* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5X60B>. Derived/prepared datasets in the release archive remain subject to `CC BY 4.0` attribution.
 - **Project Citation:** See [CITATION.cff](CITATION.cff).
 - **Presentation Sections (Unified Codebase):** **Arslan** (`CNN-LSTM` hybrid, outage simulation & full technical implementation), **Faraz** (`LSTM` & unseen `two_burst` generalization), **Faria** (`1D-CNN` & computational efficiency).
