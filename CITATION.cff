@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use TrafficGuard in academic or research work, please cite this software and the underlying UCI dataset."
+title: "TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust Traffic Flow Forecasting Under Temporal Sensor Outages"
+version: "v1.0.0"
+type: software
+abstract: "A reproducible undergraduate deep learning research platform comparing 1D-CNN, LSTM, and CNN-LSTM traffic forecasting models under controlled missing historical observations."
+authors:
+  - name: "Arslan"
+  - name: "Faraz"
+  - name: "Faria"
+keywords:
+  - traffic forecasting
+  - deep learning
+  - temporal sensor outages
+  - missing data imputation
+  - staleness features
+  - pytorch
+references:
+  - type: data
+    title: "Metro Interstate Traffic Volume"
+    authors:
+      - family-names: "Hogue"
+        given-names: "John"
+    year: 2019
+    doi: "10.24432/C5X60B"
+    url: "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume"
+    license: "CC-BY-4.0"

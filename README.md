@@ -1,158 +1,174 @@
 # TrafficGuard
 
-## Interactive research dashboard (D8)
-
-Launch locally with `run_trafficguard.bat` or `./.venv/Scripts/python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501` in PowerShell. The eight-page app reads the frozen D7 evidence and performs real production-checkpoint inference. See [dashboard user guide](docs/dashboard_user_guide.md), [architecture](docs/dashboard_architecture.md), and [presentation demo guide](docs/presentation_demo_guide.md).
-
 **TrafficGuard: Missingness- and Staleness-Aware Deep Learning for Robust Traffic Flow Forecasting Under Temporal Sensor Outages**
 
----
-
-## 1. Project Overview
-
-TrafficGuard is an undergraduate Deep Learning research project developed as one integrated software system (`src/trafficguard/`, unified experiment pipeline, evaluation framework, and interactive Streamlit dashboard) covering three interconnected research components:
-
-- **Arslan:** CNN-LSTM hybrid architecture, temporal sensor outage simulation, and robustness evaluation. *(Currently responsible for complete technical development.)*
-- **Faraz:** LSTM architecture, sequential learning, and unseen-outage generalization.
-- **Faria:** 1D-CNN architecture, convolutional learning, and computational efficiency.
+A reproducible undergraduate deep learning research platform comparing `1D-CNN`, `LSTM`, and `CNN-LSTM` traffic forecasting models alongside conventional baselines under controlled missing historical observations.
 
 ---
 
-## 2. Research Problem & Proposed Questions
+## A. Project Introduction
 
-Real-world intelligent transportation systems depend on roadside loop detectors and traffic sensors that frequently experience temporary telemetry dropouts, delayed packets, or sustained outages. Standard time-series forecasters trained on clean historical windows often degrade sharply when consecutive recent or mid-window observations are missing.
+Roadside traffic loop detectors frequently suffer transient telemetry dropouts and sustained sensor outages. Forecasting models trained solely on complete historical windows degrade sharply when consecutive observations immediately preceding prediction go missing.
 
-### Proposed Research Questions
+**TrafficGuard** systematically studies next-hour (`t`) traffic flow forecasting from a `24`-hour historical window (`t-24 .. t-1`) under controlled temporal sensor outages (`3`–`12` missing hours across `early`, `middle`, `recent`, `random`, and unseen held-out `two_burst` patterns). It isolates the incremental value of **mixed-outage training (`V2`)**, explicit binary **observation masks (`V3`)**, and normalized **staleness-aware features (`V4`)** over standard clean-data training (`V1`).
 
-1. How severely do controlled missing observations—and specifically **early**, **middle**, and **recent** temporal sensor outages of 3–12 hours—degrade next-hour traffic flow forecasting across `1D-CNN`, `LSTM`, and `CNN-LSTM` models?
-2. To what extent does **mixed-outage training** (`V2`) improve robustness compared with standard clean-data training (`V1`)?
-3. Do explicit **observation masks** (`V3`) and **staleness-aware features** (`V4`) provide measurable accuracy and robustness gains under both seen and unseen outage durations/patterns?
-4. What are the accuracy-vs.-efficiency trade-offs (MAE, RMSE, relative robustness degradation, parameter count, and inference latency) across the three architectures?
+> **Scope Note:** TrafficGuard is an undergraduate deep learning research project evaluated on historical single-station records; it is not a peer-reviewed publication, live sensor monitor, or commercial deployment.
 
 ---
 
-## 3. Planned Neural Architectures & Variants
+## B. Application Preview
 
-*(Planned contracts documented in [docs/technical_specification.md](docs/technical_specification.md); not yet implemented in Phase D1.)*
-
-- **Architectures:** `1D-CNN`, `LSTM`, and `CNN-LSTM`
-- **Input Tensor Contract:** `(Batch size, Sequence length, Feature count)` with provisional `sequence_length = 24` and single-step regression output `(Batch size, 1)`
-- **Model Variants:**
-  - `V1`: Clean-data training with 7 standard historical features (`traffic_volume`, `hour_sin`, `hour_cos`, `weekday_sin`, `weekday_cos`, `is_weekend`, `is_holiday`)
-  - `V2`: Mixed-outage training with the 7 standard features
-  - `V3`: Mixed-outage training with 8 features (`+ observation_mask`)
-  - `V4`: Mixed-outage training with 9 features (`+ observation_mask`, `+ staleness`)
-- **Dataset (Target for Phase D2):** Metro Interstate Traffic Volume (UCI Machine Learning Repository, ID `492`, CC BY 4.0)
+| Research Overview | Live Forecasting Lab |
+| :---: | :---: |
+| ![Research Overview](docs/screenshots/01_research_overview.png) | ![Forecasting Lab](docs/screenshots/03_forecasting_lab.png) |
+| **Robustness Simulator (`recent_k12`)** | **Model Comparison (21 Scenarios)** |
+| ![Robustness Simulator](docs/screenshots/10_recent_outage_demonstration.png) | ![Model Comparison](docs/screenshots/05_model_comparison.png) |
 
 ---
 
-## 4. Environment Setup Instructions
+## C. Main Features
 
-### Prerequisites
+- **Three Deep Learning Architectures (`src/trafficguard/models/`):** `1D-CNN` (`56,129`–`56,321` params), `LSTM` (`20,801`–`21,313` params), and hybrid `CNN-LSTM` (`27,905`–`28,097` params) sharing a unified `TrafficForecastModel` contract.
+- **Controlled Outage & Causal Reliability Pipeline (`src/trafficguard/robustness/`):** Deterministic `SHA-256`/`PCG64` outage masks, causal forward-fill imputation with training-only weekday/hour fallback, binary observation masks, and elapsed staleness features.
+- **Conventional Baselines:** Mask-aware `Persistence`, outage-invariant `Seasonal Average`, `XGBoost-Standard (V1)`, and `XGBoost-Robust (V4)`.
+- **Interactive 8-Page Streamlit Research Application (`dashboard/`):** Live CPU/CUDA checkpoint inference, interactive outage simulation (`Reproduce D7` vs `Interactive` modes), dataset gap explorer, model comparison, ablation/error analytics, and CSV/JSON exports.
+- **Independent Verification & Integrity Locks:** Cryptographic dataset/protocol fingerprints, 19-point integrity audit, and 128 automated tests.
 
-- Windows 10/11 (64-bit)
-- Python `3.11` (verified with Python `3.11.9`)
-- Git
+---
 
-### Virtual Environment & Dependency Installation
+## D. System Architecture
 
-```powershell
-# 1. Create isolated virtual environment with Python 3.11
-py -3.11 -m venv .venv
-
-# 2. Upgrade packaging tools inside .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
-
-# 3. Install PyTorch (CUDA 11.8 build for NVIDIA GPUs with Driver >= 452.39)
-.\.venv\Scripts\pip.exe install torch==2.7.1+cu118 --index-url https://download.pytorch.org/whl/cu118
-
-# Alternative CPU-only PyTorch build (if no compatible NVIDIA GPU/driver is present):
-# .\.venv\Scripts\pip.exe install torch --index-url https://download.pytorch.org/whl/cpu
-
-# 4. Install runtime + development dependencies and editable TrafficGuard package
-.\.venv\Scripts\pip.exe install -r requirements-dev.txt
-.\.venv\Scripts\pip.exe install -e . --no-build-isolation --no-deps
+```mermaid
+flowchart LR
+    A["UCI Dataset (ID 492)"] --> B["Leakage-Safe Preprocessing (D3)"]
+    B --> C["Outage Simulation (D4)"]
+    C --> D["Reliability Features (V1-V4)"]
+    D --> E["Neural Models & Baselines (D5-D6)"]
+    E --> F["21-Scenario Test Evaluation (D7: 924 Runs)"]
+    F --> G["8-Page Streamlit Research App (D8)"]
 ```
 
-For exact pinned environment reproduction, see `requirements-lock.txt`.
+---
+
+## E. Dataset
+
+- **Source:** [Metro Interstate Traffic Volume](https://doi.org/10.24432/C5X60B) (UCI Machine Learning Repository, ID `492`, `CC BY 4.0`, John Hogue, 2019).
+- **Monitoring Scope:** Single westbound I-94 traffic detector between Minneapolis and St. Paul (`2012-10-02` to `2018-09-30`).
+- **Counts & Splits:** `48,204` raw records → `40,575` consolidated unique hourly observations (`2,589` continuous segments) → **`28,823` forecasting windows** (`24h` input → `1h` target) split chronologically (`60% / 20% / 20%`): **`13,620` train / `7,541` validation / `7,662` test** samples.
 
 ---
 
-## 5. Project Directory Structure
+## F. Experimental Methodology
+
+- **Matrix:** `3` neural architectures × `4` versions (`V1–V4`) × `3` seeds (`[42, 123, 2026]`) = **`36` neural runs**, plus **`6` XGBoost models** (`3` standard + `3` robust) and **`2` non-learning baselines** (`Persistence`, `Seasonal Average`).
+- **Evaluation Scenarios (`21`):** `17` primary conditions (`clean` + `{random, early, middle, recent}` × `{3, 6, 9, 12}`h) + `4` unseen held-out conditions (`two_burst` × `{3, 6, 9, 12}`h).
+- **Total Evaluations:** `44 × 21 = 924` run-scenario evaluations (`7,079,688` logical test predictions across `7,662` frozen test samples).
+
+| Version | Features (`24 × F`) | Training Regime | Reliability Signals |
+| :--- | :---: | :--- | :--- |
+| **`V1`** | `7` | Clean windows only | None (standard traffic + cyclical/holiday features) |
+| **`V2`** | `7` | Mixed outages (`20%` clean / `80%` primary) | Causal forward-fill + training seasonal fallback |
+| **`V3`** | `8` | Mixed outages (`20%` clean / `80%` primary) | `V2` + explicit binary `observation_mask` |
+| **`V4`** | `9` | Mixed outages (`20%` clean / `80%` primary) | `V3` + sequence-normalized `staleness` |
+
+---
+
+## G. Main Research Results (`Mean ± SD` across 3 seeds, Vehicles/Hour)
+
+- **Best Overall Model (`All 21 Scenarios`):** **`1D-CNN V3`** (which was also the pre-test validation winner at `190.18 ± 2.76` `validation_mixed_mae`) achieved **`195.48 ± 6.75` MAE** (`168.11 ± 8.02` clean, `195.23 ± 5.41` primary outages, `203.33 ± 12.66` held-out `two_burst`).
+- **Best Clean-Condition Baseline:** **`XGBoost-Standard V1`** achieved **`151.11 ± 0.00` MAE** on clean windows but degraded to `596.32` on primary outages (`2,051.58` on `recent_k12`).
+- **Best Held-Out Neural Model:** **`LSTM V4`** achieved **`201.33 ± 4.26` MAE** on unseen `two_burst` outages (`200.88 ± 3.79` overall).
+- **Best Held-Out Method Overall:** **`XGBoost-Robust V4`** achieved **`193.96 ± 2.60` MAE** on unseen `two_burst` (`199.70 ± 2.05` overall).
+- **Ablation Findings:** Mixed-outage training (`V1→V2`) and observation masks (`V2→V3`) improved all `3` neural architectures across `3/3` seeds (`-57.8%` to `-62.8%` total `V1→V4` overall MAE reduction). Adding `staleness` (`V3→V4`) improved `LSTM` (`-3.23` MAE primary outages, `-6.35` held-out) while slightly increasing primary-outage MAE on `1D-CNN` (`+11.29`) and `CNN-LSTM` (`+6.65`). `CNN-LSTM` was not the overall winning architecture.
+
+See [docs/research_results.md](docs/research_results.md) for full tables and error decomposition.
+
+---
+
+## H. Quick Start (Pathway A — Pretrained Application, CPU Compatible)
+
+Tested on **Windows 11 Pro (PowerShell, Python 3.11.9)**. GPU is optional; interactive inference defaults to CPU.
+
+```powershell
+# 1. Create and activate Python 3.11 virtual environment
+py -3.11 -m venv .venv
+
+# 2. Install CPU PyTorch (or install CUDA 11.8 wheel per docs/reproducibility_guide.md)
+.\.venv\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
+.\.venv\Scripts\pip.exe install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\pip.exe install -r requirements.txt
+.\.venv\Scripts\pip.exe install -e . --no-build-isolation --no-deps
+
+# 3. Restore pretrained release artifacts (from local dist/ or downloaded release ZIP)
+.\.venv\Scripts\python.exe scripts\restore_release_artifacts.py --archive dist\trafficguard-pretrained-v1.0.0.zip
+
+# 4. Launch the interactive Streamlit application (or run .\run_trafficguard.bat)
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8504 --server.headless true
+```
+
+---
+
+## I. Full Research Reproduction (Pathway B)
+
+```powershell
+.\.venv\Scripts\python.exe scripts\download_dataset.py
+.\.venv\Scripts\python.exe scripts\audit_dataset.py
+.\.venv\Scripts\python.exe scripts\prepare_dataset.py
+.\.venv\Scripts\python.exe scripts\verify_robustness.py
+.\.venv\Scripts\python.exe scripts\verify_models.py
+.\.venv\Scripts\python.exe scripts\run_experiments.py --lock-only
+.\.venv\Scripts\python.exe scripts\run_experiments.py --device cuda:0
+.\.venv\Scripts\python.exe scripts\evaluate_experiments.py --device cuda:0
+.\.venv\Scripts\python.exe scripts\analyze_results.py
+.\.venv\Scripts\python.exe scripts\generate_research_figures.py
+.\.venv\Scripts\python.exe scripts\verify_experiments.py
+```
+
+---
+
+## J. Quality Assurance
+
+- **Automated Tests:** `128` passing tests (`pytest`, including unit, data-leakage, model, training, D7 pipeline, Streamlit AppTest, and D9 regression suites).
+- **Scientific Audits:** `19/19` integrity checks (`scripts/verify_experiments.py`), `294/294` immutable artifact SHA-256 matches, `924/924` zero-discrepancy independent metric recalculations (`d9_scientific_audit.json`), and `876/876` archived prediction equivalence checks (`max_abs_discrepancy = 0.000977` v/h).
+- **Code Quality:** `ruff check .`, `ruff format --check .`, and `pip check` pass cleanly.
+
+---
+
+## K. Repository Organization
 
 ```text
 TrafficGuard/
-├── .venv/                  # Isolated Python 3.11 virtual environment (gitignored)
-├── configs/                # Central YAML configuration (configs/default.yaml)
-├── data/                   # raw/, interim/, processed/ (large data files gitignored)
-├── src/trafficguard/       # Core installable package
-│   ├── data/
-│   ├── models/
-│   ├── robustness/
-│   ├── training/
-│   ├── evaluation/
-│   └── utils/
-├── scripts/                # CLI utilities (e.g., verify_environment.py)
-├── experiments/            # arslan/, faraz/, faria/
-├── checkpoints/            # Saved model weights (gitignored)
-├── results/                # metrics/, figures/, predictions/, benchmarks/
-├── dashboard/              # pages/, components/, assets/
-├── notebooks/              # Exploratory notebooks
-├── tests/                  # unit/, integration/, test_environment.py
-├── logs/                   # Runtime & verification logs (gitignored)
-├── docs/                   # environment_report.md, technical_specification.md, development_progress.md
-├── reports/                # arslan/, faraz/, faria/
-└── presentations/          # Academic slides
+├── .github/workflows/ci.yml   # Lightweight CPU CI (ruff + unit tests)
+├── configs/default.yaml       # Centralized configuration
+├── src/trafficguard/          # Core data, robustness, models, training, evaluation package
+├── dashboard/                 # 8-page Streamlit application (pages/, services/, components/)
+├── scripts/                   # Acquisition, preprocessing, training, evaluation, QA & restore CLIs
+├── tests/                     # Unit, causal-leakage, integration, AppTest & regression tests
+├── releases/                  # artifact_manifest.json (release package SHA-256 registry)
+├── results/metrics/           # Tracked CSV/JSON metrics, findings, locks, and audits
+├── experiments/               # Presentation evidence packages (arslan/, faraz/, faria/)
+├── docs/                      # Methodology, QA reports, user guide & 11 screenshots
+├── run_trafficguard.bat       # Windows localhost launcher (probes ports 8501..8599)
+├── CITATION.cff               # Academic citation metadata
+└── CHANGELOG.md               # Release notes (v1.0.0)
 ```
 
 ---
 
-## 6. Running Environment Verification & Quality Checks
+## L. Limitations
 
-Always invoke commands using the `.venv` Python executable:
-
-```powershell
-# Environment verification script (writes logs/environment_verification.json)
-.\.venv\Scripts\python.exe scripts\verify_environment.py
-
-# Dependency compatibility check
-.\.venv\Scripts\pip.exe check
-
-# Automated smoke tests
-.\.venv\Scripts\python.exe -m pytest
-
-# Linting and formatting checks
-.\.venv\Scripts\python.exe -m ruff check .
-.\.venv\Scripts\python.exe -m ruff format --check .
-```
+- **Single Monitoring Station:** Models are trained and evaluated on one westbound I-94 detector, not a multi-sensor spatial network.
+- **Historical Replay & Simulated Outages:** Outages (`3–12h`) are synthetically masked over historical data rather than representing confirmed physical detector failures.
+- **Three-Seed Variability & Unmatched Capacities:** Results reflect 3 random seeds (`ddof=1`) and practical baseline capacities (`~21k`–`56k` parameters) rather than parameter-matched sweeps.
+- **Fixed vs. Refreshed Augmentation:** `XGBoost-Robust` fits once on `epoch=0` static corruption, whereas neural models refresh mixed outages every epoch.
+- **Dataset & Calendar Quirks:** Nominal gaps (`22.79%`) are unrecorded intervals; US Central Time includes DST transitions; holiday markers appear only at `00:00`.
+- **Architecture-Dependent Staleness & Security Scope:** Normalized staleness (`V4`) improved `LSTM` but did not improve `1D-CNN` or `CNN-LSTM` over `V3`; offline dependency vulnerability database scanning was not performed.
 
 ---
 
-## 7. Development Phase Roadmap & Current Status
+## M. Citation, Licensing & Attribution
 
-| Phase | Scope | Status |
-| :--- | :--- | :--- |
-| **D1** | Environment and infrastructure | Completed |
-| **D2** | Dataset acquisition and audit | Completed |
-| **D3** | Data preprocessing | Completed |
-| **D4** | Outage simulation and reliability features | Completed |
-| **D5** | Neural network architectures | Completed |
-| **D6** | Training infrastructure | Completed |
-| **D7** | Research experiments and evaluation | Completed |
-| **D8** | Interactive dashboard | Completed |
-| **D9** | Testing and quality assurance | Completed |
-| **D10** | Documentation and GitHub publication | Pending |
-
-### Dataset Attribution & D2 Summary
-
-> Hogue, J. (2019). *Metro Interstate Traffic Volume* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5X60B. (`CC BY 4.0`)
-
-- **Acquisition & Verification:** Official UCI archive acquired into `data/raw/` (`48,204` raw rows, `40,575` consolidated unique hourly timestamps, `28,871` contiguous `24h + 1h` samples; conservative 60/20/20 split yields `13,620` train / `7,541` val / `7,662` test samples).
-- **D3 Preprocessing Pipeline:** Executed via `scripts/prepare_dataset.py`, producing `data/interim/traffic_cleaned.csv`, training-only `data/processed/scaler.json` (`mean=3262.32`, `std=1991.16`), `data/processed/historical_profiles.json`, pickle-free NPZ sequence archives (`train.npz`, `validation.npz`, `test.npz`), and `TrafficGuardWindowDataset`.
-- **D4 Robustness Infrastructure:** Implemented in `src/trafficguard/robustness/` and verified via `scripts/verify_robustness.py` (`21` registered scenarios: `17` principal + `4` held-out `two_burst`; causal forward-fill + training-only seasonal fallback; `V1–V4` feature schemas; deterministic `TrafficGuardRobustDataset`).
-- **D5 Neural Architectures:** Implemented `TrafficCNN` (Faria), `TrafficLSTM` (Faraz), and `TrafficCNNLSTM` (Arslan) in `src/trafficguard/models/` with centralized factory `build_model(architecture, version, config)`, analytical parameter verification (`56,129`–`56,321` / `20,801`–`21,313` / `27,905`–`28,097`), and CPU/CUDA benchmarks.
-- **D6 Training & Baseline Infrastructure:** Implemented resumable `train_single_experiment`, `SharedValidationProtocol`, `EarlyStopping`, atomic `weights_only=True` checkpointing, `PersistenceBaseline`, `SeasonalAverageBaseline`, `XGBoostTrafficBaseline`, and the 36-run + 8-baseline `experiment_registry.json` planner.
-- **D7 Scientific Experiments & Evaluation:** Executed all 36 neural runs + 8 baselines across all 21 test scenarios (`924` evaluations, `7,079,688` predictions). Pre-test validation winner `1D-CNN V3` achieved the best overall 21-scenario MAE (`195.48 ± 6.75` vehicles/hour), `LSTM V4` led all neural models on unseen `two_burst` (`201.33 ± 4.26`), and reliability-aware training (`V2–V4`) reduced primary-outage errors by `57.8%–65.4%` vs `V1`.
-- **Pipeline Scripts:** `scripts/download_dataset.py`, `scripts/audit_dataset.py`, `scripts/explore_dataset.py`, `scripts/prepare_dataset.py`, `scripts/verify_robustness.py`, `scripts/verify_models.py`, `scripts/benchmark_models.py`, `scripts/train_model.py`, `scripts/train_baselines.py`, `scripts/plan_experiments.py`, `scripts/verify_training.py`, `scripts/run_experiments.py`, `scripts/evaluate_experiments.py`, `scripts/analyze_results.py`, `scripts/generate_research_figures.py`, `scripts/verify_experiments.py`.
-
-See [docs/development_progress.md](docs/development_progress.md), [docs/environment_report.md](docs/environment_report.md), [docs/dataset_audit.md](docs/dataset_audit.md), [docs/data_preprocessing.md](docs/data_preprocessing.md), [docs/robustness_methodology.md](docs/robustness_methodology.md), [docs/model_architectures.md](docs/model_architectures.md), [docs/training_methodology.md](docs/training_methodology.md), [docs/experiment_protocol.md](docs/experiment_protocol.md), [docs/research_results.md](docs/research_results.md), and [docs/dashboard_integration_contract.md](docs/dashboard_integration_contract.md) for full details.
+- **Dataset Attribution (`CC BY 4.0`):** Hogue, J. (2019). *Metro Interstate Traffic Volume* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5X60B>.
+- **Source-Code Licensing Status:** `pyproject.toml` lists provisional `MIT` metadata from Phase D1; formal root `LICENSE` approval remains pending project owner confirmation (third-party dataset remains `CC BY 4.0`).
+- **Project Citation:** See [CITATION.cff](CITATION.cff).
+- **Presentation Sections (Unified Codebase):** **Arslan** (`CNN-LSTM` hybrid, outage simulation & full technical implementation), **Faraz** (`LSTM` & unseen `two_burst` generalization), **Faria** (`1D-CNN` & computational efficiency).

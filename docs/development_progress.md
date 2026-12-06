@@ -137,3 +137,14 @@ Last updated: 2026-12-05
 - [x] Verify all `36` production neural checkpoints (CPU + representative CUDA), `6` XGBoost native JSON models, `Persistence`, `Seasonal Average`, and `876` archived prediction equivalence checks (`max_abs_discrepancy = 0.0009765625` v/h)
 - [x] Verify browser CSV/JSON exports, sanitize Forecast Lab CSV `checkpoint_path` export (`QA-001`), finalize `run_trafficguard.bat` port exhaustion handling (`QA-003`), and verify external-CWD portability & security scan
 - [x] Add `tests/unit/test_d9_regression.py` and generate `docs/qa_issue_register.md`, `docs/quality_assurance_report.md`, `docs/release_readiness.md`, and `results/metrics/d9_*.json`
+
+---
+
+## Phase D10 Checklist (Local Release Ready; Remote Publication Pending Auth)
+
+- [x] Commit D9 checkpoint (`chore: complete independent scientific audit and release readiness verification`, `f949ea4`)
+- [x] Build pretrained release ZIP (`dist/trafficguard-pretrained-v1.0.0.zip`, `31.16 MB`, `172` files) and `releases/artifact_manifest.json`
+- [x] Implement & verify `scripts/restore_release_artifacts.py` (SHA-256 validation, traversal/symlink guards, dry-run & overwrite protection)
+- [x] Author public `README.md`, `CITATION.cff`, `CHANGELOG.md`, `docs/reproducibility_guide.md`, `docs/release_guide.md`, `docs/final_project_summary.md`, and `.github/workflows/ci.yml`
+- [x] Verify fresh-checkout restoration & live CPU inference isolation without touching original workspace
+- [ ] Configure GitHub remote, authenticate account, confirm root `LICENSE` & visibility, and push `main` / `v1.0.0` release assets *(blocked: no `gh` CLI / remote configured and visibility/license approval pending)*

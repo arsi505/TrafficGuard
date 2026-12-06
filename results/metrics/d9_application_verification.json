@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-06T09:52:24.672375+00:00",
+  "verified_at_utc": "2026-12-06T11:07:30.539078+00:00",
   "edge_cases": {
     "first_and_last_sample_valid": true,
     "out_of_range_window_raises": true,
@@ -17,11 +17,11 @@
     "json_bytes": 6901
   },
   "performance": {
-    "dataset_load_ms": 142.1742999809794,
-    "mean_10x_live_cnn_v3_cpu_ms": 0.37327000172808766,
-    "rss_before_mb": 3140.3203125,
-    "rss_after_mb": 3147.7421875,
-    "rss_delta_mb": 7.421875
+    "dataset_load_ms": 146.19189995573834,
+    "mean_10x_live_cnn_v3_cpu_ms": 0.3395600011572242,
+    "rss_before_mb": 3140.8359375,
+    "rss_after_mb": 3150.69921875,
+    "rss_delta_mb": 9.86328125
   },
   "portability_external_cwd_passed": true,
   "security_scan_findings": [],

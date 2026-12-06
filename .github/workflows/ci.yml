@@ -1,0 +1,38 @@
+name: TrafficGuard Lightweight CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint-and-unit-tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch and lightweight dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+          pip install -e . --no-build-isolation --no-deps
+
+      - name: Verify dependency compatibility
+        run: pip check
+
+      - name: Ruff lint and format checks
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run unit tests independent of large dataset/checkpoint binaries
+        run: |
+          pytest tests/test_environment.py tests/unit/test_preprocessing.py tests/unit/test_robustness.py tests/unit/test_models.py tests/unit/test_model_factory.py tests/unit/test_training.py tests/unit/test_baselines.py tests/unit/test_d7_evaluation.py -k "not cuda"
