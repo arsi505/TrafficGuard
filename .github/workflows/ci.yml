@@ -35,4 +35,5 @@ jobs:
 
       - name: Run unit tests independent of large dataset/checkpoint binaries
         run: |
-          pytest tests/test_environment.py tests/unit/test_preprocessing.py tests/unit/test_robustness.py tests/unit/test_models.py tests/unit/test_model_factory.py tests/unit/test_training.py tests/unit/test_baselines.py tests/unit/test_d7_evaluation.py -k "not cuda"
+          New-Item -ItemType Directory -Force -Path .pytest_cache | Out-Null
+          pytest tests/test_environment.py tests/unit/test_preprocessing.py tests/unit/test_robustness.py tests/unit/test_models.py tests/unit/test_model_factory.py tests/unit/test_training.py tests/unit/test_baselines.py tests/unit/test_d7_evaluation.py -k "not cuda" --basetemp "${{ runner.temp }}\pytest"
