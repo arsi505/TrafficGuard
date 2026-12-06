@@ -169,3 +169,10 @@ Implemented D7 modules (`src/trafficguard/evaluation/`):
 - `evaluator.py` (924-evaluation unified test harness across 36 neural runs + 8 baselines)
 - `aggregation.py`, `robustness_analysis.py`, `ablation.py`, `statistical_analysis.py`, `visualization.py`
 - **Results & D8 Integration Docs:** [docs/research_results.md](research_results.md), [docs/dashboard_integration_contract.md](dashboard_integration_contract.md)
+
+---
+
+## 11. D8 Interactive Application & D9 Quality Assurance
+
+- **Streamlit Application (`dashboard/`):** Eight integrated pages (`Research Overview`, `Dataset Explorer`, `Forecasting Lab`, `Robustness Simulator`, `Model Comparison`, `Research Analytics`, `Architecture Explorer`, `System Information`) backed by production-only safe checkpoint loading (`weights_only=True`), bounded resource caching (`max_entries=6`), and isolated CSV/JSON exports.
+- **Quality Assurance & Release Readiness (D9):** Independent audit suite (`scripts/run_d9_audit.py`), issue register ([qa_issue_register.md](qa_issue_register.md)), QA report ([quality_assurance_report.md](quality_assurance_report.md)), and D10 release inventory ([release_readiness.md](release_readiness.md)).

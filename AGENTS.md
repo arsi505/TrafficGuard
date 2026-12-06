@@ -56,8 +56,8 @@
 - **D6:** Training infrastructure *(Completed)*
 - **D7:** Research experiments and evaluation *(Completed)*
   - **D8:** Interactive dashboard *(Completed — visual acceptance verified; see `docs/d8_visual_acceptance.md`)*
-- **D9:** Testing and quality assurance
-- **D10:** Documentation and GitHub publication
+- **D9:** Testing and quality assurance *(Completed — independent QA & release readiness verified; see `docs/quality_assurance_report.md`)*
+- **D10:** Documentation and GitHub publication *(Next Phase)*
 
 ---
 

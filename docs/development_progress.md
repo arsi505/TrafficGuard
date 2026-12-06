@@ -126,3 +126,14 @@ Last updated: 2026-12-05
 - [x] Verify frozen prediction equivalence, full pytest (123 passed), Ruff, pip compatibility, 19 scientific checks, and exact preservation of 295 inventoried artifacts
 - [x] Launch the Windows batch file and verify localhost server binding (resolved `WinError 10048` on 8501/8502 via socket-bind port probing; running on `127.0.0.1:8504`)
 - [x] Inspect visual layouts and interactive flows across all 8 pages at `1920x1080` and `1366x768` in an isolated browser, fix responsive/chart issues, and capture 11 screenshots under `docs/screenshots/` ([d8_visual_acceptance.md](d8_visual_acceptance.md))
+
+---
+
+## Phase D9 Checklist
+
+- [x] Commit D8 checkpoint (`feat: complete interactive research dashboard and visual acceptance`) and record pre-correction baseline (`results/metrics/d9_quality_baseline.json`)
+- [x] Independently verify `294/294` immutable scientific hashes (`docs/d8_pre_resumption_integrity.json`), raw SHA-256, and D3/D6/D7 fingerprints
+- [x] Independently recalculate all `924` test metrics (`max_abs_mae_diff = 0.0`) and principal aggregate/ablation findings (`results/metrics/d9_scientific_audit.json`)
+- [x] Verify all `36` production neural checkpoints (CPU + representative CUDA), `6` XGBoost native JSON models, `Persistence`, `Seasonal Average`, and `876` archived prediction equivalence checks (`max_abs_discrepancy = 0.0009765625` v/h)
+- [x] Verify browser CSV/JSON exports, sanitize Forecast Lab CSV `checkpoint_path` export (`QA-001`), finalize `run_trafficguard.bat` port exhaustion handling (`QA-003`), and verify external-CWD portability & security scan
+- [x] Add `tests/unit/test_d9_regression.py` and generate `docs/qa_issue_register.md`, `docs/quality_assurance_report.md`, `docs/release_readiness.md`, and `results/metrics/d9_*.json`

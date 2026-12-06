@@ -1,0 +1,49 @@
+{
+  "captured_at_utc": "2026-12-06T09:43:05.317883+00:00",
+  "git_revision": "35d0116ae5551e609e7086653d30b3c5e2e58e07",
+  "git_status_short": [
+    "?? scripts/run_d9_audit.py"
+  ],
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "pytorch_version": "2.7.1+cu118",
+    "cuda_available": true,
+    "cuda_device": "GeForce GTX 1650"
+  },
+  "reference_counts": {
+    "neural_checkpoints_production": 36,
+    "xgboost_models_production": 6,
+    "prediction_archives": 44,
+    "test_evaluations_rows": 924,
+    "logical_predictions_total": 7079688,
+    "screenshots_count": 11,
+    "screenshots": [
+      "01_research_overview.png",
+      "02_dataset_explorer.png",
+      "03_forecasting_lab.png",
+      "04_robustness_simulator.png",
+      "05_model_comparison.png",
+      "06_research_analytics.png",
+      "07_architecture_explorer.png",
+      "08_system_information.png",
+      "09_live_forecasting_demonstration.png",
+      "10_recent_outage_demonstration.png",
+      "11_held_out_two_burst_demonstration.png"
+    ]
+  },
+  "scientific_integrity": {
+    "protected_inventory_total": 295,
+    "protected_modified_or_missing": [],
+    "experiment_verification_passed": true,
+    "experiment_verification_checks": "19/19",
+    "preprocessing_fingerprint": "464679c47e167877d4225d8f83dbcd082e2a916ea1859b5af7e52be0371d402b",
+    "validation_protocol_fingerprint": "69c3e7568dd3c4fc3fbf2476c11d7c441dd0c218825d396d665756ed2c9ed53b",
+    "raw_dataset_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07"
+  },
+  "known_limitations_from_d8": [
+    "Windows host ports 8501 and 8502 fail bind with WinError 10048; launcher probes 8501..8599 via socket.bind.",
+    "Page 5 multiselect inputs at 1366x768 scroll horizontally inside single-line input boxes when many tags are selected.",
+    "Single-station I-94 dataset; overlapping stride-1 hourly test windows."
+  ]
+}

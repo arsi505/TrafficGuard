@@ -193,7 +193,8 @@ def render() -> None:
 
     render_section_header("3. Export Live Forecast")
     e1, e2 = st.columns(2)
-    export_df = pd.DataFrame(all_preds)
+    export_df = pd.DataFrame(all_preds).drop(columns=["checkpoint_path"], errors="ignore")
+    export_df["checkpoint_identity"] = export_df["run_id"]
     export_df["partition"] = partition
     export_df["window_idx"] = window_idx
     export_df["sample_id"] = window_bundle["sample_id"]

@@ -1,0 +1,29 @@
+{
+  "verified_at_utc": "2026-12-06T09:52:24.672375+00:00",
+  "edge_cases": {
+    "first_and_last_sample_valid": true,
+    "out_of_range_window_raises": true,
+    "invalid_arch_raises": true,
+    "invalid_version_raises": true,
+    "invalid_seed_raises": true,
+    "invalid_missing_count_raises": true,
+    "invalid_pattern_raises": true,
+    "empty_filter_returns_empty_df": true
+  },
+  "all_edge_cases_passed": true,
+  "export_verification": {
+    "passed": true,
+    "csv_bytes": 1636,
+    "json_bytes": 6901
+  },
+  "performance": {
+    "dataset_load_ms": 142.1742999809794,
+    "mean_10x_live_cnn_v3_cpu_ms": 0.37327000172808766,
+    "rss_before_mb": 3140.3203125,
+    "rss_after_mb": 3147.7421875,
+    "rss_delta_mb": 7.421875
+  },
+  "portability_external_cwd_passed": true,
+  "security_scan_findings": [],
+  "security_scan_clean": true
+}

@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-06T09:52:24.780241+00:00",
+  "tracked_git_files_count": 224,
+  "tracked_git_total_mb": 3.685,
+  "excluded_artifacts_mb": {
+    "venv": 6369.32,
+    "data_raw": 0.77,
+    "data_interim": 1.52,
+    "data_processed_npz": 22.0,
+    "checkpoints_total": 33.52,
+    "results_predictions": 22.89,
+    "results_figures": 13.1
+  }
+}

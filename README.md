@@ -139,8 +139,8 @@ Always invoke commands using the `.venv` Python executable:
 | **D5** | Neural network architectures | Completed |
 | **D6** | Training infrastructure | Completed |
 | **D7** | Research experiments and evaluation | Completed |
-| **D8** | Interactive dashboard | Partially verified; browser visual check pending |
-| **D9** | Testing and quality assurance | Pending |
+| **D8** | Interactive dashboard | Completed |
+| **D9** | Testing and quality assurance | Completed |
 | **D10** | Documentation and GitHub publication | Pending |
 
 ### Dataset Attribution & D2 Summary

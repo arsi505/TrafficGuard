@@ -15,7 +15,11 @@ from trafficguard.models.factory import build_model_from_metadata
 from trafficguard.models.inspection import count_parameters
 from trafficguard.robustness.reliability_features import get_version_spec
 from trafficguard.training.checkpointing import load_verified_checkpoint
-from trafficguard.training.experiment import RunManifest, resolve_checkpoint_dir
+from trafficguard.training.experiment import (
+    RunManifest,
+    resolve_checkpoint_dir,
+    to_project_relative,
+)
 from trafficguard.utils.config import load_config, resolve_project_path
 
 
@@ -166,7 +170,7 @@ def load_production_model_cached(
         "architecture_config": payload["architecture_config"],
         "preprocessing_fingerprint": payload["preprocessing_fingerprint"],
         "validation_protocol_fingerprint": payload["validation_protocol_fingerprint"],
-        "checkpoint_path": str(ckpt_path),
+        "checkpoint_path": to_project_relative(ckpt_path),
         "checkpoint_size_kb": ckpt_path.stat().st_size / 1024.0,
     }
 

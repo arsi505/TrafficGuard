@@ -20,7 +20,10 @@ while p < 8600:
     finally:
         s.close()"') do set "TRAFFICGUARD_PORT=%%P"
 )
-if "%TRAFFICGUARD_PORT%"=="" set "TRAFFICGUARD_PORT=8503"
+if "%TRAFFICGUARD_PORT%"=="" (
+  echo No available localhost port found in range 8501-8599. Set TRAFFICGUARD_PORT manually.
+  exit /b 1
+)
 echo Starting TrafficGuard at http://127.0.0.1:%TRAFFICGUARD_PORT%
 "%PYTHON_EXE%" -m streamlit run "%PROJECT_ROOT%dashboard\app.py" --server.address 127.0.0.1 --server.port %TRAFFICGUARD_PORT% --server.headless true
 endlocal
